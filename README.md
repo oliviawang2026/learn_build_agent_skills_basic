@@ -1,2 +1,1 @@
-# learn_xyz_template-project
-Learn XYZ styled GitHub Repo Template
+# learn_build_agent_skills_basic-project
