@@ -102,18 +102,22 @@ Anthropic 给这种"专家"起了个名字：**Agent Skill**（简称 skill）�
 
 刚才说"递归地找专家"——这件事的工程实现，就是 **skill 可以互相调用**。
 
-举个例子。假设你想自动生成每周的工作周报：
+举个例子。假设你想让 AI 帮你策划一次家庭旅行：
 
-- 一个 `write-weekly-report` 这个 skill 内部会调用：
-  - `summarize-git-log`（总结本周 commit）
-  - `extract-pr-highlights`（提取本周重要的 PR）
-  - `format-report-markdown`（按公司模板排版）
+- 一个 `plan-family-trip` 的 skill 内部会调用：
+  - `find-flights`（按预算、时间、转机偏好筛选机票）
+  - `book-hotel`（按预算、位置、家庭友好度选酒店）
+  - `plan-daily-itinerary`（按天安排景点、用餐、休息节奏）
+  - `make-packing-checklist`（根据目的地天气、行程长度、家庭成员生成打包清单）
 
-更妙的是——这些子 skill 都**不是周报专用**的：
-- `summarize-git-log` 在做 code review 的时候也用得上。
-- `format-report-markdown` 在写邮件汇报的时候也用得上。
+更妙的是——这些子 skill **没有一个是"旅行专用"**的：
 
-所以你写一次 `summarize-git-log`，它就是你工具箱里的一把锤子，永远在那。**每写一个 skill，你都在给自己积累一份不断增值的资产**。
+- `book-hotel`——下次你**出差**就直接拿来用。
+- `make-packing-checklist`——你**搬家**、**送孩子去夏令营**、甚至**回老家过年**都能用。
+- `find-flights`——你帮父母订**探亲**机票的时候同样能用。
+- `plan-daily-itinerary`——可以摇身一变成 `plan-conference-schedule`（安排会议日程）或者 `plan-study-week`（安排学习周计划）。
+
+所以你**写一次 `make-packing-checklist`，它就永远是你工具箱里的一把锤子**。**每写一个 skill，你都在给自己积累一份不断增值的资产**。
 
 这就是"无限套娃"——
 
