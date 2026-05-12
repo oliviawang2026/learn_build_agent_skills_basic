@@ -16,11 +16,11 @@
 
 但这一课**真正最重要的事**，不是教你写 SKILL.md 的语法——而是给你一把**钥匙**：
 
-> 一个叫 [`write-agent-skill`](#母亲-skill-write-agent-skill) 的"母亲 skill"——一个**专门帮你造其他 skill 的专家**。
+> 一个叫 [write-agent-skill](.claude/skills/write-agent-skill) 的"母亲 skill"——一个**专门帮你造其他 skill 的专家**。
 
 从这一刻起，你不需要记 SKILL.md 的格式，不需要查官方文档语法——你只要对它说"帮我做一个 X 的 skill"，它就会按规范生成给你。
 
-**你正在第一次亲手验证 01 课讲的那个"无限套娃"**：用一个 expert 去造另一个 expert。
+**你正在第一次亲手体验"无限套娃"**：用一个 expert 去造另一个 expert。
 
 ---
 
@@ -29,18 +29,10 @@
 学完这一课，你能：
 
 1. **理解 skill 最朴素的形态**——它就是一段"被命名、可复用、可被 AI 自动识别"的 prompt。看到 SKILL.md 不再觉得是黑科技。
-2. **掌握"母亲 skill"的用法**——会用 [`/write-agent-skill`](#母亲-skill-write-agent-skill) 把任何你脑子里的"一段常用 prompt"变成一个真正的 skill 文件。
-3. **写出你的第一个 skill**——亲手用它造出一个简单到不行、但每天能用的 [`/summarize`](#示范-skillsummarize) skill。
+2. **掌握"母亲 skill"的用法**——会用 [/write-agent-skill](.claude/skills/write-agent-skill) 把任何你脑子里的"一段常用 prompt"变成一个真正的 skill 文件。
+3. **写出你的第一个 skill**——亲手用它造出一个简单到不行、但每天能用的 [/summarize](.claude/skills/summarize) skill。
 4. **理解 `description` 字段为什么是"写 skill 最难的肌肉"**——并在自己的 skill 上练一次。
-5. **体会"用 expert 造 expert"的递归快感**——这是 01 课"无限套娃"在你手上的**第一次落地**。
-
----
-
-## Prerequisites
-
-- 已经学完 [01 课](#)（理解"先造 expert、再做事"的范式，知道 skill 长什么样）。
-- 一个能跑 Claude Code 的环境（你正在用的这个仓库就 OK）。
-- 准备好"被惊艳"——这一课的"啊哈"时刻会比你想象的来得更快。
+5. **体会"用 expert 造 expert"的递归快感**——你正在亲手造一支会自我繁殖的专家天团的第一员。
 
 ---
 
@@ -103,20 +95,20 @@ description: Summarize any content the user provides. Accepts raw pasted text, a
 
 **不用记。**
 
-我们这一课最重要的"主角"，就是一个叫 [`write-agent-skill`](.claude/skills/write-agent-skill/SKILL.md) 的 skill。它是你**第一个**应该用的 skill——因为它是**专门帮你造其他 skill 的专家**。
+我们这一课最重要的"主角"，就是一个叫 [write-agent-skill](.claude/skills/write-agent-skill) 的 skill。它是你**第一个**应该用的 skill——因为它是**专门帮你造其他 skill 的专家**。
 
 它的工作方式特别简单：
 
-1. 它内部挂载了 Anthropic 关于 Agent Skills 的官方文档作为 [`references/`](.claude/skills/write-agent-skill/references/)。
+1. 它内部挂载了 Anthropic 关于 Agent Skills 的官方文档作为 [references/](.claude/skills/write-agent-skill/references)。
 2. 当你说"帮我写一个做 X 的 skill"时，它会**先读那份官方文档**，确保自己用的是最新、最规范的格式。
 3. 然后按官方约定，**直接给你生成一个符合标准的 SKILL.md**。
 
-> 你看出来了吗？这就是 01 课讲的"递归找专家"——
+> 你看出来了吗？这就是"递归找专家"——
 >
 > - 你不会写 skill → 找一个**会写 skill 的专家**（`/write-agent-skill`）
 > - 这个专家不能凭空知道最新规范 → 它**自己内部挂着官方文档**作为参考
 >
-> 你用一个 expert 造了另一个 expert。**这就是 01 课"无限套娃"在你手上的第一次落地**。
+> 你用一个 expert 造了另一个 expert。**这就是"无限套娃"在你手上的第一次落地**。
 
 而且——你只造 `/summarize` 一次，但**未来每一个 skill 都会用 `/write-agent-skill` 来造**。这就叫"母亲 skill"。**它是你长出一支专家天团的起点**。
 
@@ -124,7 +116,7 @@ description: Summarize any content the user provides. Accepts raw pasted text, a
 
 ### 3. 示范 skill：`/summarize`
 
-我们这一课要造的第一个"子 skill"是 [`/summarize`](.claude/skills/summarize/SKILL.md)。
+我们这一课要造的第一个"子 skill"是 [/summarize](.claude/skills/summarize)。
 
 为什么选它？因为它**符合一个真正有用 skill 的三个特征**：
 
@@ -148,7 +140,7 @@ skill 内部根据输入的"形状"自动判断该走哪条路（fetch 网页 / 
 
 ### 4. `description`：写 skill 最难的"肌肉"
 
-[01 课](#) 已经讲过：`description` 决定 Claude 知不知道**什么时候**该自动调用这个 skill。
+`description` 字段（frontmatter 里那一行）决定了一件**关键的事**——Claude 在**自然对话**里能不能识别出"现在应该用这个 skill"。换句话说：你写得好不好，决定这个 skill 平时是**活的**还是**僵的**。
 
 这一课要让你亲手感受这件事**有多难**。
 
@@ -168,7 +160,7 @@ skill 内部根据输入的"形状"自动判断该走哪条路（fetch 网页 / 
 - ❌ 用户给本地 PDF 时，Claude **也不会想到调用它**
 - ✅ 但用户给 URL 时它会被触发
 
-**description 写窄一寸，skill 就少用一半场景**。这就是为什么 01 课说："写 description 不是文档活，是产品设计活。"
+**description 写窄一寸，skill 就少用一半场景**。所以请记住：**写 description 不是文档活，是产品设计活**——你必须先想清楚"这个专家在什么情境下被需要、用户会怎么描述这个问题"。
 
 你今天用 `/write-agent-skill` 造完 `/summarize` 之后，**一定要回头看一眼它给你写的 description**——问自己：
 
@@ -202,7 +194,7 @@ skill 内部根据输入的"形状"自动判断该走哪条路（fetch 网页 / 
 
 #### What to do
 
-> 💡 **小贴士**：我们已经在仓库里**预先放好了** [`/summarize`](.claude/skills/summarize/SKILL.md) 作为参考实现。但这一步**强烈建议你自己重造一遍**——亲手走一次比读 10 遍现成的更有价值。
+> 💡 **小贴士**：我们已经在仓库里**预先放好了** [/summarize](.claude/skills/summarize) 作为参考实现。但这一步**强烈建议你自己重造一遍**——亲手走一次比读 10 遍现成的更有价值。
 
 1. **想清楚需求，再开口**。在触发 `/write-agent-skill` 之前，先用一两句话写下来：
 
@@ -242,7 +234,7 @@ skill 内部根据输入的"形状"自动判断该走哪条路（fetch 网页 / 
 
 #### Key insight
 
-> 你刚才**用一个 expert 造了另一个 expert**。这是 01 课"无限套娃"在你手上落地的第一次。**今天之后，每次你想做一个新 skill，第一句话都该是 `/write-agent-skill`**——不要再亲手写 SKILL.md 了。
+> 你刚才**用一个 expert 造了另一个 expert**。**今天之后，每次你想做一个新 skill，第一句话都该是 `/write-agent-skill`**——不要再亲手写 SKILL.md 了。
 
 ---
 
@@ -281,9 +273,9 @@ skill 内部根据输入的"形状"自动判断该走哪条路（fetch 网页 / 
 把这一课压成几句话：
 
 - **形态上**：最简单的 skill 就是**一段被命名、被收纳的 prompt**——不需要脚本、不需要花活、不需要懂 agent runtime。
-- **方法上**：用 [`/write-agent-skill`](.claude/skills/write-agent-skill/SKILL.md) 这个**母亲 skill** 来造其他 skill——你不需要记 SKILL.md 语法，描述目标即可。
+- **方法上**：用 [/write-agent-skill](.claude/skills/write-agent-skill) 这个**母亲 skill** 来造其他 skill——你不需要记 SKILL.md 语法，描述目标即可。
 - **关键肌肉**：`description` 决定 skill"被怎么用"——写窄一寸、少用一半场景。**这是产品设计活，不是文档撰写活**。
-- **思维跃迁**：你今天**第一次**用一个 expert 造了另一个 expert——这是 01 课"无限套娃"在你手上的首次落地。
+- **思维跃迁**：你今天**第一次**用一个 expert 造了另一个 expert——这是"无限套娃"在你手上的首次落地。
 - **行动落点**：**重复 3 次以上的 prompt，立刻 skill 化**——这是从今天开始你应该有的反射。
 
 ---
@@ -327,17 +319,11 @@ skill 内部根据输入的"形状"自动判断该走哪条路（fetch 网页 / 
 
 ---
 
-**下一步：**
-
-[下一课](#)（03 - Skill 即流程），我们会把 skill 的能力**升一个维度**——从"一段 prompt"升级到"一整个多步骤流程"。你会造一个能跑完一份完整 SOP 的 skill。
-
-但在那之前，**先把这一课的"反射"植入**：
+**最后留一个动作给你：**
 
 > 每次你打开 AI 想说点什么之前，先在脑子里过一秒：**"这话我最近是不是说过？我是不是该把它做成 skill？"**
 
 如果一周后你的 `.claude/skills/` 里多了 3 个你自己造的 skill——这门课就**真的**对你起作用了。
-
-剩下的，咱们下一课见。
 
 ---
 
