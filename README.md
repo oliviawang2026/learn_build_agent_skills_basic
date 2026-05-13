@@ -1,356 +1,353 @@
-# 01 - What Is an Agent Skill: From "Using AI" to "Building the Expert Who Uses It for You"
+# 02 - Your First Skill: The Smallest Step From "Writing a Prompt" to "Building an Expert"
 
-> This lesson isn't about how to use AI better. It's about **changing the entry point**: stop asking AI to do the task — build an expert who does the task, and hand it off to them.
+> In this lesson, you'll actually build your first expert — and you'll discover that, in its simplest form, a "skill" is just **a prompt that's been named, tucked away in the right folder, and is ready to be summoned whenever you need it**.
 
 ---
 
 ## Overview
 
-Most people max out at "type a question, copy the answer." This lesson is about leveling up from that.
+This lesson answers a very specific, very practical question:
 
-Here's the shift:
+> **How much work does it really take to build a skill?**
 
-> **Before you do something with AI, don't ask AI to do it. First build an expert agent who's good at it and aligned with your goals, then hand the work off — the way you'd hand a task to a trusted teammate.**
+The answer might be a relief: **the simplest skill is just a prompt you use all the time — given a name and dropped into the right folder**.
 
-Sounds like a detour, right? It isn't. It's the unlock that makes everything else compound.
+No code. No frameworks. No "agent runtime" to learn. That prompt you've typed thirty times this month — *"summarize this in three bullets, please"* — once it lives in a `SKILL.md` file, you can summon it with `/your-skill-name` and never type it again.
 
-Anthropic calls these experts **Agent Skills** (or just *skills*). They're an open standard — agentskills.io — and Claude, Gemini, and ChatGPT all support them. We start with Claude because Anthropic authored the standard, ships the most mature tooling, and writes the clearest docs. The mindset transfers across platforms. **You're not learning a Claude trick; you're learning a worldview.**
+But the **most important thing** this lesson teaches isn't `SKILL.md` syntax. It's giving you a **master key**:
+
+> A "mother skill" called [write-agent-skill](.claude/skills/write-agent-skill) — **an expert whose job is to build other experts for you**.
+
+From this moment on, you don't need to memorize `SKILL.md` formatting. You don't need to look up frontmatter fields. You just tell it *"build me a skill that does X,"* and it produces a spec-compliant skill, ready to use.
+
+**This is your first hands-on experience of infinite nesting**: using one expert to build another.
 
 ---
 
 ## Learning Objectives
 
-**Why bother?**
+By the end of this lesson, you'll be able to:
 
-Plenty of people know how to use AI. **Far fewer know how to build agents** — to assemble a personal bench of experts they can summon, combine, and grow over time.
-
-Plainly:
-
-- Knowing how to use AI = your per-task speed goes up → **you beat 90% of people**.
-- Knowing how to build agents = your long-run output capacity goes up → **you beat 99% of people**.
-
-This lesson is the starting line for that path. By the end you'll:
-
-1. **Get the "build the expert, then delegate" mindset** — well enough to explain it to a friend who doesn't know anything about AI.
-2. **Know what an Agent Skill actually is**: a `SKILL.md` file, a YAML frontmatter, a directory — and why that structure is both flexible *and* controllable.
-3. **Know the four pillars** of why skills are powerful: open standard, natural-language workflow, composability, on-demand loading.
-4. **Understand why a `description` field is the hardest part** to get right — and what "right" looks like.
-5. **Run through a 20-question quiz** that drills every concept above and gives you targeted feedback.
+1. **Understand the simplest form of a skill** — a named, reusable, AI-discoverable prompt. `SKILL.md` should stop feeling like a black box.
+2. **Use the mother skill fluently** — turn any "prompt I keep retyping" into a real skill with [/write-agent-skill](.claude/skills/write-agent-skill).
+3. **Ship your first skill** — hand-build a dead-simple but daily-useful [/summarize](.claude/skills/summarize) skill.
+4. **Feel why `description` is the hardest muscle in skill-writing** — and exercise that muscle on your own skill.
+5. **Experience the recursive thrill of using an expert to build an expert** — you're hand-crafting the first member of a self-replicating bench of specialists.
 
 ---
 
-## Prerequisites
+## What You'll Build
 
-- A working Claude Code setup. If you can run this repo, you're good.
-- No coding required. The whole lesson is **read → think → take one quiz**.
+Two things — both real:
 
----
+1. **A `/summarize` skill you can use forever.** It accepts three kinds of input:
+   - Pasted text
+   - A path to a local file
+   - A URL
 
-## What You'll Build / Experience
+   Once it's built, it lives in your toolbox as a general-purpose summarization knife.
 
-There's no code to write here. **The "hands-on" part of this lesson is something more authentic — you're going to be on the receiving end of a skill.**
-
-Here's the flow:
-
-- You'll read the **Key Concepts** below and build a mental model.
-- Then you'll trigger a skill we've pre-built for you: `/what-is-agent-skill-quiz`.
-- That skill **is itself an expert**. Its domain: hosting a 20-question quiz on agent skills. It knows to ask one question at a time, to explain the answer immediately after you respond, and to wrap up with personalized review suggestions.
-- You'll spend about 30 minutes with it — and that's your assignment.
-
-Don't let the lack of a coding deliverable fool you. What's actually happening here:
-
-> We're not asking AI to teach you about agent skills. We **built a skill whose job is to teach you about agent skills**, and we delegated the teaching to it.
-
-That's the whole point of this course, demonstrated in the first lesson. The way you'll experience this lesson is the way you'll build everything from here on out.
+2. **More importantly: muscle memory for "building skills with skills."** Once you've done it once, your reflex when you spot a repetitive task will be permanently rewired.
 
 ---
 
 ## Key Concepts
 
-Read these before taking the quiz. Otherwise you're just memorizing answers.
+### 1. The Simplest Skill = A Prompt You Filed Away
 
-### 1. The mindset shift: don't *do* the task — build an *expert* for the task
+Let's strip the mystery out of this thing.
 
-Picture someone who actually gets big things done. Say, a homeowner who decides to renovate their kitchen.
+How many of the things you say to AI every day are **the exact same thing, said again**?
 
-What's their first move?
+- *"Give me three bullets that summarize this."*
+- *"Translate this to Spanish; keep the brand names in English."*
+- *"Add comments to this snippet."*
+- *"Take these meeting notes and split them into decisions, action items, and follow-ups."*
 
-It is **not** picking up a sledgehammer. It's:
+Every time, you retype the prompt. AI replies. You move on. Next week, same thing.
 
-1. Find a **general contractor** (GC) — someone who knows kitchens.
-2. The GC, in turn, doesn't swing the hammer either. They find a **plumber**, an **electrician**, a **cabinet installer**, a **tile guy**.
-3. If any of those specialists turn out to be too narrow, they sub out further — the cabinet installer might call in a finish carpenter.
-4. The homeowner never touches a tool. The GC never touches a tool. **Each layer's job is finding and coordinating the right specialist for the layer below.**
+> It's like writing the recipe out from scratch every time you make Thanksgiving stuffing. You've made it fifteen years in a row. The recipe doesn't change.
 
-That's a recursive strategy. **Every level shrinks the problem and sharpens the expertise.** It's how every serious project gets built in the real world — kitchen remodels, movies, startups, military operations.
+**A skill is the recipe card pinned to the fridge.** A prompt you trust, saved once, summoned with `/skill-name` whenever you need it.
 
-Then AI showed up, and most people went straight to:
-
-> "Hey Claude, do X for me."
-
-That's swinging the sledgehammer yourself. It's the homeowner refusing to hire a GC.
-
-**Agent skills bring the GC-and-subcontractors model into the AI world.** You don't just have AI anymore. You have a roster of specialists — callable, combinable, on-demand.
-
-> **One-liner**: Before skills, you were on the field. With skills, you're the coach.
-
----
-
-### 2. "Infinite nesting": why this scales to any complexity
-
-The recursion just described — finding specialists who find specialists — is exactly what skills enable in code. **One skill can call another skill.**
-
-Let's make it concrete. Say you want AI to help you host Thanksgiving dinner:
-
-- A top-level skill `host-thanksgiving-dinner` internally calls:
-  - `plan-holiday-menu` — picks the dishes based on family size, dietary restrictions, and oven space
-  - `make-grocery-list` — turns the menu into a shopping list with quantities
-  - `schedule-cooking-timeline` — works backward from dinner time: turkey in the oven by 9 AM, sides starting at noon, pies cooling at 4 PM
-  - `manage-guest-list` — who's coming, who's bringing what, where they sit
-
-Here's the part that compounds: **none of these sub-skills are Thanksgiving-specific.**
-
-- `plan-holiday-menu` works just as well for a Fourth of July cookout.
-- `make-grocery-list` works for any meal. Your weeknight dinner prep, your Super Bowl party, your kid's bake sale.
-- `schedule-cooking-timeline` works for any multi-course meal. A dinner party. A wedding rehearsal dinner.
-- `manage-guest-list` works for any event. Birthday party. Housewarming. Office potluck.
-
-So when you write `make-grocery-list` once, **it's a hammer that stays in your toolbox forever.** Every skill you write is a permanent, appreciating asset.
-
-That's "infinite nesting":
-
-- **Decompose downward**: any complex problem can be split into smaller "an expert could handle this" pieces.
-- **Compose upward**: small experts assemble into bigger experts.
-- **Reuse sideways**: one specialist serves many generalists.
-
-This isn't complicated engineering. It's a **leap in how you think about getting things done**. From "I need to do this" → "I need an expert for this" → "I need an expert at building this kind of expert."
-
-> Now you can see why "builds agents" beats 99%: it's not because building agents is technically hard. It's because **almost nobody thinks past the "use AI" layer**.
-
----
-
-### 3. What an Agent Skill actually is
-
-Concretely: a skill is a **directory** containing at least one file named `SKILL.md`. Smallest possible example:
-
-```
-.claude/skills/
-└── summarize-changes/
-    └── SKILL.md
-```
-
-The `SKILL.md` looks like this:
+Yes, **that's the whole thing**. The most basic skill has no scripts, no `references/` folder, no frills — just a `SKILL.md` file with the instructions you keep retyping.
 
 ```markdown
 ---
-name: summarize-changes
-description: Summarize uncommitted changes and flag anything risky. Use when the user asks what changed, wants a commit message, or asks to review their diff.
+name: summarize
+description: Summarize any content the user provides. Accepts raw pasted text, a path to a local file, or a URL.
 ---
 
 # Instructions
 
-Summarize the diff in 2-3 bullet points, then list risks
-like missing error handling, hardcoded values, or tests
-that need updating. If the diff is empty, say so.
+[Your prompt goes here, in plain English, the way you'd brief a coworker.]
 ```
 
-Three things to notice:
+That's a complete, working skill. **The end.**
 
-1. **The frontmatter** (the YAML between the `---` lines) has two fields:
-   - `name` — what the skill is called. Drives `/summarize-changes` as the invocation.
-   - **`description`** — *what the skill does and when to use it*. This is the field Claude reads to decide whether to pull this skill in.
-2. **The body is natural-language instructions.** Not Python, not JSON — the same way you'd brief a coworker.
-3. **The directory can hold more**: a `scripts/` folder (Claude can run them), a `references/` folder, additional markdown files. The skill grows as it needs to.
-
-> Claude Code automatically scans `~/.claude/skills/` (personal, applies to all projects) and `.claude/skills/` (project-specific, committed to this repo). **You don't "register" a skill. You just put the file in the right place.**
+> **One-line takeaway:** A prompt you used to retype, given a name and put in the right folder, *is* a skill.
 
 ---
 
-### 4. Why skills are powerful: four pillars
+### 2. The Mother Skill: `write-agent-skill`
 
-#### Pillar 1: Open standard
+Naturally you're thinking: *do I have to memorize the `SKILL.md` format? Which frontmatter fields are required? How do I write the `description`? Do I really need the `# Instructions` heading?*
 
-Skills are an open standard. The skill you write today for Claude is highly portable — same format works (or nearly works) in Gemini, ChatGPT, and any other AI tool that adopts the spec.
+**No. You don't.**
 
-What this means for you:
+The real headliner of this lesson is a skill called [write-agent-skill](.claude/skills/write-agent-skill). It's the **first skill you should ever use** — because its entire job is **building other skills**.
 
-> **Every hour you put into skills — decomposing experts, writing tight descriptions, building reusable workflows — is a cross-platform asset you own.**
+Here's how it works:
 
-You're not learning a vendor's keyboard shortcut. You're learning a way of thinking that travels.
+1. It bundles Anthropic's official Agent Skills documentation inside its [references/](.claude/skills/write-agent-skill/references) folder.
+2. When you say *"build me a skill that does X,"* it **reads its own reference docs first** to make sure it's using the latest, correct format.
+3. Then it produces a spec-compliant `SKILL.md` for you, ready to drop in.
 
-#### Pillar 2: Natural-language workflows that are *both* flexible and controllable
+> See what just happened? That's "recursively finding the right expert" in action:
+>
+> - You don't know how to build skills → you delegate to an **expert who builds skills** (`/write-agent-skill`).
+> - That expert can't know the spec by intuition → it **carries the official docs inside itself** as references.
+>
+> You just used one expert to build another. **That's infinite nesting landing in your hands for the first time.**
 
-Before skills, you had two bad options for instructing AI:
-
-- **Write code.** Controllable, but rigid. A ton of useful work can't be reduced to deterministic code — "draft a tactful follow-up email to this client" doesn't compile.
-- **Write a prompt.** Flexible, but unstable. Same prompt next week → different output. And no memory between sessions about "how we do things here."
-
-Skills are the first artifact that lets AI behave like a **real employee**:
-
-> You write a natural-language playbook — like an onboarding doc or an SOP — and the AI follows it. **Predictable in shape, flexible in execution.**
-
-The human world has always coordinated through natural-language playbooks: employee handbooks, customer service SOPs, training manuals, military field guides. None of these are code. Skills finally bring this proven pattern into AI work.
-
-#### Pillar 3: Composability (the infinite-nesting payoff)
-
-We covered this above, but it's worth restating:
-
-> **A skill can call another skill in its instructions.**
-
-This is what lets you build experts out of experts, the same way a GC assembles subcontractors. **Skills compound. Prompts don't.** That's the structural difference.
-
-#### Pillar 4: Explicit invocation *and* on-demand auto-loading
-
-You use a skill in one of two ways:
-
-1. **Explicit**: you type `/skill-name`, telling Claude "use this expert."
-2. **Auto-loaded**: you just have a normal conversation, and Claude — based on the skill's `description` — quietly recognizes "I have an expert for this" and pulls it in.
-
-The second mode is the magical one. You don't need to remember which experts you have. Claude does. But to get this right, your `description` has to **fire when it should and stay silent when it shouldn't.**
-
-This is *hard*. Description too narrow → Claude misses it. Description too broad → Claude triggers it on irrelevant requests, pollutes context, gives wrong answers. **Writing a good description is product design, not documentation. You have to think clearly about *who* this expert is for and *when* they're needed.**
+And here's the kicker — you only build `/summarize` once, but you'll use `/write-agent-skill` to build **every future skill you ever make**. That's why we call it the *mother skill*. **It's the seed from which your whole bench of experts will grow.**
 
 ---
 
-### 5. One more important angle: AI attention is finite
+### 3. The Demo Skill: `/summarize`
 
-> We deliberately put this last. For a beginner, the mindset of "build the expert" matters far more than the engineering optimization of "save tokens." But it's still worth knowing.
+The first "child skill" you're going to build is [/summarize](.claude/skills/summarize).
 
-AI's "working memory" — the context window — is finite. Stuff too much in and the model loses focus. Same way a person buried under 100 documents stops being able to find the one that matters.
+Why this one? Because it hits **all three marks of a genuinely useful skill**:
 
-Skills handle this with **progressive disclosure**:
+1. **You'll actually use it.** Summarizing things is something you do a dozen times a week — a Substack article, a long Slack thread, a 40-page PDF a colleague forwarded you.
+2. **The input is dead-simple.** No questionnaire. You just hand it the thing — the text, the file path, or the URL — and step back.
+3. **It's broad enough to compound.** Articles, emails, code, transcripts — they can all be summarized. You won't use this skill once and shelve it.
 
-- Every skill's `description` is always visible to Claude (short, near-zero cost).
-- The skill's **body** (the SKILL.md content) only loads into context when the skill is triggered.
-- Other files in the skill directory (scripts/, references/, etc.) — **read on demand** when the skill needs them.
+Earlier drafts of this lesson had a skill called `summarize-url`. The problem: **it was too narrow.** The moment you wanted to summarize a PDF on your desktop, the skill couldn't help.
 
-Net result: **you can install dozens of skills and only pay context for the one you're actively using.**
+`/summarize` is designed so **one skill handles all three input shapes**:
 
-This is also why the official guidance is:
+- **Pasted text:** `/summarize Here's a big blob of text I dumped in...`
+- **File path:** `/summarize ~/Downloads/article.pdf`
+- **URL:** `/summarize https://www.anthropic.com/news/some-article`
 
-> **Keep `SKILL.md` under 500 lines.**
+The skill inspects the shape of what you handed it and routes accordingly (fetch the URL / read the file / use the text directly), then produces a consistent summary format.
 
-Anything longer should be split into sibling files in the same directory, and referenced from `SKILL.md`. Claude opens them when needed. The SKILL.md itself stays a sharp index.
-
-> **One line**: Brevity isn't cheapness. It's how the important stuff gets noticed.
+> **A trick worth keeping:** when you're designing a skill, **spend an extra minute on "what shapes might the user's input take?"** A skill that swallows multiple input forms gets used an order of magnitude more often than one that only swallows one.
 
 ---
 
-### 6. Skill vs prompt vs slash command: a mental map
+### 4. `description`: The Hardest Muscle in Skill-Writing
 
-A common beginner question: *how is this different from a regular prompt, or from a traditional slash command?*
+The `description` field (that single line in your frontmatter) decides something **critical**: whether Claude can recognize, in a natural conversation, that this skill is the right tool for the moment. Put another way: how well you write it determines whether your skill is **alive** or **dead** in everyday use.
 
-- **Prompt** = a one-shot instruction. Used once, gone.
-- **Traditional slash command** (`.claude/commands/<name>.md`) = a fixed script that **only fires when you manually invoke it**. Think of it as a keyboard shortcut — nothing happens until you press it.
-- **Skill** = an expert. **Invokable by you (`/name`) AND auto-loaded by Claude when relevant.** Carries a directory of supporting files. Composes with other skills. Think of it as a colleague — they're around, and they step in when the situation calls for it.
+Time to feel how hard this actually is.
 
-> One-liner: **The moment you want AI to know *when* to use a capability — not just *how* — write a skill.**
+Here's the current `description` for `/summarize`:
 
-> (Side note: in newer Claude Code, `.claude/commands/` has been absorbed into skills. Old command files still work, but skills are the new standard.)
+> *"Summarize any content the user provides. Accepts raw pasted text, a path to a local file, or a URL. Use when the user types /summarize followed by content, or asks for a TL;DR of a document, article, or webpage."*
+
+That sentence is doing **three jobs at once**:
+
+1. **What it does:** *"Summarize any content the user provides."*
+2. **What it accepts:** *"raw pasted text, a path to a local file, or a URL"* — tells Claude "a file path or URL is also a valid trigger."
+3. **When to invoke it:** *"when the user types /summarize"* + *"asks for a TL;DR of..."* — covers both explicit invocation and natural conversational hooks.
+
+Imagine the original sloppy version was just *"Summarizes URLs"*:
+
+- The user pastes a long block of text → Claude **doesn't think to invoke it.**
+- The user hands over a local PDF → Claude **doesn't think to invoke it.**
+- The user hands over a URL → it gets invoked.
+
+**Make the description an inch narrower, and your skill works half as often.** So write this down: **writing a `description` is a product-design exercise, not a documentation exercise** — you have to figure out, in advance, *"who needs this expert, in which moments, and how will they describe their problem?"*
+
+After `/write-agent-skill` generates your `/summarize` for you, **stop and reread the `description` it wrote**. Ask:
+
+- If I read this aloud to someone who's never heard of this skill, would they understand when to reach for it?
+- Have I covered every real-world situation I can think of?
+
+That ten-second audit can double the skill's lifetime value.
+
+---
+
+### 5. The Hidden Theme: You're Experiencing Recursion
+
+Let's lay the recursion out flat so you can savor it:
+
+- **Level 0:** You want to "summarize a thing."
+- **Level 1:** Instead of asking AI to summarize, you **build a `/summarize` skill that does it for you.**
+- **Level 2:** Instead of writing `SKILL.md` by hand, you **delegate to `/write-agent-skill` to build `/summarize` for you.**
+- **Level 3:** `/write-agent-skill` doesn't have the official spec hard-coded — it loads it from `references/`, so its expertise is **externalized and replaceable.**
+
+Each level up, your work becomes more *meta*. You're not doing the task anymore — you're **building a system that does this kind of task**.
+
+> The first time you experience the leap from 0 → 1 → 2 is this lesson's real payoff. **And it's not just satisfying — it permanently changes how you respond to every repetitive task that comes after.**
 
 ---
 
 ## Exercises
 
-### Exercise 1: Run the quiz — let a skill teach you
+### Exercise 1: Use `/write-agent-skill` to Build `/summarize` by Hand
 
-> **Goal**: Walk through every concept above, then get graded and given targeted feedback by a purpose-built quiz-hosting skill.
+> **Goal:** Live through one cycle of "building a skill with a skill" — and confirm the result actually works.
 
-**What to do:**
+#### What to do
 
-1. In Claude Code, type:
+> 💡 **Heads up:** A reference [/summarize](.claude/skills/summarize) is already checked into this repo. But you should **rebuild it yourself anyway** — walking through it once with your own hands is worth ten reads of someone else's version.
 
-    ```
-    /what-is-agent-skill-quiz
-    ```
+1. **Get the spec straight in your head before you open your mouth.** Write a one- or two-sentence brief, like this:
 
-2. The skill will host a 20-question quiz:
-   - First 10 questions are **multiple choice** (4 options each).
-   - Last 10 are **short answer** — free-form natural language.
-3. **One question at a time.** After you answer, the skill will *immediately*:
-   - Reveal the correct answer (MCQ) or grade your response (short answer: **Poor / Average / Excellent**).
-   - Give a paragraph of feedback: why the right answer is right, what a strong response looks like, the key insight to take away.
-4. After question 20, the skill closes with:
-   - Your MCQ score (X / 10).
-   - Your short-answer breakdown (Excellent / Average / Poor counts).
-   - **Targeted review suggestions** — pointing you to specific sections of this README to revisit.
+   > *"I want a skill called `summarize` that accepts three input types: (1) pasted text, (2) a local file path, (3) a URL. The output should be a short summary."*
 
-**What you'll notice:**
+2. In Claude Code, run:
 
-- You're being taught by a **skill** — not by generic AI. It does *one thing* and does it consistently: same question order, same grading scale, same closing structure.
-- That consistency is the whole pitch of skills over plain prompts. Try asking generic Claude to "quiz me on agent skills." The questions will be different each time, the grading will drift, and you won't be able to use it as a real study tool.
-- When you answer the short-answer questions, **don't look back at the README**. Getting "Poor" or "Average" is fine — the point is to find out what's actually in your head, then patch the gaps.
+   ```
+   /write-agent-skill
+   ```
 
-> **Key insight**: You're not just taking a quiz. You're experiencing **what it feels like to be served by a well-built expert skill** — the kind of artifact you'll be building yourself starting in the next lesson.
+   Then paste your brief (or just say *"Build me a `/summarize` skill that accepts text, file paths, and URLs"*).
+
+3. `/write-agent-skill` will:
+   - Read its own bundled [official docs](.claude/skills/write-agent-skill/references/extend-claude-with-skills.md) first.
+   - Generate a spec-compliant `.claude/skills/summarize/SKILL.md`.
+
+4. **Audit what it produced.** Especially:
+   - Is the `description` tight enough? (Does it cover all three input types? Does it tell Claude when to reach for it?)
+   - Are the instructions ones you'd be happy to run every single time?
+
+   Not happy? **Tell `/write-agent-skill` to revise** — *"change this to..."* — it'll iterate with you.
+
+5. **Actually try it.** Pick a real article you've been meaning to read, a downloaded PDF, or a URL, and run:
+
+   ```
+   /summarize <paste your content / file path / URL here>
+   ```
+
+   Confirm the output matches what you wanted.
+
+#### What you'll notice
+
+- **You never wrote a line of `SKILL.md` syntax** — and yet you now own a fully compliant, working skill.
+- **You didn't even open the official docs.** `/write-agent-skill` read them for you.
+- This "I just state the goal; the expert handles the spec and the implementation" experience is **exactly how the rest of this course will work**.
+
+#### Key insight
+
+> You just used **one expert to build another**. **From today on, your first move when you want a new skill should be `/write-agent-skill`** — never write `SKILL.md` by hand again.
+
+---
+
+### Exercise 2: Build a Skill That Actually Solves *Your* Repetitive Pain
+
+> **Goal:** Apply today's method to yourself. Don't let what you learned stay attached to the demo example.
+
+#### What to do
+
+1. Take two minutes and think: **what's something you've asked AI more than three times in the past week?**
+   - Examples:
+     - *"Turn this Slack thread into action items, decisions, and open questions."*
+     - *"Check this SQL — is it going to be slow on a big table?"*
+     - *"Take this voice memo and clean it up into something I could send to a client."*
+     - *"Pull the key dates and dollar amounts out of this contract."*
+
+2. Pick the **highest-frequency** one. Not the most ambitious; not the most polished. **The one you do most often.**
+
+3. Run `/write-agent-skill` and hand it the brief.
+
+4. Once it's built, **use it today.** Feel firsthand how much faster `/skill-name` is than retyping the same prompt for the dozenth time.
+
+#### What you'll notice
+
+- Your `.claude/skills/` folder now has **two skills** — `/summarize` plus the one you built. **This is the start of your personal bench.** A week from now it might have five. A month from now, fifteen.
+
+#### Key insight
+
+> A skill's value isn't measured by how clever it is — it's measured by **how many times you actually invoke it**. **Build first, refine later.** A rough v1 you use today starts compounding immediately; a perfect v1 you never ship is worth zero.
 
 ---
 
 ## Reflection: What Did We Learn?
 
-Compressed to a few lines:
+Compressed to a few bullets:
 
-- **Mindset**: Before doing a task, build a goal-aligned expert who's good at the task, and hand it off. This recursion goes infinite — if you can't find the expert, build an expert at building experts.
-- **Mechanics**: A skill is a directory + a SKILL.md. The `description` in the frontmatter tells Claude when to use it. The body is a natural-language playbook for how it works.
-- **Why skills win**: Open standard, natural-language workflows (both flexible and controllable), composability (infinite nesting), on-demand loading (finite attention managed).
-- **The hardest part**: Writing a `description` that fires when it should and stays silent when it shouldn't. That's product design work, not documentation.
-- **The leverage gap**: Using AI beats 90%. **Building agents beats 99%.**
+- **Form:** The simplest skill is **a prompt that's been named and filed away** — no scripts, no extras, no runtime knowledge required.
+- **Method:** Use [/write-agent-skill](.claude/skills/write-agent-skill), the **mother skill**, to build other skills. You don't memorize `SKILL.md`; you describe the goal.
+- **The key muscle:** `description` decides whether your skill gets used at all. An inch too narrow halves your skill's reach. **It's product design, not documentation.**
+- **The mental shift:** You used one expert to build another — your first hands-on taste of "infinite nesting."
+- **Action item:** **Any prompt you've repeated three times, skill-ify on the spot.** That should be your reflex starting today.
 
 ---
 
 ## Mentor's Note
 
-**Why this lesson really matters:**
+**What I really want you to walk away with:**
 
-When I was sketching this lesson, I kept asking myself: *should I lead with progressive disclosure and context-saving?*
+Not *"I learned `SKILL.md` syntax."*
+Not even *"I learned how to use `/write-agent-skill`."*
 
-I cut it back. Pushed it to the end.
+What I want is this:
 
-Not because it isn't important — for practitioners, it's a genuine power move. But because if you're just starting out, **the thing that decides your long-term ceiling isn't token-saving technique. It's the "build the expert" mindset.**
+> **The next time you catch yourself retyping the same prompt, your first thought isn't "let me type it again" — it's "okay, time to turn this into a skill."**
 
-Technique you can pick up later. Mindset that's pointed wrong gets worse with time.
-
-What I want you to walk away with isn't "I learned a new way to write Claude Code config." It's:
-
-> **From now on, every time you want AI to help you do something, your first instinct shifts. Instead of "Claude, do X for me," it becomes "I should build an expert who does X."**
-
-You don't have to know how to write a skill yet. That's totally fine. **First the instinct, then the technique.** That order matters.
+That reflex, quietly and compounding, will reshape the quality of your output over the next twelve months.
 
 ---
 
-**A few insights worth restating:**
+**Why I put `/write-agent-skill` in *this* lesson, not a later one:**
 
-- **Building experts is what humans have always done.** Founders, GCs, casting directors, military commanders — the entire pattern of "find specialists, coordinate them, delegate" is millennia old. AI didn't invent the strategy. AI gave **you, as an individual**, the ability to run it at scale for the first time.
-- **A skill is not a longer prompt.** It's a *named, loadable, composable, persistent, cross-platform* object. Those properties change what's possible, not just what's convenient.
-- **Writing a description is design, not docs.** Before you write any skill, ask: *In what situations would someone need this expert? How would they describe their problem in their own words?*
+Because I want you doing skill-building **right** from your very first skill.
+
+Here's the cautionary tale: most people try to write their first `SKILL.md` by hand. They Google the docs. They copy a template. They futz with the frontmatter. They ship something. It fails to fire when they expect. They tweak the description. It still doesn't quite work. They give up — *"this is way more trouble than it's worth"* — and they never build another one.
+
+Don't take that path. **Outsource the grunt work to `/write-agent-skill`** and just focus on *"what do I want?"* That way you don't bounce off the syntax on the first try.
+
+> **Analogy:** When you remodel your kitchen, you don't go learn how to hang drywall yourself. You hire a contractor and tell them what the finished room should look like. `/write-agent-skill` is your contractor.
 
 ---
 
-**Next steps:**
+**One thing I want to inoculate you against:**
 
-Starting next lesson, you'll **actually build skills**. Real scenarios, real decomposition exercises, real description-writing practice.
+The first time `/summarize` works for you, you might think: *"Wait... that's it? That's a skill?"*
 
-Before that, here's the only thing I want you to do:
+Yes. **That's it.**
 
-> **Internalize "build the expert, then delegate." Run it through your head a few times. Try saying it out loud.**
+But **"simple" doesn't mean "low value."** A filed-away prompt, multiplied by the hundred times you'll use it over the next year, is not a linear payoff — it's **a compounding one**.
 
-If you can explain it cleanly to a friend who doesn't work with AI, you're already ahead of 90% of the field. The rest, we'll walk through together.
+Don't dismiss simple things. **The best engineers I know are the ones who aren't ashamed to ship "the smallest version of the right thing"** — what's shameful is grinding on something that looks impressive and nobody uses.
+
+---
+
+**One last action for you:**
+
+> Before you open AI and start typing your next request, take one beat: *"Have I said this before? Should this be a skill?"*
+
+A week from now, if your `.claude/skills/` folder has three new skills *you* built — this lesson really did its job.
 
 ---
 
 ## Quick Reference
 
-**Trigger the quiz:**
+**Invoke the mother skill to build new skills:**
 
 ```
-/what-is-agent-skill-quiz
+/write-agent-skill
+```
+
+**Use the summarize skill you built today:**
+
+```
+/summarize Some text you want summarized...
+/summarize ~/Downloads/some-article.pdf
+/summarize https://www.anthropic.com/news/some-article
 ```
 
 **Where skills live:**
 
-- Project-scoped (this repo only): `.claude/skills/<skill-name>/SKILL.md`
-- Personal (all your projects): `~/.claude/skills/<skill-name>/SKILL.md`
+- Project-level (this repo only): `.claude/skills/<skill-name>/SKILL.md`
+- Personal (works across every project — **highly recommended for `/write-agent-skill`**): `~/.claude/skills/<skill-name>/SKILL.md`
 
-**Minimal SKILL.md template:**
+**Minimal `SKILL.md` template (you don't need to memorize it — `/write-agent-skill` will generate it for you):**
 
 ```markdown
 ---
@@ -360,26 +357,28 @@ description: What this skill does. Use when [trigger conditions].
 
 # Instructions
 
-[Natural-language playbook for how this expert works.]
+[Plain-English instructions: how this expert should do its job.]
 ```
 
 **Key files in this lesson:**
 
-- `README.md` (you are here) — tutorial in English
-- `README-cn.md` — tutorial in Chinese
-- `.claude/skills/what-is-agent-skill-quiz/SKILL.md` — the quiz-hosting expert
-- `CLAUDE.md` — project entry point and dev setup
+- [README.md](README.md) (this document) — concepts and walkthrough
+- [.claude/skills/write-agent-skill/SKILL.md](.claude/skills/write-agent-skill/SKILL.md) — the mother skill
+- [.claude/skills/write-agent-skill/references/extend-claude-with-skills.md](.claude/skills/write-agent-skill/references/extend-claude-with-skills.md) — official docs the mother skill consults
+- [.claude/skills/summarize/SKILL.md](.claude/skills/summarize/SKILL.md) — the reference implementation of the demo skill
+- [CLAUDE.md](CLAUDE.md) — project entry point and dev setup
 
 ---
 
 ## References
 
-This lesson draws primarily from two official Anthropic docs:
+The mother skill `/write-agent-skill` mounts these two official Anthropic docs as its knowledge base:
 
 - [Agent Skills: Overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - [Use Skills in Claude Code](https://code.claude.com/docs/en/skills)
 
 Further reading (optional):
 
-- [Agent Skills open standard site](https://agentskills.io)
+- [Agent Skills open standard](https://agentskills.io)
+- [Anthropic's public skills repo (sample collection)](https://github.com/anthropics/skills)
 - [Anthropic Engineering Blog: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)

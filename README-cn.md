@@ -1,6 +1,6 @@
 # 02 - 你的第一个 Skill：从"写 prompt"到"造 expert"的最小一步
 
-> 上一课你建立了"先造 expert、再做事"的思维范式。这一课，你要**真的造出**第一个 expert——而且会发现："skill" 的最朴素形态，原来就是**一段被命名、被收纳、可被反复召唤的 prompt**。
+> 这一课，你要**真的造出**第一个 expert——而且会发现："skill" 的最朴素形态，原来就是**一段被命名、被收纳、可被反复召唤的 prompt**。
 
 ---
 
@@ -363,11 +363,11 @@ description: What this skill does. Use when [trigger conditions].
 
 **Key files in this lesson:**
 
-- [`README-cn.md`](README-cn.md)（本文档）— 概念讲解
-- [`.claude/skills/write-agent-skill/SKILL.md`](.claude/skills/write-agent-skill/SKILL.md) — 母亲 skill
-- [`.claude/skills/write-agent-skill/references/extend-claude-with-skills.md`](.claude/skills/write-agent-skill/references/extend-claude-with-skills.md) — 官方文档（母亲 skill 的"专业知识"外挂）
-- [`.claude/skills/summarize/SKILL.md`](.claude/skills/summarize/SKILL.md) — 本课造的示范 skill
-- [`CLAUDE.md`](CLAUDE.md) — 项目入口和开发环境
+- [README-cn.md](README-cn.md)（本文档）— 概念讲解
+- [.claude/skills/write-agent-skill/SKILL.md](.claude/skills/write-agent-skill/SKILL.md) — 母亲 skill
+- [.claude/skills/write-agent-skill/references/extend-claude-with-skills.md](.claude/skills/write-agent-skill/references/extend-claude-with-skills.md) — 官方文档（母亲 skill 的"专业知识"外挂）
+- [.claude/skills/summarize/SKILL.md](.claude/skills/summarize/SKILL.md) — 本课造的示范 skill
+- [CLAUDE.md](CLAUDE.md) — 项目入口和开发环境
 
 ---
 
