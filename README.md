@@ -1,30 +1,37 @@
-# 03 - Skill as a Workflow: From "One Prompt" to "A Whole Process With Rhythm"
+# 04 - Skill + Script: Giving AI a "Math-Capable Assistant"
 
-> In this lesson, what you'll build isn't another "named prompt" — it's **a full multi-step workflow**. A skill that decomposes a task the way a real human expert would, delivers a separate artifact at each step, and pauses for your feedback in between.
+> In this lesson, the skill you build **doesn't run on AI alone** — it carries a Python script along with it. Inside the skill, AI and code **split the work**: AI handles semantic judgment and creative expression, the script handles precise arithmetic and stable aggregation. This is the step from "using AI" to **"using AI like an engineer."**
 
 ---
 
 ## Overview
 
-Let's put the problem we're solving today right on the table:
+Let's put the pain we're solving today right on the table:
 
-> **When a task is genuinely "split-into-stages" by nature, asking AI to nail it in one shot is structurally bad.**
+> **AI is good at judgment but bad at exact arithmetic. Regex is good at exact matching but bad at reading natural language. Tasks where **neither alone** does the job — together they nail it.**
 
-Here's the most ordinary example imaginable:
+Here's an example **anyone can relate to.**
 
-You want to pick up something new — maybe Texas BBQ, maybe guitar, maybe personal finance, maybe machine learning. **You cannot just walk up to AI and say, "help me learn BBQ," and expect it to hand you back a perfect study plan in thirty seconds.**
+Over the past few months, you've watched some movies, shows, and documentaries, and you've been jotting quick notes into a folder — twelve files sitting in `~/Documents/watchlog/`. **The notes look totally different from each other:**
 
-Why not? Because that single ask hides **three completely different kinds of judgment** stacked on top of each other:
+- Some have the title in the filename (`2025-01-saltburn.md`), some only in a heading inside the body
+- Some rate things with "★★★★ (4/5)," some with "8/10," some just say *"that one made me cry"*
+- Some give a date ("Sat Jan 18"), some say "last weekend," some have no date at all
+- Some files cover a single movie; some cover three ("this week's MUBI binge")
+- Some are watched to the end, some are "bailed at 25 min" (DNF), some are rewatches ("third time")
 
-1. **First, understand the map of the field** — what regional styles exist? What's the entry path? What's the stuff beginners always get wrong?
-2. **Then curate the right resources for *you*** — do you want to read first or get hands-on first? How many hours a week do you really have? What do you already know?
-3. **Only then, schedule** — slot those resources into a realistic weekly plan based on your actual time budget.
+Now you want answers to **a bunch of natural questions:**
 
-If you ask AI to do all three in one shot, **it flattens them, blends them together, and phones in every layer** — giving you "a thing that looks comprehensive but where no single step is actually usable."
+- How many things have I watched in this window?
+- What genres did I rate 8 or higher?
+- I *say* I love thrillers, but **am I actually rating dramas higher**? Where does *stated* preference diverge from *revealed* preference?
+- Which themes have I only touched once or twice — but rated highly when I did? Those are the directions I should be exploring more.
 
-That's **the ceiling of a single-prompt skill.** What this lesson hands you is a tool for taking tasks that *should* be broken into steps and **actually breaking them into steps** — a skill whose insides are a **multi-step, paced, feedback-aware** workflow.
+**If you make AI do this alone:** it'll **nail the first half** (extracting *title / rating / genre / themes* out of these messy notes), and **then fall apart in the second half** — when it tries to compute average rating per genre across 12 entries, it **will almost certainly miscount**. It's not stupid; it's just that LLMs don't execute deterministic arithmetic — they autoregress.
 
-The star of this lesson is a skill called [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan). **Inputs:** what you want to learn, your starting point, your weekly time budget. **Outputs:** three distinct documents — a landscape map of the topic, a curated resource shortlist, and a week-by-week schedule. It **forces** the AI to separate those three pieces of judgment, do each one properly, and **pause in the middle to listen to you**.
+**If you make Python do this alone:** the script can stably compute averages, sort, find patterns — **but the first half is impossible**. How many points is "★★★★"? Does "bailed at 25 min" count as a DNF? Is "that one made me cry" a 9 or a 7? You can't regex any of that.
+
+**This lesson's tool glues the two together**: a skill called [/watchlog-insights](.claude/skills/watchlog-insights) — **AI translates the prose into structured records, Python aggregates the numbers deterministically, AI translates the numbers back into a human-friendly report.** A sandwich. Each layer does what it's actually good at.
 
 ---
 
@@ -32,221 +39,268 @@ The star of this lesson is a skill called [/plan-a-learning-plan](.claude/skills
 
 By the end of this lesson, you'll be able to:
 
-1. **See the structural difference between a workflow skill and a single-prompt skill** — the former isn't just "a longer prompt," it changes the AI's mode from "one shot" to "step-by-step collaboration."
-2. **Read a workflow skill and see how it's built** — open the SKILL.md for [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) and recognize that step decomposition, artifact structure, and the handoffs between steps are where the real muscle lives.
-3. **Actually run one end to end** — use [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) on something you genuinely want to learn, and walk away with a real plan.
-4. **Train an eye for "workflow shape"** — start spotting which tasks in your life are workflow-shaped and which are one-shot-shaped.
-5. **Understand why the *pauses* between steps are the real value** — the steps themselves aren't what makes a workflow expensive to replicate; it's the deliberate handoff where user feedback enters the loop.
+1. **Understand the natural division of labor between AI and scripts** — AI does semantics, judgment, expression; scripts do precise, stable, deterministic computation. **Tasks neither side handles alone, they handle perfectly together.**
+2. **Read the "AI sandwich" structure fluently** — fuzzy input → AI extracts structure → script aggregates → AI interprets → human-friendly output. **This is the engineering shape of a serious skill.**
+3. **Run a full sandwich end to end** — use [/watchlog-insights](.claude/skills/watchlog-insights) on the bundled sample notes and watch the AI → script → AI flow play out.
+4. **Verify "AI math drifts" firsthand** — you'll run a **controlled experiment**: ask AI to compute the *same* aggregates **without** the script, and watch it miss. **That moment of "oh, it really did miscount" is the most valuable thing you'll take away today.**
+5. **Understand why a script *not* entering context is actually an advantage** — the script's source code costs zero tokens; only its stdout enters context. This lets a skill carry **arbitrarily complex code** at **near-zero context cost**.
+6. **Develop the seed of "engineering judgment"** — when you see a new task, your first thought stops being "can AI do this?" and becomes **"which part of this should be AI, and which part should be a script?"**
 
 ---
 
 ## What You'll Build / Experience
 
-You don't need to build a skill from scratch this time — [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) is already in the repo. Your job is more important:
+All the code for today is **already in the repo** — you don't need to write Python yourself. The thing you're doing instead is **worth more than writing code:**
 
-1. **Run it for real.** Pick something you actually want to learn but haven't gotten around to, and produce all three documents — landscape map, resource shortlist, weekly plan. **This isn't homework — it's a personal asset.** When you finish, you take the plan with you.
-2. **Read its SKILL.md.** Get a feel for how a workflow skill is wired together. This is **the template you'll use later** when you build your own.
-3. **Train your "workflow eye."** In Exercise 2, you'll comb your own life and work for at least one task that should be split into steps — but which you've been muddling through with one-shot prompts.
+1. **Run [/watchlog-insights](.claude/skills/watchlog-insights)** on the bundled sample notes — [examples/04-Skill-Plus-Python-Script/watchlog](examples/04-Skill-Plus-Python-Script/watchlog) (12 deliberately-inconsistent watch-log notes) — and watch the full AI → script → AI flow.
+2. **Run the counter-demo** — have Claude compute one of the same aggregates **without** the script (e.g., "average rating per genre"), save its answer, and **compare it to the script's output**. **99% of the time you'll find at least one mistake** — that's the moment "why we need a script" stops being theory.
+3. **Read SKILL.md and analyze.py** — feel the shape of an "AI + script" skill from the inside. That shape is **your template** when you build one of your own.
+4. **Train the "division-of-labor eye"** — start seeing which tasks in your own life and work should be done by a script vs. by AI.
 
 ---
 
 ## Key Concepts
 
-### 1. Single-Prompt Skill vs. Workflow Skill: Where the Real Difference Lives
+### 1. What AI Can't Do Well / What Scripts Can't Do Well
 
-You already know what a single-prompt skill looks like:
+Let's lay both sides' blind spots out side by side.
 
-> *"You're a summarization expert. Take this content and return a summary in this format."* — one input, one output. **All the judgment crammed into one AI turn.**
+**Things AI (LLMs) handles badly:**
 
-A workflow skill is different. Inside it lives **a sequence of AI turns**, and each turn has:
+- **Exact arithmetic** — give it 12 numbers and ask for the average per category and it **will miscount or skip an entry**. Not because it's dumb — because what an LLM does is "predict the most plausible next token given context," which is not the same operation as "execute deterministic math."
+- **Stable repeatability** — the same input run twice might give **slightly different results**. For a narrative output, that's fine. For numbers, that's poison.
+- **Bulk traversal** — hand it 200 files and ask it to walk through each one, and it'll **silently forget some in the middle**. Its attention is finite.
 
-1. Its own **goal** (the sub-question it's solving)
-2. Its own **input** (from the user or the prior step's output)
-3. Its own **artifact** (a specific, structured document)
-4. And then it **pauses and waits for user feedback** before moving on
+**Things scripts (Python / regex) handle badly:**
 
-Why is that a qualitative change, not a quantitative one? Because **a lot of real tasks are inherently multi-turn** — one AI response can't simultaneously give you the panoramic understanding *and* the specific action plan. **Crammed into one turn, every layer of judgment gets diluted.**
+- **Variant recognition** — "★★★★," "8/10," "made me cry," "year's best" all mean "high rating." Try writing the regex for that. Fifty lines and you'd still miss some.
+- **Semantic inference** — "bailed at 25 min" ≈ DNF; a long enthusiastic paragraph ≈ high rating; "with my wife" and "with E" refer to the same person — none of this is **on the page**; it requires understanding.
+- **Noise tolerance** — when a note suddenly veers into *"Trader Joe's was out of frozen croissants today, ugh"*, a script doesn't know **to ignore that line**. AI does.
 
-> **Analogy:** You're remodeling your kitchen. You hire a contractor.
+> **Analogy:** You're hiring contractors to renovate your kitchen.
 >
-> - **The bad version:** You say "remodel my kitchen." Two days later they come back with blueprints, a budget, and a Gantt chart, all done. **You'll almost certainly hate at least one of them** — because they never confirmed whether you cook every night, whether kids run around the island, or whether your budget tops out at 30K or 80K.
-> - **The good version:** They talk with you first (**Step 1: understand the brief**), come back with three style direction boards for you to pick from (**Step 2: lock the direction**), and only then produce construction drawings (**Step 3: execute**). Between every step, they **stop and listen**.
+> - You **don't** ask the electrician to design the layout (they're an executor, not a designer).
+> - You **don't** ask the designer to wire the outlets (they're a thinker, not a precision-handler).
+> - You **hire both** and let them divide the work.
 >
-> A workflow skill is "good contractor behavior" applied to AI. **It's not about making AI never miss — it's about making AI stop at the right moments and put judgment back in your hands.**
+> AI + script is that division. **Force one to do the other's job and you get a bad job on both ends.**
 
 ---
 
-### 2. Anatomy of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan): What a Workflow Actually Looks Like
+### 2. The "AI Sandwich": The Core Structure
 
-Pop open [.claude/skills/plan-a-learning-plan/SKILL.md](.claude/skills/plan-a-learning-plan/SKILL.md) and you'll see it neatly written out as **Step 0 / Step 1 / Step 2 / Step 3**:
+The skill in this lesson is a textbook **sandwich**:
 
-- **Step 0 — Collect inputs**
-  - Ask in **one** message: What do you want to learn? Where are you starting from? How much time per week (honestly)?
-  - Key rule: **don't drip the questions out one at a time** — that's a terrible experience.
-  - Then **echo the inputs back** so the user can confirm before things start.
+```
+messy prose notes
+        ↓
+┌───────────────────────────────────────────────┐
+│ Layer 1: AI extraction                        │   ← AI's strength: semantics, variants, inference
+│ prose → structured JSON records               │
+└───────────────────────────────────────────────┘
+        ↓
+   /tmp/watchlog_extracted.jsonl
+        ↓
+┌───────────────────────────────────────────────┐
+│ Layer 2: Python aggregation                   │   ← Script's strength: arithmetic, stability
+│ JSONL → aggregated JSON                       │
+└───────────────────────────────────────────────┘
+        ↓
+   summary stats (JSON)
+        ↓
+┌───────────────────────────────────────────────┐
+│ Layer 3: AI interpretation                    │   ← AI's strength: insight, expression, recommendation
+│ numbers → human-friendly report               │
+└───────────────────────────────────────────────┘
+        ↓
+   your taste-profile narrative
+```
 
-- **Step 1 — Produce a Landscape Map**
-  - This document answers **one** question: what does this field actually look like?
-  - It contains: the main sub-areas, the authoritative voices, the common beginner traps, and **what you can safely skip for now**.
-  - When it's done, the AI **stops and asks**: *"Does this map roughly match what you expected? Anything you want zoomed in or out before we pick resources?"*
-  - Your feedback feeds directly into Step 2.
+**Why each layer can only be what it is:**
 
-- **Step 2 — Produce a Curated Resource Shortlist**
-  - Not a Google search dump — **3–5 resources, in the order you should consume them**, each there for a defensible reason.
-  - Every entry answers: **Why this one, why now, what you'll be able to do after it, what to watch out for.**
-  - There's a special section: *"Deliberately not on this list (and why)"* — calling out the popular resources that *aren't* on the shortlist, and the reason. **This section is what makes the shortlist 'curated' instead of 'comprehensive.'**
-  - Then it stops again: *"Anything out of reach? Anything you already did?"*
+- **Layer 1 has to be AI** — twelve notes, each formatted differently. No regex on earth extracts these reliably.
+- **Layer 2 has to be a script** — once the data is in JSONL form, the rest is "group, sum, sort, threshold." A script does it in one second with **completely stable results**.
+- **Layer 3 has to be AI** — turning "drama avg 8.1, thriller avg 6.7" into *"you tell yourself you like thrillers, but your actual taste is in literary drama"* — **that's expression, not calculation.**
 
-- **Step 3 — Produce a Week-by-Week Plan**
-  - The shortlist gets broken into specific weeks. Every week contains three things: **Inputs (what to consume), Output (what to make or do), and a Checkpoint (a yes/no question you can ask yourself).**
-  - The final week is always a **capstone** — a small but real artifact you can use or show.
-  - It also includes "if you fall behind, here's what to do" and "when to come back and revise the plan" — **a workflow doesn't just hand off a plan, it hands off the instructions for *using* the plan.**
-
-The whole SKILL.md is **under 200 lines** — but the entire SOP fits inside.
-
-> **Notice what's happening: the SKILL.md is the script for the workflow.** Write the script clearly, and the AI performs it consistently.
+> **That's the AI sandwich**: fuzzy → structured → fuzzy. **The bread is AI; the beef in the middle is the script.**
 
 ---
 
-### 3. The Pauses Between Steps Are Where the Value Actually Lives
+### 3. Anatomy of [/watchlog-insights](.claude/skills/watchlog-insights): What a Sandwich Skill Looks Like Inside
 
-A lot of people, looking at a workflow skill for the first time, focus all their attention on "what does each step produce." That's not wrong — but it's only half the story.
+Open both files side by side:
 
-What separates a workflow skill from a long prompt is **the handoff between steps**:
+- [.claude/skills/watchlog-insights/SKILL.md](.claude/skills/watchlog-insights/SKILL.md)
+- [.claude/skills/watchlog-insights/scripts/analyze.py](.claude/skills/watchlog-insights/scripts/analyze.py)
 
-- When Step 1 finishes, the AI **doesn't barrel into Step 2** — it hands you the landscape map and **waits** for either "looks good, keep going" or "I want this part deeper."
-- Same thing after Step 2 — before it builds your calendar, it asks: *"Anything on this list you've already done, can't access, or hate?"*
+A few things to notice:
 
-**Why does this matter so much?**
+1. **SKILL.md is explicitly labeled Phase 1 / Phase 2 / Phase 3** — the instructions tell the AI, "you handle layers 1 and 3; the script handles layer 2; don't cross the line."
+2. **SKILL.md gives a clear extraction schema** — `title / year / kind / watched_at / rating / finished / rewatch / who_with / genres / themes`, with **normalization rules for the variants** ("★★★★" → 8, "DNF after 25 min" → null). **This schema is the contract between AI and script** — AI's output has to satisfy it so the script can do its job.
+3. **SKILL.md says, in so many words, *"Never compute aggregates yourself."*** This line is critical. Without it, AI will *helpfully* try to do the arithmetic on its own — **and miscount.** This rule forces the math to live in the script.
+4. **analyze.py does exactly one thing**: read JSONL → write JSON to stdout. **No file side-effects, no log spam, no questions back to the AI** — pure `input → output`. This pure-function shape is what makes the script stable, testable, and trivially debuggable.
 
-Because the judgments the AI makes in Step 1 (*"this field has five sub-areas"*) **directly shape** Step 2's resource picks, and **indirectly shape** Step 3's pacing. **A 5-degree miss in Step 1 becomes a 30-degree miss by Step 3** — and the only place you can correct it at a 5-degree cost is *right after Step 1*.
+The whole skill is ~300 lines total (SKILL.md 113 + analyze.py 182) — **and that's enough to make it work end-to-end.**
 
-> **Analogy:** Imagine you're picking a contractor for a kitchen remodel and you *don't* lock the style direction at the kickoff meeting. Two weeks later, all the cabinets and appliances have been ordered. Now you realize, *"actually, I wanted Scandinavian, not farmhouse."* **The sunk cost has already happened.**
+---
+
+### 4. The Key Insight: Scripts Don't Enter Context, So They Can Be As Complex As You Want
+
+This section is the **second big "oh" of the lesson.**
+
+When Claude runs this command:
+
+```bash
+python .claude/skills/watchlog-insights/scripts/analyze.py /tmp/watchlog_extracted.jsonl
+```
+
+Here's what enters context:
+
+- **The command line itself** (one line)
+- **The script's stdout** (~50 lines of JSON)
+- **The script's source code** — all 182 lines of Python — **does not enter context.**
+
+What does that mean in practice?
+
+> **It means you can pack arbitrarily complex Python logic into a script for near-zero token cost.**
+
+If you forced AI to do this aggregation **inside the prompt**:
+
+- You'd have to dump the contents of all 12 notes into context (thousands of tokens)
+- You'd have to spell out the algorithm in the prompt (hundreds more)
+- AI would read and compute at the same time — **and might still miscount.**
+
+With a script:
+
+- The note contents are read once during Layer 1, then condensed into ~50 lines of JSONL (**massively smaller after structuring**).
+- The algorithm is **encapsulated inside the .py file — Claude doesn't have to read that code to invoke it.**
+- The output is a clean ~50-line JSON that Layer 3 can digest cheaply.
+
+**So skill + script isn't "writing scripts for the sake of writing scripts."** It wins on **context size, token cost, and stability** simultaneously. That's engineering-grade elegance.
+
+> **Analogy:** You hired an accountant to do your taxes.
 >
-> A workflow skill forces the "lock the direction" moments to actually happen. The pauses aren't politeness — **they're how you catch expensive mistakes while they're still cheap.**
-
-This is also why those *"Wait for the user's answer before going to Step N"* instructions inside the SKILL.md, even though they look fussy, **absolutely cannot be removed**. They're the joints of the workflow.
-
----
-
-### 4. A Workflow Skill ≠ a Hardcoded Script
-
-Here's a trap beginners fall into:
-
-> *"If the process is this rigid, why not just write it as a Python script?"*
-
-You can't. **Because each step's output requires judgment, taste, and contextual weighing — not mechanical execution.**
-
-Let's walk through it:
-
-- **Step 1's judgment:** How many "sub-areas" does Texas BBQ have? Brisket, ribs, sausage, sides — where do the boundaries lie? Some references split them one way, others split them differently. **And that boundary has to be drawn dynamically based on the learner's starting point** — the map you draw for someone who's never used a smoker should be different from the one you draw for someone who's already done a couple of brisket cooks.
-
-- **Step 2's judgment:** What counts as "a beginner-friendly resource for someone with three hours a week"? That's **taste** — a combined judgment about density, pacing, feedback loop length, prerequisite knowledge, even the writing style. **There's no formula.**
-
-- **Step 3's judgment:** The same book might be one chapter per week for an absolute beginner, or three chapters per week for someone with momentum. **That pacing flexes with the learner's situation and feedback.**
-
-**These are all "soft" judgments** — a script can't write them, but AI can, and AI is *good* at them.
-
-> **The right framing for a workflow skill:** it packages tasks where *"judgment is needed, but the *shape* of the judgment is stable"* into a re-runnable process. **The form is script-like; the soul is AI.**
+> - **The amateur version**: you make the accountant come over to your kitchen, work **in front of you**, **with your pen and paper**, **explaining every step** as they go. Slow, exhausting, error-prone.
+> - **The professional version**: you hand them the records, they go back to their office and do the math with their tools, and they hand you the final numbers.
+>
+> A script is the accountant's office. **Don't make them work at your kitchen table.**
 
 ---
 
-### 5. The Hidden Theme: You're Decomposing an Expert's Workflow
+### 5. When to Use a Script vs. When to Use AI
 
-Writing a workflow skill is, fundamentally, **taking what a real human expert does in their head and breaking it into N visible steps**:
+After the first four sections you should have a feel for it. Here's the rule of thumb compressed to one line:
 
-- A **real learning coach**, when helping you map out a study plan, also does this: figure out what you want, figure out where you're starting, draw the map, pick resources, schedule it.
-- A **real interior designer** doing your remodel also does this: understand the brief, present style directions, produce construction drawings.
-- A **real interview coach** prepping you also does this: research the company, list likely questions, mock-interview you.
+> **Want it "right" — script it. Want it "understood" — AI it.**
 
-**A workflow skill = an expert's process, encoded as steps an AI can execute.**
+Concretely, things that **belong in a script:**
 
-The better you get at **spotting** these "should-be-multi-step" tasks in your life and work, the more skills you'll be able to build — and the more valuable each one will be. **That eye for workflow shape is worth more than any specific SKILL.md syntax knowledge.**
+- Date/time arithmetic ("what's 35 days from now?" — the script gets it instantly; AI is often off by a day)
+- Numeric stats (sum / average / group-by / sort / percentile)
+- File traversal + pattern matching ("find every row in every CSV where amount > 100")
+- Calling external APIs (you don't want AI fat-fingering a URL or a token)
+- Producing deterministic artifacts (PDF / HTML / spreadsheets / charts)
+
+Things that **belong in AI:**
+
+- Parsing unstructured text (prose, emails, chat logs, messy notes of every shape)
+- Tagging data semantically (sentiment, theme, intent)
+- Writing human-readable output (reports, emails, justification text)
+- Making taste-level choices among candidates (recommend, rank, filter)
+
+> **Engineering-grade skill design = before you write a new skill, mentally "draw the line"** — what belongs to AI before the line, what belongs to a script after, and where the line gets crossed back and forth. **The cleaner that line, the better, cheaper, and more stable your skill.**
 
 ---
 
 ## Exercises
 
-### Exercise 1: Run [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) on Something You Actually Want to Learn
+### Exercise 1: Run [/watchlog-insights](.claude/skills/watchlog-insights) and Watch the Full Sandwich
 
-> **Goal:** Live through one full workflow — from input collection through the weekly plan. Three steps, two pauses, three artifacts.
+> **Goal:** See AI → script → AI play out end to end.
 
 #### What to do
 
-1. **Pick something you genuinely want to learn but haven't gotten around to.** Three criteria:
-   - You **actually want** to learn it — don't manufacture a topic just to do the exercise.
-   - You **haven't started** — if you're already mid-stream, the workflow's value gets diluted.
-   - Scope is **specific but not tiny**. "I want to learn programming" is too big; "I want to learn how to make one good chocolate chip cookie recipe" is too small. Aim for something like *"I want to take photos with my phone I'd actually post on Instagram,"* *"I want to understand my own stock option grant well enough to ask smart questions about it,"* or *"I want to play 'Take Me Home, Country Roads' on guitar at the next family barbecue."*
+1. **Browse the sample notes first** — open a couple of files in your editor:
+
+   ```
+   examples/04-Skill-Plus-Python-Script/watchlog/
+   ```
+
+   You'll see 12 notes **deliberately inconsistent**: some neatly formatted, some one-liners, one file covering three movies, one DNF, two rewatches… **That messiness is the whole point of this skill — it's what justifies its existence.**
 
 2. In Claude Code, run:
 
    ```
-   /plan-a-learning-plan
+   /watchlog-insights examples/04-Skill-Plus-Python-Script/watchlog
    ```
 
-3. It'll ask three things (topic / starting point / weekly hours). **Answer honestly** — especially the weekly hours. Report the **realistic** number, not the "I wish I could put in" number.
+3. **Phase 1 (watch AI extract):** the skill reads each note and writes a structured record per entry into `/tmp/watchlog_extracted.jsonl`. Then it **pauses, shows you the list of titles it extracted**, and asks if you want to sanity-check. **Actually sanity-check it** — pick two of the weirder files (e.g., `dnf-the-killer.md` or `march-mubi.md`) and ask Claude to read out the JSON it extracted from each. **You'll see its inferences are grounded** — "DNF" because the note literally says "bailed at 25 min"; `march-mubi.md` produces 3 records because one file covered 3 movies.
 
-4. **Walk through the workflow step by step:**
-   - Step 1 hands you a **landscape map**. **Stop. Read it.** If something needs more depth or less, **say so** — this is your "lock the direction" moment.
-   - Step 2 hands you a **resource shortlist**. **Stop again.** If anything is paywalled, in a language you don't read, or already done, **say so** — it'll re-curate.
-   - Step 3 hands you a **week-by-week plan** with checkpoints, a capstone, and instructions for what to do if you fall behind. **Save this.**
+4. **Phase 2 (watch the script aggregate):** tell Claude "continue." It'll run `python .claude/skills/watchlog-insights/scripts/analyze.py /tmp/watchlog_extracted.jsonl` and **print the script's stdout JSON for you to inspect**. **Read it carefully** — you'll see `by_genre`, `recurring_themes`, `underrated_seeds`, `longest_gap_days` — **every number computed by the script, not by AI.**
 
-5. **Save the three artifacts somewhere you'll actually open.** This isn't a homework assignment — it's a real plan you can start executing tomorrow.
+5. **Phase 3 (watch AI interpret):** once the script's output is in, Claude writes a **human-readable taste-profile report**. Notice that it's **not just restating the data** — it turns "drama avg 8.1, thriller avg 6.7" into an actual insight like *"you say you like thrillers, but…"*. **That's the AI doing what only AI can do at the top of the sandwich.**
 
 #### What you'll notice
 
-- **AI doesn't dump all three on you at once** — it **forces** the pause. That difference vs. a one-shot prompt is the gut-level lesson of the day.
-- **Each artifact stays narrow and stays distinct.** The map isn't the list, the list isn't the calendar — three documents, three jobs.
-- **Your feedback shapes what comes next.** What you say after Step 1 reorders Step 2's picks. What you say after Step 2 changes Step 3's pacing. This isn't "re-run with new parameters" — it's "catch what you said and keep going."
+- **AI is excellent at Layer 1** — across 12 inconsistently-formatted notes, it pulls out title / rating / themes from each one. **No regex could do that.**
+- **The script is rock-solid at Layer 2** — the monthly cadence, the per-genre averages, the "high-rated but rare theme" seed recommendations — **every number is correct and would be identical on a second run.**
+- **AI is alive at Layer 3** — same data, but it produces a taste profile, surfaces undervalued directions, and gives you one specific next-month pick. **No script could do that.**
 
 #### Key insight
 
-> You weren't asking AI to *make you* a learning plan. **You were making a learning plan *with* a coach.** A workflow skill changes the experience from "one-shot output" to "multi-stage collaboration" — that's a dimensional upgrade, not a quantitative one.
+> You just watched **three tools each doing what they're actually good at**. AI didn't try to do arithmetic. The script didn't try to write prose. **That's what "right" looks like in this lesson.**
 
 ---
 
-### Exercise 2: Spot a Workflow Candidate in Your Own Life
+### Exercise 2: The Counter-Demo — Make AI Compute Without the Script
 
-> **Goal:** Train the eye for workflow shape. **This is the most valuable skill from today's lesson.**
+> **Goal:** Verify firsthand that AI math drifts. That moment of "oh, it really did miss something" is the most durable thing you'll take from this lesson.
 
 #### What to do
 
-1. Take five minutes and list at least three things you've done in the past month that **should have been broken into stages but you handled ad-hoc**. Examples:
+1. **Open a brand-new chat** (not the one you ran `/watchlog-insights` in — you don't want context contamination).
 
-   - Planning a Thanksgiving dinner for a dozen relatives (menu → shopping list → cook-day timeline)
-   - Making a major purchase decision (needs list → candidate comparison → final pick with reasoning + a "what to check at 30 days" note)
-   - Doing an end-of-year personal review (facts of the year → lessons extracted → next-year priorities)
-   - Building **any kind of recommendation for a friend or family member** (understand their preferences → candidate set → final rec with the reasoning)
-   - Planning a road trip (destinations → daily itinerary → packing list)
+2. **Manually paste the contents of the 12 sample notes into the chat** and ask Claude to **do the aggregation itself** — no scripts, no code, just AI:
 
-2. **Pick the one that comes up most often** — the one you'll do again multiple times in the next year.
+   > *"Below are 12 watch-log notes. Please:
+   > (1) extract `title`, `rating` (normalize to 1–10), `genres`, `themes` from each.
+   > (2) compute the average rating per genre, sorted high to low.
+   > (3) list every theme that appears **exactly once** and is rated ≥ 8.
+   > Give me the results directly — do not write code."*
 
-3. In your head (or on paper), walk it through: **if this were 3 steps, with each step producing a distinct artifact, and a pause in the middle for user feedback — what would each step look like?**
-   - You don't need to actually build the skill. **This is a thinking exercise.**
-   - Grab a notebook. Write Step 1 / Step 2 / Step 3 as headings, and describe each step's artifact structure in five lines or less.
+   Then paste the 12 notes.
 
-4. **(Optional)** Take that sketch and run `/write-agent-skill` to actually generate the skill.
+3. **Save its answer.**
+
+4. **Run `/watchlog-insights`** and save the Phase 2 (script) output too.
+
+5. **Compare the two outputs.** Look especially at:
+   - **Per-genre averages** — AI tends to **drop a movie, double-count one, or miss a genre by 0.1–0.3.**
+   - **"Theme appears exactly once, rating ≥ 8"** — AI tends to **miss one or include a false positive.**
+   - **Total record count** — if any notes cover multiple movies (like `march-mubi.md`), AI might **count the file as 1 record instead of 3.**
 
 #### What you'll notice
 
-- **You'll realize there are way more "workflow-shaped" tasks in your life than you thought** — you've been handling them with one-shot prompts or by white-knuckling them in your head.
-- Once you can **describe a task as a 3-step process**, **you're basically done designing the skill** — turning it into SKILL.md is `/write-agent-skill`'s job.
+- **AI isn't wrong every time — it's **unstable**.** Run it three times and you'll see three different mistakes in three different places. **The script is always right.**
+- **When you actually see AI drop a movie from its averages, that moment is worth remembering forever.** From today on, you'll have a **gut-level resistance** to "let AI just do the math."
+- You'll understand why the *"Never compute aggregates yourself"* line inside SKILL.md is **absolutely non-negotiable.** Without it, AI will *helpfully* take the script's job — and miss.
 
 #### Key insight
 
-> **The eye for workflow shape is worth more than any specific syntax knowledge.** How many workflows you can recognize determines how many skills you'll build for yourself over your lifetime. **Train recognition first, syntax second.**
+> **This isn't "AI is bad." It's "AI is bad at this specific thing."** Like asking a brilliant novelist to do your SAT math — they're not dumb; they're being used wrong. **Understanding that distinction is what separates *using AI* from being *used by* AI's apparent omnipotence.**
 
 ---
 
 ## Reflection: What Did We Learn?
 
-A few bullets to compress today:
+Compressed to a few bullets:
 
-- **The form:** A workflow skill isn't "a longer prompt" — it's **a sequence of AI turns**, each with its own goal, artifact, and user handoff.
-- **The structure:** A standard workflow skill = Step 0 (collect inputs) + Step 1..N (one structured artifact per step) + an explicit *"pause and wait for feedback"* between each step.
-- **The core value:** **The pauses between steps are what make a workflow worth more than a long prompt.** They let you correct a 5-degree miss at a 5-degree cost — instead of a 30-degree miss at 30x the cost.
-- **Not a script:** Every step requires judgment, taste, contextual weighing — script can't write those, AI can. **Form is script-like, soul is AI.**
-- **The mental shift:** You can now take **a real human expert's working process** and encode it as steps an AI can run. **The eye for workflow shape > the hand that writes SKILL.md.**
+- **The core claim:** AI is stable at semantic and creative work, unstable at exact arithmetic. Scripts are the opposite. **Give each task to the tool that's good at it.**
+- **The "AI sandwich":** fuzzy input → AI extracts structure → script aggregates → AI interprets → human-friendly output. **Bread is AI; beef in the middle is script.**
+- **The critical instruction:** put *"Never compute aggregates yourself"* explicitly into SKILL.md — without it, AI will helpfully take the script's job and miscount.
+- **The context bonus:** the script's source code **doesn't enter context** — only stdout does. **Arbitrary code complexity at near-zero token cost.** This is how skills scale to engineering complexity.
+- **The rule of thumb:** **"right" → script; "understood" → AI.** The cleaner you cut that line, the better the skill.
+- **The mental shift:** you've moved from "using AI" to "**using AI like an engineer**" — every new requirement, you now **draw the line first.**
 
 ---
 
@@ -254,48 +308,52 @@ A few bullets to compress today:
 
 **What I really want you to walk away with:**
 
-Not *"I can build workflow skills now."*
+Not *"I can build skills with scripts now."*
+Not even *"I know AI math drifts."*
+
 What I want is this:
 
-> **The next time you're about to ask AI for something multi-turn, your first thought isn't "let me write a longer prompt" — it's "let me break this into a few steps."**
+> **The next time you see a new requirement, your first thought stops being "can AI do this?" and becomes "which part of this should AI do, and which part should the script do?"**
 
-That reflex will quietly open up real daylight between you and most people using AI. The mainstream answer to "AI's response wasn't quite right" is *"let me ask in more detail next time."* That's like topping up a contractor's brief while they're already framing the walls — inefficient, painful, and rarely lands well.
-
-You, starting today, respond with **"we should split this into stages."** That's the upgrade from *user* to *process designer*.
+That's the upgrade from user to engineer. **It's not a flex — it saves you time, accidents, and embarrassment.** The earlier you install this "division-of-labor eye," the more elegant every skill you build from here will be.
 
 ---
 
-**Why I chose "learn a new topic" as today's example:**
+**Why I picked "analyze your watch log" as the example for this lesson:**
 
-Because **every adult walking around has at least one thing they want to learn but haven't started.** I didn't want this lesson's workflow to be a simulation — a thing you build, demo once, and never touch again.
+Because it **hits all three things at once:**
 
-> The three artifacts you produced today with [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) aren't homework artifacts. **They're a real plan you can open up tonight and start executing tomorrow.**
->
-> I'm putting my thumb on the scale here: I want this course to do more than "teach you how to build skills." I want it to **actually unblock something real in your life.** If a month from now you've genuinely started learning something because of this lesson — then we did more than cover concepts, **we moved a thing.**
+1. **Everyone watches something** — movies, TV, documentaries. Nobody can't relate.
+2. **AI genuinely adds value on both ends** — translating prose into structure, then translating numbers into insight. **Regex can't do either end.**
+3. **AI genuinely fails in the middle** — averaging ratings across 12 movies by genre, AI **will** drop something or miscount.
+
+If I'd picked an example where AI could nail the math on its own, **you'd never feel why the script is necessary** — and this lesson's "oh" wouldn't happen.
+
+> The sample data is **intentionally inconsistent** — title in the filename or in a heading; rating as stars or fraction or feeling; one file per movie or three; DNFs; rewatches; ambiguous dates. **That messiness isn't a bug — it's the feature.** It's what lets you feel, viscerally, why "AI parse beats regex parse" on this layer.
 
 ---
 
 **One thing I want to inoculate you against:**
 
-After your first run of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan), you might think: *"Honestly... the gap between this and a long prompt one-shot isn't that big."*
+After Exercise 2, you might think: *"AI wasn't really *wrong*, just a little off — close enough."*
 
-**You feel that way because your topic wasn't ambitious or real enough.**
+**"Close enough" is unacceptable in engineering.**
 
-Try running it again on *"I want to understand my own equity grant well enough that I can negotiate at my next job."* You'll *immediately* feel why the pauses can't be skipped — what you say after Step 1 (*"the part I really don't get is vesting"*) reroutes Step 2 and Step 3 entirely.
+Picture using that same method to give your boss a quarterly sales summary — "close enough" translates to *"there's a 5% chance each number is off by 3%."* In the meeting, your boss asks, "wait, why is Q3 different by 1.5% from what you told me last time?" **Hello, awkward silence.**
 
-> **Don't test workflow skills on tasks where one-shot would obviously have worked — you can't feel the difference there.**
->
-> Workflow skills shine on tasks that **fall apart without staging**. The more you can spot those tasks, the more this lesson will pay you back.
+> Skill + script's real purpose is **moving the things that can't be wrong out of AI's drift zone** and into a place that always gives the same answer. **This isn't optimization — it's the bare minimum for engineering trust.**
 
 ---
 
-**One last move for you:**
+**One last action for you:**
 
-> Tonight, save the weekly plan that came out of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) to a new doc somewhere you'll see it — name it something like "My plan to learn X, starting [date]."
+> After you run [/watchlog-insights](.claude/skills/watchlog-insights), **actually save the taste-profile report somewhere** — Obsidian, Notion, a plain text file on your desktop, doesn't matter.
 >
-> Then tomorrow, **actually do Week 1.**
+> **Come back in a month and run it again.** You'll have a second report. **Compare the two** — you'll see small drifts in your taste, new themes that surfaced, and whether you actually started exploring the "underrated seeds" the first report flagged.
+>
+> **This is the engineer's version of "talking to yourself"** — converting the fuzzy "I feel like my taste is shifting" into **two comparable datasets.**
 
-A month from now, if you can say *"I'm in Week 4 of learning X"* — this lesson didn't just teach you a concept, **it opened a door for you.**
+A month from now, if your `~/Documents/watchlog/` has five new notes in it and your second report **actually captures the drift** — this lesson didn't just teach you a concept, **it gave you a new pair of eyes.**
 
 ---
 
@@ -304,50 +362,49 @@ A month from now, if you can say *"I'm in Week 4 of learning X"* — this lesson
 **Invoke the star skill of this lesson:**
 
 ```
-/plan-a-learning-plan
+/watchlog-insights examples/04-Skill-Plus-Python-Script/watchlog
 ```
 
-**It will produce three artifacts in order:**
+Or run it on your own notes:
 
-1. Landscape Map
-2. Curated Resources
-3. Week-by-Week Plan
+```
+/watchlog-insights ~/Documents/watchlog
+```
 
-Between each one, it **pauses and waits for your feedback** — don't just say "continue." Actually respond.
-
-**Workflow skill design template (when you build your own, start from this shape):**
+**Sandwich-skill template (use this shape when you build your own):**
 
 ```markdown
 ---
-name: your-workflow-skill
-description: <what this skill does + when the user should reach for it>
+name: your-skill
+description: <what this skill does + when the user should trigger it>
 ---
 
 # Instructions
 
-## Step 0 — Collect inputs
-[Ask key inputs in one message, then echo them back to confirm.]
+You work in three phases. Phase 1 and 3 are yours. Phase 2 is the script's.
+**Never compute aggregates yourself.**
 
-## Step 1 — Produce [Artifact A]
-[Structure of Artifact A. End with a pause + invite feedback.]
+## Phase 1 — Extract structured records (AI)
+[Instructions for turning fuzzy input into structured JSON + schema]
+[Write results to /tmp/xxx.jsonl]
+[Pause for user sanity check]
 
-## Step 2 — Produce [Artifact B]
-[Structure of Artifact B. End with a pause + invite feedback.]
+## Phase 2 — Run the script (deterministic)
 
-## Step 3 — Produce [Artifact C]
-[Structure of Artifact C. End with a wrap-up note.]
+`python .claude/skills/your-skill/scripts/analyze.py /tmp/xxx.jsonl`
 
-## Hard rules
-- One step at a time.
-- Explicit pause between steps. Wait for feedback before proceeding.
-- Don't collapse multiple steps into one AI turn.
+
+## Phase 3 — Interpret the stats (AI)
+[Turn the script's JSON + original records into a human-readable report]
 ```
 
 **Key files in this lesson:**
 
 - [README.md](README.md) (this document) — concepts and walkthrough
-- [.claude/skills/plan-a-learning-plan/SKILL.md](.claude/skills/plan-a-learning-plan/SKILL.md) — the workflow skill at the center of this lesson
-- [.claude/skills/write-agent-skill/SKILL.md](.claude/skills/write-agent-skill/SKILL.md) — the mother skill (use it when you want to build a workflow skill of your own)
+- [.claude/skills/watchlog-insights/SKILL.md](.claude/skills/watchlog-insights/SKILL.md) — the star skill's instructions
+- [.claude/skills/watchlog-insights/scripts/analyze.py](.claude/skills/watchlog-insights/scripts/analyze.py) — the aggregation script (pure stdlib, no external deps)
+- [examples/04-Skill-Plus-Python-Script/watchlog](examples/04-Skill-Plus-Python-Script/watchlog) — 12 deliberately-inconsistent sample notes
+- [.claude/skills/write-agent-skill/SKILL.md](.claude/skills/write-agent-skill/SKILL.md) — the mother skill (use it when you want to build your own AI + script skill)
 - [CLAUDE.md](CLAUDE.md) — project entry point and dev setup
 
 ---

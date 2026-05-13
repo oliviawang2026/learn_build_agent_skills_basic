@@ -13,3 +13,7 @@ Build your first real skill. The simplest skill is just a named, filed-away prom
 ## 03-Skill-As-A-Workflow
 
 Move from single-prompt skills to multi-step workflows. A workflow skill encodes an expert's process as Step 0 (collect inputs) + Step 1..N (each producing a distinct, structured artifact) + explicit pauses for user feedback between steps. Run `/plan-a-learning-plan` on something you actually want to learn and produce three real artifacts — landscape map, curated resources, weekly plan. Train the eye for spotting workflow-shaped tasks in your own life.
+
+## 04-Skill-Plus-Python-Script
+
+Pair a skill with a Python script. The "AI sandwich" pattern: AI extracts structure from messy input → script aggregates deterministically → AI interprets the numbers as a narrative. Run `/watchlog-insights` on a dozen inconsistently-formatted watch-log notes, then run a counter-demo where AI tries the same math without the script — and watch it drift. The rule installed: "right" → script, "understood" → AI.

@@ -1,63 +1,60 @@
-# Run a Real Workflow — and Train Your "Workflow Eye"
+# Run the AI Sandwich — and Watch AI's Math Drift
 
 ## Objective
 
-The point of this lesson isn't to understand "workflow skills" academically. It's to install two reflexes: **(1) when a task is multi-stage, your default is to break it into steps, not to write a longer prompt; and (2) you start spotting workflow-shaped tasks in your own life.** This ticket walks you through running [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) on something you actually want to learn, then turning your attention to your own workflows.
+The point of this lesson isn't to learn how to write Python scripts. It's to install two reflexes: **(1) when a new requirement shows up, you stop asking "can AI do this?" and start asking "which part is AI's and which part is the script's?"; and (2) you have first-hand, viscerally-felt evidence that AI math drifts on tasks like aggregation — so you instinctively keep arithmetic out of the AI layer.** This ticket walks you through running [/watchlog-insights](.claude/skills/watchlog-insights) on the bundled sample data, then doing a counter-demo where you ask AI to do the same math without the script.
 
-Read the tutorial: [03 - Skill as a Workflow](https://github.com/easyscale-academy/learn_build_agent_skills_basic-project/tree/03-Skill-As-A-Workflow/)
+Read the tutorial: [04 - Skill + Script](https://github.com/easyscale-academy/learn_build_agent_skills_basic-project/tree/04-Skill-Plus-Python-Script/)
 
 ## Actionable Items
 
 1. **Read `README.md` (or `README-cn.md`) end-to-end.** Pay extra attention to:
-   - Key Concept 1 — why "one prompt" can't carry multi-stage judgment.
-   - Key Concept 2 — the anatomy of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) (Step 0/1/2/3, what each step produces).
-   - Key Concept 3 — why the pauses between steps are where the real value lives.
-   - Key Concept 4 — why a workflow skill is not a script (it needs judgment, not mechanical execution).
+   - Key Concept 1 — what AI fails at vs. what scripts fail at.
+   - Key Concept 2 — the AI sandwich (fuzzy → structured → fuzzy).
+   - Key Concept 4 — why scripts not entering context is an advantage, not a limitation.
+   - Key Concept 5 — the rule of thumb: "right" → script, "understood" → AI.
 
-2. **Open [.claude/skills/plan-a-learning-plan/SKILL.md](.claude/skills/plan-a-learning-plan/SKILL.md) and read it.** Spend 5 minutes. Notice three things: how Step 0 collects inputs in one shot, how each step's artifact has a fixed structure, and where the "wait for the user's answer before going to Step N" instructions live.
+2. **Browse the sample notes.** Open a few files in [examples/04-Skill-Plus-Python-Script/watchlog](examples/04-Skill-Plus-Python-Script/watchlog) — pick ones that look different (e.g., a one-liner, a long prose review, a multi-movie weekly recap, a DNF). **Notice how varied the formats are.** That variation is exactly what regex can't handle and what AI can.
 
-3. **Pick a real topic you want to learn.** Three rules:
-   - It's something you **actually want** to learn — no manufactured topics.
-   - You **haven't started yet** — if you're already deep in, the workflow's value gets blunted.
-   - Scope is **specific but not tiny** — e.g., *"take phone photos I'd actually post on Instagram,"* *"understand my own equity grant well enough to ask smart questions,"* *"play one full song on guitar."*
+3. **Open [.claude/skills/watchlog-insights/SKILL.md](.claude/skills/watchlog-insights/SKILL.md) and skim it.** Spot four things:
+   - The Phase 1 / Phase 2 / Phase 3 labels (the sandwich is named explicitly).
+   - The extraction schema (the "contract" between AI and script).
+   - The `Never compute aggregates yourself` line (the rule that keeps AI from doing the script's job).
+   - The `Match the user's language` rule (so a Chinese watchlog produces a Chinese report).
 
-4. **Run the workflow:**
+4. **Open [.claude/skills/watchlog-insights/scripts/analyze.py](.claude/skills/watchlog-insights/scripts/analyze.py) and skim it.** You don't need to read every line. Just notice: it's pure stdlib, it does one thing (read JSONL → emit JSON), and it has no side effects. **That shape is your template.**
+
+5. **Run the skill on the bundled data:**
 
    ```
-   /plan-a-learning-plan
+   /watchlog-insights examples/04-Skill-Plus-Python-Script/watchlog
    ```
 
-   Hand it the topic, your honest starting point, and your **realistic** weekly hours (not aspirational).
+6. **Sanity-check Phase 1's extraction.** When the skill pauses after extraction, **don't just say "continue."** Ask Claude to read out the JSON it extracted from one or two specific files (e.g., `dnf-the-killer.md`, `march-mubi.md`) and verify the inferences make sense — DNF marked correctly, multi-movie file producing multiple records, etc.
 
-5. **Walk through all three steps. Stop and respond at each pause.** Specifically:
-   - After Step 1 (Landscape Map): read it carefully. If something needs more depth or feels off, say so before continuing.
-   - After Step 2 (Curated Resources): if anything is out of reach (paywalled, language barrier, already done, can't stand it), say so before continuing.
-   - After Step 3 (Week-by-Week Plan): make sure each week has inputs, an output, and a checkpoint you can self-check.
+7. **Watch Phase 2's script output.** When Claude prints the script's JSON, **read the structure** — `summary`, `by_month`, `by_genre`, `recurring_themes`, `underrated_seeds`. **Every number here is computed by Python, not by AI.**
 
-6. **Save the three artifacts to a real location** — a Notion page, an Obsidian note, a folder on your desktop. Name it something like *"My plan to learn X, starting [date]."* This is the asset you're walking away with.
+8. **Read Phase 3's narrative report.** Notice how it crosses-references genres, themes, and "who you watched with" to surface insights you couldn't get from the raw numbers alone.
 
-7. **Now train your workflow eye.** Take 5 minutes and list **at least three things you've done in the past month that should have been multi-step but you handled ad-hoc.** Examples to spark ideas:
-   - Hosting Thanksgiving dinner (menu → shopping list → cook-day timeline)
-   - A major purchase decision (needs → comparison → final pick with reasoning)
-   - End-of-year personal review (facts → lessons → next-year priorities)
-   - A road trip (destination shortlist → daily itinerary → packing list)
+9. **Now run the counter-demo.** **Open a brand-new chat** (clean context). Paste the contents of all 12 sample notes and ask Claude — **without using the script** — to: (a) extract `title` / `rating` (normalized 1–10) / `genres` / `themes`, (b) compute the average rating per genre sorted high to low, (c) list every theme that appears exactly once and is rated ≥ 8. **Save its answer.**
 
-8. **Pick the one you'll do most often** in the next year. **Sketch the workflow on paper** — Step 1 / Step 2 / Step 3 headings, with each step's artifact described in five lines or less. You do **not** need to build the skill; this is a thinking exercise.
+10. **Compare AI's answer to the script's answer.** Look for: dropped entries, miscounted records (especially for `march-mubi.md` which has 3 movies in 1 file), per-genre averages off by 0.1–0.3, missing or false-positive entries in the "rare-theme high-rating" list. **Write down one specific thing AI got wrong** — that's your evidence for the rest of your skill-building life.
 
-9. **(Optional, encouraged)** Hand your sketch to `/write-agent-skill` and actually generate the skill. Then run it once on a real situation.
+11. **(Optional, encouraged)** Save the Phase 3 taste-profile report somewhere persistent (Obsidian, Notion, a desktop note). **Plan to come back in 4 weeks**, run the skill again, and compare reports.
 
-**Estimated time:** 75–105 minutes (15 min reading, 30–40 min running the workflow, 15 min reading the SKILL.md, 15 min spotting your own workflow, 10–20 min optional skill-building).
+**Estimated time:** 75–105 minutes (15 min reading, 10 min browsing sample data + skill code, 20–30 min running the skill, 20–30 min running and comparing the counter-demo, 5 min saving the report).
 
 ## Checklist
 
 - [ ] **Read the tutorial fully** — including the Mentor's Note.
-- [ ] **Read [.claude/skills/plan-a-learning-plan/SKILL.md](.claude/skills/plan-a-learning-plan/SKILL.md)** and can point to where each step is defined and where the pauses are wired in.
-- [ ] **Picked a real, specific, not-yet-started learning topic** you actually care about.
-- [ ] **Ran `/plan-a-learning-plan`** with honest inputs (especially weekly hours — realistic, not aspirational).
-- [ ] **Responded to the Step 1 pause** with real feedback — not just "continue."
-- [ ] **Responded to the Step 2 pause** with real feedback (called out anything out of reach or already done).
-- [ ] **Have all three artifacts saved** in a location you'll actually open — landscape map, resource shortlist, weekly plan.
-- [ ] **Can articulate, in one sentence, why a workflow skill isn't just "a longer prompt"** — without checking notes.
-- [ ] **Listed at least three workflow-shaped tasks** from your own past month.
-- [ ] **Sketched the 3-step structure** for at least one of them on paper.
-- [ ] **(Optional)** Used `/write-agent-skill` to turn the sketch into a real skill, and ran it once.
+- [ ] **Browsed 4–5 sample notes** in [examples/04-Skill-Plus-Python-Script/watchlog](examples/04-Skill-Plus-Python-Script/watchlog) and can point to one with a weird format.
+- [ ] **Skimmed [.claude/skills/watchlog-insights/SKILL.md](.claude/skills/watchlog-insights/SKILL.md)** and can point to where the "Never compute aggregates yourself" rule lives.
+- [ ] **Skimmed [.claude/skills/watchlog-insights/scripts/analyze.py](.claude/skills/watchlog-insights/scripts/analyze.py)** — at least the function signatures.
+- [ ] **Ran `/watchlog-insights`** on the bundled sample data end-to-end (all 3 phases).
+- [ ] **Sanity-checked at least one extraction** by asking Claude to read out the JSON for a specific file.
+- [ ] **Inspected the script's JSON output** and can name two stats from it (e.g., "longest gap was X days," "drama avg rating was Y").
+- [ ] **Read the Phase 3 taste-profile report** and noted at least one insight that was non-obvious before running the skill.
+- [ ] **Ran the counter-demo in a fresh chat** — same data, AI doing the math without a script.
+- [ ] **Compared the two answers** and identified at least one specific way AI miscounted, miscalculated, or missed something.
+- [ ] **Can articulate, in one sentence and without notes, why arithmetic belongs in scripts and not in AI.**
+- [ ] **(Optional)** Saved the Phase 3 report somewhere persistent and set a calendar reminder to rerun in 4 weeks.
