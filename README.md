@@ -1,26 +1,30 @@
-# 02 - Your First Skill: The Smallest Step From "Writing a Prompt" to "Building an Expert"
+# 03 - Skill as a Workflow: From "One Prompt" to "A Whole Process With Rhythm"
 
-> In this lesson, you'll actually build your first expert — and you'll discover that, in its simplest form, a "skill" is just **a prompt that's been named, tucked away in the right folder, and is ready to be summoned whenever you need it**.
+> In this lesson, what you'll build isn't another "named prompt" — it's **a full multi-step workflow**. A skill that decomposes a task the way a real human expert would, delivers a separate artifact at each step, and pauses for your feedback in between.
 
 ---
 
 ## Overview
 
-This lesson answers a very specific, very practical question:
+Let's put the problem we're solving today right on the table:
 
-> **How much work does it really take to build a skill?**
+> **When a task is genuinely "split-into-stages" by nature, asking AI to nail it in one shot is structurally bad.**
 
-The answer might be a relief: **the simplest skill is just a prompt you use all the time — given a name and dropped into the right folder**.
+Here's the most ordinary example imaginable:
 
-No code. No frameworks. No "agent runtime" to learn. That prompt you've typed thirty times this month — *"summarize this in three bullets, please"* — once it lives in a `SKILL.md` file, you can summon it with `/your-skill-name` and never type it again.
+You want to pick up something new — maybe Texas BBQ, maybe guitar, maybe personal finance, maybe machine learning. **You cannot just walk up to AI and say, "help me learn BBQ," and expect it to hand you back a perfect study plan in thirty seconds.**
 
-But the **most important thing** this lesson teaches isn't `SKILL.md` syntax. It's giving you a **master key**:
+Why not? Because that single ask hides **three completely different kinds of judgment** stacked on top of each other:
 
-> A "mother skill" called [write-agent-skill](.claude/skills/write-agent-skill) — **an expert whose job is to build other experts for you**.
+1. **First, understand the map of the field** — what regional styles exist? What's the entry path? What's the stuff beginners always get wrong?
+2. **Then curate the right resources for *you*** — do you want to read first or get hands-on first? How many hours a week do you really have? What do you already know?
+3. **Only then, schedule** — slot those resources into a realistic weekly plan based on your actual time budget.
 
-From this moment on, you don't need to memorize `SKILL.md` formatting. You don't need to look up frontmatter fields. You just tell it *"build me a skill that does X,"* and it produces a spec-compliant skill, ready to use.
+If you ask AI to do all three in one shot, **it flattens them, blends them together, and phones in every layer** — giving you "a thing that looks comprehensive but where no single step is actually usable."
 
-**This is your first hands-on experience of infinite nesting**: using one expert to build another.
+That's **the ceiling of a single-prompt skill.** What this lesson hands you is a tool for taking tasks that *should* be broken into steps and **actually breaking them into steps** — a skill whose insides are a **multi-step, paced, feedback-aware** workflow.
+
+The star of this lesson is a skill called [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan). **Inputs:** what you want to learn, your starting point, your weekly time budget. **Outputs:** three distinct documents — a landscape map of the topic, a curated resource shortlist, and a week-by-week schedule. It **forces** the AI to separate those three pieces of judgment, do each one properly, and **pause in the middle to listen to you**.
 
 ---
 
@@ -28,254 +32,221 @@ From this moment on, you don't need to memorize `SKILL.md` formatting. You don't
 
 By the end of this lesson, you'll be able to:
 
-1. **Understand the simplest form of a skill** — a named, reusable, AI-discoverable prompt. `SKILL.md` should stop feeling like a black box.
-2. **Use the mother skill fluently** — turn any "prompt I keep retyping" into a real skill with [/write-agent-skill](.claude/skills/write-agent-skill).
-3. **Ship your first skill** — hand-build a dead-simple but daily-useful [/summarize](.claude/skills/summarize) skill.
-4. **Feel why `description` is the hardest muscle in skill-writing** — and exercise that muscle on your own skill.
-5. **Experience the recursive thrill of using an expert to build an expert** — you're hand-crafting the first member of a self-replicating bench of specialists.
+1. **See the structural difference between a workflow skill and a single-prompt skill** — the former isn't just "a longer prompt," it changes the AI's mode from "one shot" to "step-by-step collaboration."
+2. **Read a workflow skill and see how it's built** — open the SKILL.md for [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) and recognize that step decomposition, artifact structure, and the handoffs between steps are where the real muscle lives.
+3. **Actually run one end to end** — use [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) on something you genuinely want to learn, and walk away with a real plan.
+4. **Train an eye for "workflow shape"** — start spotting which tasks in your life are workflow-shaped and which are one-shot-shaped.
+5. **Understand why the *pauses* between steps are the real value** — the steps themselves aren't what makes a workflow expensive to replicate; it's the deliberate handoff where user feedback enters the loop.
 
 ---
 
-## What You'll Build
+## What You'll Build / Experience
 
-Two things — both real:
+You don't need to build a skill from scratch this time — [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) is already in the repo. Your job is more important:
 
-1. **A `/summarize` skill you can use forever.** It accepts three kinds of input:
-   - Pasted text
-   - A path to a local file
-   - A URL
-
-   Once it's built, it lives in your toolbox as a general-purpose summarization knife.
-
-2. **More importantly: muscle memory for "building skills with skills."** Once you've done it once, your reflex when you spot a repetitive task will be permanently rewired.
+1. **Run it for real.** Pick something you actually want to learn but haven't gotten around to, and produce all three documents — landscape map, resource shortlist, weekly plan. **This isn't homework — it's a personal asset.** When you finish, you take the plan with you.
+2. **Read its SKILL.md.** Get a feel for how a workflow skill is wired together. This is **the template you'll use later** when you build your own.
+3. **Train your "workflow eye."** In Exercise 2, you'll comb your own life and work for at least one task that should be split into steps — but which you've been muddling through with one-shot prompts.
 
 ---
 
 ## Key Concepts
 
-### 1. The Simplest Skill = A Prompt You Filed Away
+### 1. Single-Prompt Skill vs. Workflow Skill: Where the Real Difference Lives
 
-Let's strip the mystery out of this thing.
+You already know what a single-prompt skill looks like:
 
-How many of the things you say to AI every day are **the exact same thing, said again**?
+> *"You're a summarization expert. Take this content and return a summary in this format."* — one input, one output. **All the judgment crammed into one AI turn.**
 
-- *"Give me three bullets that summarize this."*
-- *"Translate this to Spanish; keep the brand names in English."*
-- *"Add comments to this snippet."*
-- *"Take these meeting notes and split them into decisions, action items, and follow-ups."*
+A workflow skill is different. Inside it lives **a sequence of AI turns**, and each turn has:
 
-Every time, you retype the prompt. AI replies. You move on. Next week, same thing.
+1. Its own **goal** (the sub-question it's solving)
+2. Its own **input** (from the user or the prior step's output)
+3. Its own **artifact** (a specific, structured document)
+4. And then it **pauses and waits for user feedback** before moving on
 
-> It's like writing the recipe out from scratch every time you make Thanksgiving stuffing. You've made it fifteen years in a row. The recipe doesn't change.
+Why is that a qualitative change, not a quantitative one? Because **a lot of real tasks are inherently multi-turn** — one AI response can't simultaneously give you the panoramic understanding *and* the specific action plan. **Crammed into one turn, every layer of judgment gets diluted.**
 
-**A skill is the recipe card pinned to the fridge.** A prompt you trust, saved once, summoned with `/skill-name` whenever you need it.
-
-Yes, **that's the whole thing**. The most basic skill has no scripts, no `references/` folder, no frills — just a `SKILL.md` file with the instructions you keep retyping.
-
-```markdown
----
-name: summarize
-description: Summarize any content the user provides. Accepts raw pasted text, a path to a local file, or a URL.
----
-
-# Instructions
-
-[Your prompt goes here, in plain English, the way you'd brief a coworker.]
-```
-
-That's a complete, working skill. **The end.**
-
-> **One-line takeaway:** A prompt you used to retype, given a name and put in the right folder, *is* a skill.
-
----
-
-### 2. The Mother Skill: `write-agent-skill`
-
-Naturally you're thinking: *do I have to memorize the `SKILL.md` format? Which frontmatter fields are required? How do I write the `description`? Do I really need the `# Instructions` heading?*
-
-**No. You don't.**
-
-The real headliner of this lesson is a skill called [write-agent-skill](.claude/skills/write-agent-skill). It's the **first skill you should ever use** — because its entire job is **building other skills**.
-
-Here's how it works:
-
-1. It bundles Anthropic's official Agent Skills documentation inside its [references/](.claude/skills/write-agent-skill/references) folder.
-2. When you say *"build me a skill that does X,"* it **reads its own reference docs first** to make sure it's using the latest, correct format.
-3. Then it produces a spec-compliant `SKILL.md` for you, ready to drop in.
-
-> See what just happened? That's "recursively finding the right expert" in action:
+> **Analogy:** You're remodeling your kitchen. You hire a contractor.
 >
-> - You don't know how to build skills → you delegate to an **expert who builds skills** (`/write-agent-skill`).
-> - That expert can't know the spec by intuition → it **carries the official docs inside itself** as references.
+> - **The bad version:** You say "remodel my kitchen." Two days later they come back with blueprints, a budget, and a Gantt chart, all done. **You'll almost certainly hate at least one of them** — because they never confirmed whether you cook every night, whether kids run around the island, or whether your budget tops out at 30K or 80K.
+> - **The good version:** They talk with you first (**Step 1: understand the brief**), come back with three style direction boards for you to pick from (**Step 2: lock the direction**), and only then produce construction drawings (**Step 3: execute**). Between every step, they **stop and listen**.
 >
-> You just used one expert to build another. **That's infinite nesting landing in your hands for the first time.**
-
-And here's the kicker — you only build `/summarize` once, but you'll use `/write-agent-skill` to build **every future skill you ever make**. That's why we call it the *mother skill*. **It's the seed from which your whole bench of experts will grow.**
+> A workflow skill is "good contractor behavior" applied to AI. **It's not about making AI never miss — it's about making AI stop at the right moments and put judgment back in your hands.**
 
 ---
 
-### 3. The Demo Skill: `/summarize`
+### 2. Anatomy of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan): What a Workflow Actually Looks Like
 
-The first "child skill" you're going to build is [/summarize](.claude/skills/summarize).
+Pop open [.claude/skills/plan-a-learning-plan/SKILL.md](.claude/skills/plan-a-learning-plan/SKILL.md) and you'll see it neatly written out as **Step 0 / Step 1 / Step 2 / Step 3**:
 
-Why this one? Because it hits **all three marks of a genuinely useful skill**:
+- **Step 0 — Collect inputs**
+  - Ask in **one** message: What do you want to learn? Where are you starting from? How much time per week (honestly)?
+  - Key rule: **don't drip the questions out one at a time** — that's a terrible experience.
+  - Then **echo the inputs back** so the user can confirm before things start.
 
-1. **You'll actually use it.** Summarizing things is something you do a dozen times a week — a Substack article, a long Slack thread, a 40-page PDF a colleague forwarded you.
-2. **The input is dead-simple.** No questionnaire. You just hand it the thing — the text, the file path, or the URL — and step back.
-3. **It's broad enough to compound.** Articles, emails, code, transcripts — they can all be summarized. You won't use this skill once and shelve it.
+- **Step 1 — Produce a Landscape Map**
+  - This document answers **one** question: what does this field actually look like?
+  - It contains: the main sub-areas, the authoritative voices, the common beginner traps, and **what you can safely skip for now**.
+  - When it's done, the AI **stops and asks**: *"Does this map roughly match what you expected? Anything you want zoomed in or out before we pick resources?"*
+  - Your feedback feeds directly into Step 2.
 
-Earlier drafts of this lesson had a skill called `summarize-url`. The problem: **it was too narrow.** The moment you wanted to summarize a PDF on your desktop, the skill couldn't help.
+- **Step 2 — Produce a Curated Resource Shortlist**
+  - Not a Google search dump — **3–5 resources, in the order you should consume them**, each there for a defensible reason.
+  - Every entry answers: **Why this one, why now, what you'll be able to do after it, what to watch out for.**
+  - There's a special section: *"Deliberately not on this list (and why)"* — calling out the popular resources that *aren't* on the shortlist, and the reason. **This section is what makes the shortlist 'curated' instead of 'comprehensive.'**
+  - Then it stops again: *"Anything out of reach? Anything you already did?"*
 
-`/summarize` is designed so **one skill handles all three input shapes**:
+- **Step 3 — Produce a Week-by-Week Plan**
+  - The shortlist gets broken into specific weeks. Every week contains three things: **Inputs (what to consume), Output (what to make or do), and a Checkpoint (a yes/no question you can ask yourself).**
+  - The final week is always a **capstone** — a small but real artifact you can use or show.
+  - It also includes "if you fall behind, here's what to do" and "when to come back and revise the plan" — **a workflow doesn't just hand off a plan, it hands off the instructions for *using* the plan.**
 
-- **Pasted text:** `/summarize Here's a big blob of text I dumped in...`
-- **File path:** `/summarize ~/Downloads/article.pdf`
-- **URL:** `/summarize https://www.anthropic.com/news/some-article`
+The whole SKILL.md is **under 200 lines** — but the entire SOP fits inside.
 
-The skill inspects the shape of what you handed it and routes accordingly (fetch the URL / read the file / use the text directly), then produces a consistent summary format.
-
-> **A trick worth keeping:** when you're designing a skill, **spend an extra minute on "what shapes might the user's input take?"** A skill that swallows multiple input forms gets used an order of magnitude more often than one that only swallows one.
-
----
-
-### 4. `description`: The Hardest Muscle in Skill-Writing
-
-The `description` field (that single line in your frontmatter) decides something **critical**: whether Claude can recognize, in a natural conversation, that this skill is the right tool for the moment. Put another way: how well you write it determines whether your skill is **alive** or **dead** in everyday use.
-
-Time to feel how hard this actually is.
-
-Here's the current `description` for `/summarize`:
-
-> *"Summarize any content the user provides. Accepts raw pasted text, a path to a local file, or a URL. Use when the user types /summarize followed by content, or asks for a TL;DR of a document, article, or webpage."*
-
-That sentence is doing **three jobs at once**:
-
-1. **What it does:** *"Summarize any content the user provides."*
-2. **What it accepts:** *"raw pasted text, a path to a local file, or a URL"* — tells Claude "a file path or URL is also a valid trigger."
-3. **When to invoke it:** *"when the user types /summarize"* + *"asks for a TL;DR of..."* — covers both explicit invocation and natural conversational hooks.
-
-Imagine the original sloppy version was just *"Summarizes URLs"*:
-
-- The user pastes a long block of text → Claude **doesn't think to invoke it.**
-- The user hands over a local PDF → Claude **doesn't think to invoke it.**
-- The user hands over a URL → it gets invoked.
-
-**Make the description an inch narrower, and your skill works half as often.** So write this down: **writing a `description` is a product-design exercise, not a documentation exercise** — you have to figure out, in advance, *"who needs this expert, in which moments, and how will they describe their problem?"*
-
-After `/write-agent-skill` generates your `/summarize` for you, **stop and reread the `description` it wrote**. Ask:
-
-- If I read this aloud to someone who's never heard of this skill, would they understand when to reach for it?
-- Have I covered every real-world situation I can think of?
-
-That ten-second audit can double the skill's lifetime value.
+> **Notice what's happening: the SKILL.md is the script for the workflow.** Write the script clearly, and the AI performs it consistently.
 
 ---
 
-### 5. The Hidden Theme: You're Experiencing Recursion
+### 3. The Pauses Between Steps Are Where the Value Actually Lives
 
-Let's lay the recursion out flat so you can savor it:
+A lot of people, looking at a workflow skill for the first time, focus all their attention on "what does each step produce." That's not wrong — but it's only half the story.
 
-- **Level 0:** You want to "summarize a thing."
-- **Level 1:** Instead of asking AI to summarize, you **build a `/summarize` skill that does it for you.**
-- **Level 2:** Instead of writing `SKILL.md` by hand, you **delegate to `/write-agent-skill` to build `/summarize` for you.**
-- **Level 3:** `/write-agent-skill` doesn't have the official spec hard-coded — it loads it from `references/`, so its expertise is **externalized and replaceable.**
+What separates a workflow skill from a long prompt is **the handoff between steps**:
 
-Each level up, your work becomes more *meta*. You're not doing the task anymore — you're **building a system that does this kind of task**.
+- When Step 1 finishes, the AI **doesn't barrel into Step 2** — it hands you the landscape map and **waits** for either "looks good, keep going" or "I want this part deeper."
+- Same thing after Step 2 — before it builds your calendar, it asks: *"Anything on this list you've already done, can't access, or hate?"*
 
-> The first time you experience the leap from 0 → 1 → 2 is this lesson's real payoff. **And it's not just satisfying — it permanently changes how you respond to every repetitive task that comes after.**
+**Why does this matter so much?**
+
+Because the judgments the AI makes in Step 1 (*"this field has five sub-areas"*) **directly shape** Step 2's resource picks, and **indirectly shape** Step 3's pacing. **A 5-degree miss in Step 1 becomes a 30-degree miss by Step 3** — and the only place you can correct it at a 5-degree cost is *right after Step 1*.
+
+> **Analogy:** Imagine you're picking a contractor for a kitchen remodel and you *don't* lock the style direction at the kickoff meeting. Two weeks later, all the cabinets and appliances have been ordered. Now you realize, *"actually, I wanted Scandinavian, not farmhouse."* **The sunk cost has already happened.**
+>
+> A workflow skill forces the "lock the direction" moments to actually happen. The pauses aren't politeness — **they're how you catch expensive mistakes while they're still cheap.**
+
+This is also why those *"Wait for the user's answer before going to Step N"* instructions inside the SKILL.md, even though they look fussy, **absolutely cannot be removed**. They're the joints of the workflow.
+
+---
+
+### 4. A Workflow Skill ≠ a Hardcoded Script
+
+Here's a trap beginners fall into:
+
+> *"If the process is this rigid, why not just write it as a Python script?"*
+
+You can't. **Because each step's output requires judgment, taste, and contextual weighing — not mechanical execution.**
+
+Let's walk through it:
+
+- **Step 1's judgment:** How many "sub-areas" does Texas BBQ have? Brisket, ribs, sausage, sides — where do the boundaries lie? Some references split them one way, others split them differently. **And that boundary has to be drawn dynamically based on the learner's starting point** — the map you draw for someone who's never used a smoker should be different from the one you draw for someone who's already done a couple of brisket cooks.
+
+- **Step 2's judgment:** What counts as "a beginner-friendly resource for someone with three hours a week"? That's **taste** — a combined judgment about density, pacing, feedback loop length, prerequisite knowledge, even the writing style. **There's no formula.**
+
+- **Step 3's judgment:** The same book might be one chapter per week for an absolute beginner, or three chapters per week for someone with momentum. **That pacing flexes with the learner's situation and feedback.**
+
+**These are all "soft" judgments** — a script can't write them, but AI can, and AI is *good* at them.
+
+> **The right framing for a workflow skill:** it packages tasks where *"judgment is needed, but the *shape* of the judgment is stable"* into a re-runnable process. **The form is script-like; the soul is AI.**
+
+---
+
+### 5. The Hidden Theme: You're Decomposing an Expert's Workflow
+
+Writing a workflow skill is, fundamentally, **taking what a real human expert does in their head and breaking it into N visible steps**:
+
+- A **real learning coach**, when helping you map out a study plan, also does this: figure out what you want, figure out where you're starting, draw the map, pick resources, schedule it.
+- A **real interior designer** doing your remodel also does this: understand the brief, present style directions, produce construction drawings.
+- A **real interview coach** prepping you also does this: research the company, list likely questions, mock-interview you.
+
+**A workflow skill = an expert's process, encoded as steps an AI can execute.**
+
+The better you get at **spotting** these "should-be-multi-step" tasks in your life and work, the more skills you'll be able to build — and the more valuable each one will be. **That eye for workflow shape is worth more than any specific SKILL.md syntax knowledge.**
 
 ---
 
 ## Exercises
 
-### Exercise 1: Use `/write-agent-skill` to Build `/summarize` by Hand
+### Exercise 1: Run [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) on Something You Actually Want to Learn
 
-> **Goal:** Live through one cycle of "building a skill with a skill" — and confirm the result actually works.
+> **Goal:** Live through one full workflow — from input collection through the weekly plan. Three steps, two pauses, three artifacts.
 
 #### What to do
 
-> 💡 **Heads up:** A reference [/summarize](.claude/skills/summarize) is already checked into this repo. But you should **rebuild it yourself anyway** — walking through it once with your own hands is worth ten reads of someone else's version.
-
-1. **Get the spec straight in your head before you open your mouth.** Write a one- or two-sentence brief, like this:
-
-   > *"I want a skill called `summarize` that accepts three input types: (1) pasted text, (2) a local file path, (3) a URL. The output should be a short summary."*
+1. **Pick something you genuinely want to learn but haven't gotten around to.** Three criteria:
+   - You **actually want** to learn it — don't manufacture a topic just to do the exercise.
+   - You **haven't started** — if you're already mid-stream, the workflow's value gets diluted.
+   - Scope is **specific but not tiny**. "I want to learn programming" is too big; "I want to learn how to make one good chocolate chip cookie recipe" is too small. Aim for something like *"I want to take photos with my phone I'd actually post on Instagram,"* *"I want to understand my own stock option grant well enough to ask smart questions about it,"* or *"I want to play 'Take Me Home, Country Roads' on guitar at the next family barbecue."*
 
 2. In Claude Code, run:
 
    ```
-   /write-agent-skill
+   /plan-a-learning-plan
    ```
 
-   Then paste your brief (or just say *"Build me a `/summarize` skill that accepts text, file paths, and URLs"*).
+3. It'll ask three things (topic / starting point / weekly hours). **Answer honestly** — especially the weekly hours. Report the **realistic** number, not the "I wish I could put in" number.
 
-3. `/write-agent-skill` will:
-   - Read its own bundled [official docs](.claude/skills/write-agent-skill/references/extend-claude-with-skills.md) first.
-   - Generate a spec-compliant `.claude/skills/summarize/SKILL.md`.
+4. **Walk through the workflow step by step:**
+   - Step 1 hands you a **landscape map**. **Stop. Read it.** If something needs more depth or less, **say so** — this is your "lock the direction" moment.
+   - Step 2 hands you a **resource shortlist**. **Stop again.** If anything is paywalled, in a language you don't read, or already done, **say so** — it'll re-curate.
+   - Step 3 hands you a **week-by-week plan** with checkpoints, a capstone, and instructions for what to do if you fall behind. **Save this.**
 
-4. **Audit what it produced.** Especially:
-   - Is the `description` tight enough? (Does it cover all three input types? Does it tell Claude when to reach for it?)
-   - Are the instructions ones you'd be happy to run every single time?
-
-   Not happy? **Tell `/write-agent-skill` to revise** — *"change this to..."* — it'll iterate with you.
-
-5. **Actually try it.** Pick a real article you've been meaning to read, a downloaded PDF, or a URL, and run:
-
-   ```
-   /summarize <paste your content / file path / URL here>
-   ```
-
-   Confirm the output matches what you wanted.
+5. **Save the three artifacts somewhere you'll actually open.** This isn't a homework assignment — it's a real plan you can start executing tomorrow.
 
 #### What you'll notice
 
-- **You never wrote a line of `SKILL.md` syntax** — and yet you now own a fully compliant, working skill.
-- **You didn't even open the official docs.** `/write-agent-skill` read them for you.
-- This "I just state the goal; the expert handles the spec and the implementation" experience is **exactly how the rest of this course will work**.
+- **AI doesn't dump all three on you at once** — it **forces** the pause. That difference vs. a one-shot prompt is the gut-level lesson of the day.
+- **Each artifact stays narrow and stays distinct.** The map isn't the list, the list isn't the calendar — three documents, three jobs.
+- **Your feedback shapes what comes next.** What you say after Step 1 reorders Step 2's picks. What you say after Step 2 changes Step 3's pacing. This isn't "re-run with new parameters" — it's "catch what you said and keep going."
 
 #### Key insight
 
-> You just used **one expert to build another**. **From today on, your first move when you want a new skill should be `/write-agent-skill`** — never write `SKILL.md` by hand again.
+> You weren't asking AI to *make you* a learning plan. **You were making a learning plan *with* a coach.** A workflow skill changes the experience from "one-shot output" to "multi-stage collaboration" — that's a dimensional upgrade, not a quantitative one.
 
 ---
 
-### Exercise 2: Build a Skill That Actually Solves *Your* Repetitive Pain
+### Exercise 2: Spot a Workflow Candidate in Your Own Life
 
-> **Goal:** Apply today's method to yourself. Don't let what you learned stay attached to the demo example.
+> **Goal:** Train the eye for workflow shape. **This is the most valuable skill from today's lesson.**
 
 #### What to do
 
-1. Take two minutes and think: **what's something you've asked AI more than three times in the past week?**
-   - Examples:
-     - *"Turn this Slack thread into action items, decisions, and open questions."*
-     - *"Check this SQL — is it going to be slow on a big table?"*
-     - *"Take this voice memo and clean it up into something I could send to a client."*
-     - *"Pull the key dates and dollar amounts out of this contract."*
+1. Take five minutes and list at least three things you've done in the past month that **should have been broken into stages but you handled ad-hoc**. Examples:
 
-2. Pick the **highest-frequency** one. Not the most ambitious; not the most polished. **The one you do most often.**
+   - Planning a Thanksgiving dinner for a dozen relatives (menu → shopping list → cook-day timeline)
+   - Making a major purchase decision (needs list → candidate comparison → final pick with reasoning + a "what to check at 30 days" note)
+   - Doing an end-of-year personal review (facts of the year → lessons extracted → next-year priorities)
+   - Building **any kind of recommendation for a friend or family member** (understand their preferences → candidate set → final rec with the reasoning)
+   - Planning a road trip (destinations → daily itinerary → packing list)
 
-3. Run `/write-agent-skill` and hand it the brief.
+2. **Pick the one that comes up most often** — the one you'll do again multiple times in the next year.
 
-4. Once it's built, **use it today.** Feel firsthand how much faster `/skill-name` is than retyping the same prompt for the dozenth time.
+3. In your head (or on paper), walk it through: **if this were 3 steps, with each step producing a distinct artifact, and a pause in the middle for user feedback — what would each step look like?**
+   - You don't need to actually build the skill. **This is a thinking exercise.**
+   - Grab a notebook. Write Step 1 / Step 2 / Step 3 as headings, and describe each step's artifact structure in five lines or less.
+
+4. **(Optional)** Take that sketch and run `/write-agent-skill` to actually generate the skill.
 
 #### What you'll notice
 
-- Your `.claude/skills/` folder now has **two skills** — `/summarize` plus the one you built. **This is the start of your personal bench.** A week from now it might have five. A month from now, fifteen.
+- **You'll realize there are way more "workflow-shaped" tasks in your life than you thought** — you've been handling them with one-shot prompts or by white-knuckling them in your head.
+- Once you can **describe a task as a 3-step process**, **you're basically done designing the skill** — turning it into SKILL.md is `/write-agent-skill`'s job.
 
 #### Key insight
 
-> A skill's value isn't measured by how clever it is — it's measured by **how many times you actually invoke it**. **Build first, refine later.** A rough v1 you use today starts compounding immediately; a perfect v1 you never ship is worth zero.
+> **The eye for workflow shape is worth more than any specific syntax knowledge.** How many workflows you can recognize determines how many skills you'll build for yourself over your lifetime. **Train recognition first, syntax second.**
 
 ---
 
 ## Reflection: What Did We Learn?
 
-Compressed to a few bullets:
+A few bullets to compress today:
 
-- **Form:** The simplest skill is **a prompt that's been named and filed away** — no scripts, no extras, no runtime knowledge required.
-- **Method:** Use [/write-agent-skill](.claude/skills/write-agent-skill), the **mother skill**, to build other skills. You don't memorize `SKILL.md`; you describe the goal.
-- **The key muscle:** `description` decides whether your skill gets used at all. An inch too narrow halves your skill's reach. **It's product design, not documentation.**
-- **The mental shift:** You used one expert to build another — your first hands-on taste of "infinite nesting."
-- **Action item:** **Any prompt you've repeated three times, skill-ify on the spot.** That should be your reflex starting today.
+- **The form:** A workflow skill isn't "a longer prompt" — it's **a sequence of AI turns**, each with its own goal, artifact, and user handoff.
+- **The structure:** A standard workflow skill = Step 0 (collect inputs) + Step 1..N (one structured artifact per step) + an explicit *"pause and wait for feedback"* between each step.
+- **The core value:** **The pauses between steps are what make a workflow worth more than a long prompt.** They let you correct a 5-degree miss at a 5-degree cost — instead of a 30-degree miss at 30x the cost.
+- **Not a script:** Every step requires judgment, taste, contextual weighing — script can't write those, AI can. **Form is script-like, soul is AI.**
+- **The mental shift:** You can now take **a real human expert's working process** and encode it as steps an AI can run. **The eye for workflow shape > the hand that writes SKILL.md.**
 
 ---
 
@@ -283,102 +254,107 @@ Compressed to a few bullets:
 
 **What I really want you to walk away with:**
 
-Not *"I learned `SKILL.md` syntax."*
-Not even *"I learned how to use `/write-agent-skill`."*
-
+Not *"I can build workflow skills now."*
 What I want is this:
 
-> **The next time you catch yourself retyping the same prompt, your first thought isn't "let me type it again" — it's "okay, time to turn this into a skill."**
+> **The next time you're about to ask AI for something multi-turn, your first thought isn't "let me write a longer prompt" — it's "let me break this into a few steps."**
 
-That reflex, quietly and compounding, will reshape the quality of your output over the next twelve months.
+That reflex will quietly open up real daylight between you and most people using AI. The mainstream answer to "AI's response wasn't quite right" is *"let me ask in more detail next time."* That's like topping up a contractor's brief while they're already framing the walls — inefficient, painful, and rarely lands well.
+
+You, starting today, respond with **"we should split this into stages."** That's the upgrade from *user* to *process designer*.
 
 ---
 
-**Why I put `/write-agent-skill` in *this* lesson, not a later one:**
+**Why I chose "learn a new topic" as today's example:**
 
-Because I want you doing skill-building **right** from your very first skill.
+Because **every adult walking around has at least one thing they want to learn but haven't started.** I didn't want this lesson's workflow to be a simulation — a thing you build, demo once, and never touch again.
 
-Here's the cautionary tale: most people try to write their first `SKILL.md` by hand. They Google the docs. They copy a template. They futz with the frontmatter. They ship something. It fails to fire when they expect. They tweak the description. It still doesn't quite work. They give up — *"this is way more trouble than it's worth"* — and they never build another one.
-
-Don't take that path. **Outsource the grunt work to `/write-agent-skill`** and just focus on *"what do I want?"* That way you don't bounce off the syntax on the first try.
-
-> **Analogy:** When you remodel your kitchen, you don't go learn how to hang drywall yourself. You hire a contractor and tell them what the finished room should look like. `/write-agent-skill` is your contractor.
+> The three artifacts you produced today with [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) aren't homework artifacts. **They're a real plan you can open up tonight and start executing tomorrow.**
+>
+> I'm putting my thumb on the scale here: I want this course to do more than "teach you how to build skills." I want it to **actually unblock something real in your life.** If a month from now you've genuinely started learning something because of this lesson — then we did more than cover concepts, **we moved a thing.**
 
 ---
 
 **One thing I want to inoculate you against:**
 
-The first time `/summarize` works for you, you might think: *"Wait... that's it? That's a skill?"*
+After your first run of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan), you might think: *"Honestly... the gap between this and a long prompt one-shot isn't that big."*
 
-Yes. **That's it.**
+**You feel that way because your topic wasn't ambitious or real enough.**
 
-But **"simple" doesn't mean "low value."** A filed-away prompt, multiplied by the hundred times you'll use it over the next year, is not a linear payoff — it's **a compounding one**.
+Try running it again on *"I want to understand my own equity grant well enough that I can negotiate at my next job."* You'll *immediately* feel why the pauses can't be skipped — what you say after Step 1 (*"the part I really don't get is vesting"*) reroutes Step 2 and Step 3 entirely.
 
-Don't dismiss simple things. **The best engineers I know are the ones who aren't ashamed to ship "the smallest version of the right thing"** — what's shameful is grinding on something that looks impressive and nobody uses.
+> **Don't test workflow skills on tasks where one-shot would obviously have worked — you can't feel the difference there.**
+>
+> Workflow skills shine on tasks that **fall apart without staging**. The more you can spot those tasks, the more this lesson will pay you back.
 
 ---
 
-**One last action for you:**
+**One last move for you:**
 
-> Before you open AI and start typing your next request, take one beat: *"Have I said this before? Should this be a skill?"*
+> Tonight, save the weekly plan that came out of [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) to a new doc somewhere you'll see it — name it something like "My plan to learn X, starting [date]."
+>
+> Then tomorrow, **actually do Week 1.**
 
-A week from now, if your `.claude/skills/` folder has three new skills *you* built — this lesson really did its job.
+A month from now, if you can say *"I'm in Week 4 of learning X"* — this lesson didn't just teach you a concept, **it opened a door for you.**
 
 ---
 
 ## Quick Reference
 
-**Invoke the mother skill to build new skills:**
+**Invoke the star skill of this lesson:**
 
 ```
-/write-agent-skill
+/plan-a-learning-plan
 ```
 
-**Use the summarize skill you built today:**
+**It will produce three artifacts in order:**
 
-```
-/summarize Some text you want summarized...
-/summarize ~/Downloads/some-article.pdf
-/summarize https://www.anthropic.com/news/some-article
-```
+1. Landscape Map
+2. Curated Resources
+3. Week-by-Week Plan
 
-**Where skills live:**
+Between each one, it **pauses and waits for your feedback** — don't just say "continue." Actually respond.
 
-- Project-level (this repo only): `.claude/skills/<skill-name>/SKILL.md`
-- Personal (works across every project — **highly recommended for `/write-agent-skill`**): `~/.claude/skills/<skill-name>/SKILL.md`
-
-**Minimal `SKILL.md` template (you don't need to memorize it — `/write-agent-skill` will generate it for you):**
+**Workflow skill design template (when you build your own, start from this shape):**
 
 ```markdown
 ---
-name: your-skill-name
-description: What this skill does. Use when [trigger conditions].
+name: your-workflow-skill
+description: <what this skill does + when the user should reach for it>
 ---
 
 # Instructions
 
-[Plain-English instructions: how this expert should do its job.]
+## Step 0 — Collect inputs
+[Ask key inputs in one message, then echo them back to confirm.]
+
+## Step 1 — Produce [Artifact A]
+[Structure of Artifact A. End with a pause + invite feedback.]
+
+## Step 2 — Produce [Artifact B]
+[Structure of Artifact B. End with a pause + invite feedback.]
+
+## Step 3 — Produce [Artifact C]
+[Structure of Artifact C. End with a wrap-up note.]
+
+## Hard rules
+- One step at a time.
+- Explicit pause between steps. Wait for feedback before proceeding.
+- Don't collapse multiple steps into one AI turn.
 ```
 
 **Key files in this lesson:**
 
 - [README.md](README.md) (this document) — concepts and walkthrough
-- [.claude/skills/write-agent-skill/SKILL.md](.claude/skills/write-agent-skill/SKILL.md) — the mother skill
-- [.claude/skills/write-agent-skill/references/extend-claude-with-skills.md](.claude/skills/write-agent-skill/references/extend-claude-with-skills.md) — official docs the mother skill consults
-- [.claude/skills/summarize/SKILL.md](.claude/skills/summarize/SKILL.md) — the reference implementation of the demo skill
+- [.claude/skills/plan-a-learning-plan/SKILL.md](.claude/skills/plan-a-learning-plan/SKILL.md) — the workflow skill at the center of this lesson
+- [.claude/skills/write-agent-skill/SKILL.md](.claude/skills/write-agent-skill/SKILL.md) — the mother skill (use it when you want to build a workflow skill of your own)
 - [CLAUDE.md](CLAUDE.md) — project entry point and dev setup
 
 ---
 
 ## References
 
-The mother skill `/write-agent-skill` mounts these two official Anthropic docs as its knowledge base:
-
 - [Agent Skills: Overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - [Use Skills in Claude Code](https://code.claude.com/docs/en/skills)
-
-Further reading (optional):
-
 - [Agent Skills open standard](https://agentskills.io)
 - [Anthropic's public skills repo (sample collection)](https://github.com/anthropics/skills)
-- [Anthropic Engineering Blog: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)

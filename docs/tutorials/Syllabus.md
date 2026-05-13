@@ -9,3 +9,7 @@ Establish the core mindset: don't ask AI to do a task — build an expert who do
 ## 02-Your-First-Skill
 
 Build your first real skill. The simplest skill is just a named, filed-away prompt — and instead of hand-writing `SKILL.md`, you use the "mother skill" `/write-agent-skill` to generate a `/summarize` skill that accepts pasted text, file paths, or URLs. Then build a second skill for one prompt you actually retype every week. The reflex installed: skill-ify any prompt you've repeated three times.
+
+## 03-Skill-As-A-Workflow
+
+Move from single-prompt skills to multi-step workflows. A workflow skill encodes an expert's process as Step 0 (collect inputs) + Step 1..N (each producing a distinct, structured artifact) + explicit pauses for user feedback between steps. Run `/plan-a-learning-plan` on something you actually want to learn and produce three real artifacts — landscape map, curated resources, weekly plan. Train the eye for spotting workflow-shaped tasks in your own life.
