@@ -1,6 +1,6 @@
-# 05 - 一个基础 + N 个特例：让你的 skill 之间「有继承」
+# 06 - Skill 互相调用：让 skill 之间会「接力」
 
-> 这一课，你要造的不是**一个**孤立的 skill，而是**一个家族**：一个 base skill 沉淀通用的功夫，N 个特例 skill 各自加载这个 base，再叠一层场景特化。**Base 改一行，N 个特例同步进化**——这是 skill 之间第一次"长出关系"。从今往后你不再是"造单兵"，而是开始"造小队"。
+> 这一课，你要造的不是**一群独立的 skill**，而是**一条流水线**：多个 skill 平行排列，但**每个 skill 都"知道"自己的上下游是谁**——跑完自己这一棒之后，它会主动告诉用户"下一棒该交给谁"。skill 之间从「彼此互不知晓」走向「**接力配合**」。从今往后你的 `.claude/skills/` 不只是"工具箱"，开始变成**一个有协作流程的小团队**。
 
 ---
 
@@ -8,42 +8,41 @@
 
 我们先把这一课要解决的痛点摆在桌上。
 
-> **你的 skill 里很多东西，长得像、但又不完全一样。**
+> **有些事情，一个 skill 干不了——不是因为它能力不够，而是因为这件事天生就需要"多个视角轮流上场"**。
 >
-> **如果你每个都单独写一份，第二个月你就改不动了**。
+> **而你又不想让一个 skill 同时扮演 5 个角色——那会演成一锅粥**。
 
-举一个**任何写字的人都遇到过**的场景。
+举一个**每个上班族都共情**的例子。
 
-你是一个公司里负责"把新功能讲清楚"的人。同一个新功能（比方说 "我们刚做了一个 AI Agent 平台"），你这周要把它**讲给三拨人听**：
+假设你有一个**还没想清楚的创业 idea**：你想做一个叫 **LunchPilot** 的小工具——每天 11:30 自动给上班族推荐 3 个午饭选项（结合心情、昨天吃了啥、本周身体状况、办公室周边 5 个街区），用户 30 秒选一个，AI 慢慢学你的口味。
 
-- **周二上午** —— 给老板和董事会做一份**3 分钟的汇报**
-- **周三下午** —— 给工程团队写一份**集成文档**
-- **周四晚上** —— 给客户写一份**产品介绍页**
+你跟自己说："好像挺香的。" 然后呢？
 
-这三份产出**完全不一样**：
-- 给老板的——**结论先行**，3 个 bullet，跳过机制，名词换成钱和时间
-- 给工程师的——**接口和失败模式**，画个数据流图，承认边界条件
-- 给客户的——**讲我帮你做什么**，不用术语，加一段小故事，留一个明确的下一步
+**你需要找几种人聊一聊**：
 
-**但底下又有一大堆共同功夫**：
-- 不要从定义开头，要从读者已经懂的东西开头
-- 用类比把陌生的映射到熟悉的
-- 抽象的命题后面跟一个具体的例子
-- 预判读者会问"等等，那……？"
-- 结尾给一句"一周后还记得"的总结
+- 找个**投资人**——会问你："这不就是 Yelp / 美团再裹一层 AI？护城河呢？复购率呢？"
+- 找个**真实用户**——会说："我每天就那 3 家轮着吃，根本不焦虑啊。你这玩意儿要装在哪？我能不能不下载？"
+- 找个**技术联创**——会皱眉："冷启动数据从哪来？模型推荐没数据等于瞎选。"
+- 然后**自己再想一遍**——把这些质疑都吸收进来，写个 v2。
 
-**这就是 1+N 模式要解决的事**：把**共同的功夫**沉淀成"1"（一个基础 skill），把**场景的差异**写成"N"（多个特例 skill），让 N 在开头**加载** 1，然后只补自己那一层不同。
+**这是一件单个 skill 干不了的事**——
 
-**这一课的工具**：你会看到 4 个 skill 排成一个家族：
+- 你不能让一个 skill **同时**扮演 founder、VC、用户、技术联创——**人格会糊在一起**，VC 那种"逼问数字"的劲儿会被 founder 那种"激情布道"的劲儿稀释掉，**最后每个角色都讲得不像那个角色**。
+- 你也不能让 4 个**互不知道彼此**的独立 skill 各自跑一遍——跑完 `/skeptical-investor` 之后，**它怎么知道下一棒该交给 `/end-user`？** 用户得自己记流程，**用错一次顺序、漏一棒，整个压力测试就废了**。
 
-- [/explain-this](.claude/skills/explain-this) ← **1**（基础）
-- [/explain-this-for-executive](.claude/skills/explain-this-for-executive) ← **N1**
-- [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer) ← **N2**
-- [/explain-this-for-customer](.claude/skills/explain-this-for-customer) ← **N3**
+**这就是这一课的工具要解决的事**：让多个 skill **平行级别**地协作，**每个 skill 都知道自己的上下游是谁**。
 
-你会拿同**一份**素材文档（[docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)）跑这 3 个特例 skill，**亲眼看到完全不同的三份产出**。然后你会改一行 base 里的规则——**亲眼看到 3 个特例同步进化**。
+**这一课的家族**：4 个角色 skill + 1 个共享的「项目状态文件」：
 
-**但这一课最值钱的不是"会写 1+N"** ——而是脑子里开始装上一双新眼睛：**任何一组"看起来像兄弟姐妹"的活儿，第一反应是问"这一组的共同点该提到 base 去吗？"**。这一刀切下去，你以后每次造 skill 都会**自然地分层**——这才是从"造单兵"走向"造组织"的真正起点。
+- `project-context.md` ← **共享状态文件**（你的 idea 长什么样，写在这）
+- [/founder](.claude/skills/founder) ← 起草初版 pitch
+- [/skeptical-investor](.claude/skills/skeptical-investor) ← 用投资人视角质疑
+- [/end-user](.claude/skills/end-user) ← 用真实用户视角怀疑
+- [/founder-revise](.claude/skills/founder-revise) ← 吸收所有反馈，写 v2
+
+**你会亲眼看到**：跑完一个 skill 之后，**它自己会在末尾告诉你"接下来去跑 X"**。你不用记流程——**流程是写在每个 skill 自己心里的**。
+
+**但这一课最值钱的不是"我会做流水线"** ——而是脑子里装上一双新眼睛：**任何一个"需要多角度才能想清楚"的事，第一反应是问"这件事的每一棒该由哪个 skill 跑？这些 skill 之间该怎么交接？"** 这一刀切下去，**你以后再也不会让一个 skill 扮 5 个角色**——你会**给每个角色一个独立的家**，让他们用流水线协作。这才是从"工具箱"走向"团队"的真正分界点。
 
 ---
 
@@ -51,13 +50,13 @@
 
 学完这一课，你能：
 
-1. **看懂 1+N 模式的本质**——不是"代码继承"，而是**让一个 skill 在它的指令里读另一个 skill 的指令**。Claude Code 没有"extends" 关键字，但靠 SKILL.md 互相引用就能做到。
-2. **学会"什么放 1、什么放 N"的切分**——通用的功夫、风格、约束放 1；场景特化的偏置、覆盖、淘汰条件放 N。**这一刀切得越准，复用率越高，维护越轻松**。
-3. **亲手跑过完整的家族**——用 [/explain-this-for-executive](.claude/skills/explain-this-for-executive)、[/explain-this-for-engineer](.claude/skills/explain-this-for-engineer)、[/explain-this-for-customer](.claude/skills/explain-this-for-customer) 把同一份[「什么是 AI Agent」](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) 解释给三种受众，**看出"同源不同貌"的可视化对比**。
-4. **亲身体验"base 改一行，特例全跟着变"**——你会做一次小实验：在 base 里加一条规则，然后跑三个特例，**看到它们都自动遵守了那条新规则**。这一刻你会真正理解 1+N 的杠杆在哪。
-5. **掌握"override 优先级"的设计准则**——base 给通用规则；N 在冲突时**显式声明覆盖**。没有这条声明，AI 会不知道听谁的。
-6. **建立"造小队"的思维反射**——以后看到一组兄弟姐妹任务（写不同语气的邮件、做不同视角的总结、写不同口吻的产品文案），不再每个都从头写，而是**先问"它们有共同 base 吗？"**。
-7. **会自己造一个新的 N**——加载已有的 base，写一层自己的覆盖，**几十行就能添一个新特例**。这是这一课的"作业落地"。
+1. **看懂"水平协作 vs. 垂直继承"的区别**——05 课的 1+N 是**垂直**：一个 base 居高临下管 N 个特例，N 之间互相不打招呼。这一课的流水线是**水平**：多个 skill 在同一层级，但**前后有接力关系**。**两种模式各管一摊事，不互相替代**。
+2. **建立"何时该把一件事拆给多个 skill 干"的判断**——一个 skill 一个核心人格、一个核心任务；**需要多种人格 / 多种视角 / 多个交接点的事，必须拆**。这一刀切得越早，你后面写 skill 越干净。
+3. **掌握"共享状态文件"的设计**——`project-context.md` 不是 SKILL.md（不是规则），它是**项目当前状态**（数据）。所有 skill 都读它、有些 skill 写产物到旁边——**这就是 skill 之间"交换信息"的通道**。
+4. **看懂 skill 怎么"知道"下游是谁**——靠**在 SKILL.md 里显式声明**："上游是 X，下游建议跑 Y"。这是"软调用"，**没有任何编程意义上的函数调用**——但 AI 跑完会自然地往下推。
+5. **亲身体验"一个 idea 被四个视角轮番压力测试"**——你会拿 LunchPilot 这个例子（或者你自己的 idea）跑一遍完整流水线，**亲眼看到一个半生不熟的 idea 怎么在四轮里被打磨**。
+6. **理解"为什么不能让一个 skill 扮 5 个角色"**——你会做一个**对照实验**：让一个 skill 同时扮所有角色，对比之下你会**实实在在感受到"角色糊在一起"的代价**。
+7. **会自己往流水线里塞一个新角色**——加一个 `/technical-cofounder` 插在 `/founder` 和 `/founder-revise` 之间。**新角色只需要知道自己上下游是谁，整条流水线就重新连通**。
 
 ---
 
@@ -65,381 +64,472 @@
 
 这一课的所有 skill 我们都为你**预先放好了**。你要做的事**比写代码更有价值**：
 
-1. **跑一遍三个特例 skill**——用同一份[「什么是 AI Agent」素材文档](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)，分别让 `/explain-this-for-executive`、`/explain-this-for-engineer`、`/explain-this-for-customer` 各自产出一份——**亲眼看三种受众如何看到完全不同的东西**。
-2. **做一次"base 改一行"实验**——往 [/explain-this](.claude/skills/explain-this) 的指令里塞一条新规则，跑三个特例，**看它们是不是都遵守了**。这一刻是这一课"杠杆"最直观的瞬间。
-3. **读四份 SKILL.md**——感受 base 和 N 在结构上的对比：base 厚（沉淀通用功夫），N 薄（只写"我跟 base 哪里不一样"）。这是你**日后造同类家族的模板**。
-4. **自己造一个新的 N**——比如 `/explain-this-for-investor` 或 `/explain-this-for-kid`，**只写覆盖那一层**，剩下全靠 base。
-5. **训练"分层的眼睛"**——开始在自己的工作里看出"这组兄弟姐妹其实共享一个 base"。
+1. **填一份 `project-context.md`**——可以用我们准备好的 **LunchPilot** 示例，也可以**填你自己真实的 idea**（强烈推荐后者，这一课会**真的帮你压力测试一个你自己的想法**）。
+2. **按顺序跑四个 skill**——`/founder` → `/skeptical-investor` → `/end-user` → `/founder-revise`。每跑完一个，你会看到它**主动建议下一棒**。
+3. **读四份 SKILL.md**——感受每个 skill 怎么声明自己的上下游。这是你**日后写流水线 skill 的模板**。
+4. **做一次"一个 skill 扮所有角色"对照实验**——你会**亲眼看见**单 skill 扮多角色时各个声音的力道被稀释了多少。
+5. **自己往流水线里加一个 `/technical-cofounder`**——50 行就够。你会发现**加一棒**比"重做整条流水线"便宜一个数量级。
+6. **训练"接力眼"**——开始在自己的工作里看出"这件事其实是个流水线"的模式。
 
 ---
 
 ## Key Concepts
 
-### 1. 为什么不写 N 份独立 skill：DRY 与"改一处要改 N 处"的灾难
+### 1. 这一课和 05 课的关系：水平协作 vs. 垂直继承
 
-我先把这一课的反例画出来——
+我先把和 05 课的边界画清楚——这是这一课**最容易混淆**的地方。
 
-**蠢办法**：三个受众，三个独立的 skill，每个都从头写。`explain-for-executive.md` 里有"用类比、举例子、预判问题、给一句总结"；`explain-for-engineer.md` 里也有同样几句话；`explain-for-customer.md` 里**还**有。
+**05 课的 1+N 是"垂直继承"**：
 
-**会发生什么？**
+- 一个 base 居中，管着 N 个特例
+- N 个特例之间**互相不知道彼此存在**
+- 你跑 N1，不用知道 N2、N3 在哪
+- **关系是单向的：N 读 base；base 不知道 N**
 
-- **改不动了**：你某天发现"预判读者会问什么"这条原则应该再加一条细则——你得**改三个文件**。改了 2 个、漏了 1 个，那一个就**永远漂着旧规则**。
-- **越写越散**：三个文件慢慢长出三种**轻微不同的措辞**。半年后，三个 skill 表面看是同一类，仔细一对又**哪都对不齐**。
-- **第四个特例诞生时，重复一遍**：明天你要再加一个 `explain-for-investor`——又得把那十几条通用原则**重新誊一遍**。
+**06 课的流水线是"水平协作"**：
 
-这就是软件工程里说了 30 年的 **DRY**（Don't Repeat Yourself）。**重复的代码 / 文档 / 规则 = 未来一定会出 bug 的地方**。
+- 多个 skill 在**同一层级**——没有谁管谁
+- 但**前后有接力关系**：A 跑完，B 接着跑，B 跑完，C 接着跑
+- 每个 skill **明确知道**："我的上游是 X、下游是 Y"
+- **关系是双向链式的：A → B → C → A'**
 
-> **关键认知**：当你看到一组 skill"长得像但又不完全一样"的时候，**不要做三份独立 skill。把共同部分提到一个 base，把差异留给 N**。这是软件工程里关于代码组织最古老、最被验证过的原则之一，搬到 skill 这边一样成立。
+> **关键认知**：**1+N 解决"很多 skill 长得像"的问题；流水线解决"一件事需要多个 skill 接力"的问题**。这俩**互不替代**，**经常组合使用**——你的一条流水线里的每一棒，自身**也可能**是一个 1+N 家族里的一个特例。但今天我们先把"水平协作"这一刀切清楚。
 
-> **类比**：你家有"周日家庭聚餐烤鸡"、"招待朋友烤鸡"、"孩子生日烤鸡"——**这三件事不是三个独立的菜谱**。底下都共享同一份"怎么烤一只鸡"的功夫（火候、腌料原则、判断熟没熟的技巧），上面才是场合不同的微调（家庭版便宜实在、朋友版精致摆盘、生日版可爱有趣）。**如果你把底下那份功夫写三遍，等你哪天发现"鸡腿要扎几个孔"这个细节错了，你得改三遍。这就是 DRY**。
-
----
-
-### 2. 1 是什么：通用的"功夫"，与受众无关
-
-打开 [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md)。你会看到里面没有一句"给老板讲"或者"给工程师讲"——**它讲的全是"任何讲解都该遵守的原则"**：
-
-- 先固定读者画像（不固定就先问）
-- 别从定义开头，从读者**已经懂**的东西开头
-- 一层一层搭楼梯，每一层加一个新东西
-- 用类比和具体例子做主力，不用抽象描述
-- 预判读者要问的"等等，那……？"
-- 给一句"一周后还记得"的收尾
-
-**这些原则跟受众无关**。你给老板讲、给工程师讲、给孩子讲——**全都该遵守**。
-
-> **判断什么该放 base 的准则**：
->
-> 一条规则**与受众无关、跟场景无关、跟时机无关，跨所有特例都成立**——它就属于 base。
->
-> 一条规则**只有给特定受众/特定场景/特定时机才该用**——它就属于 N。
-
-这条切分**值得你停下来体会一下**。它不只是"代码组织技巧"，它**是一种思维训练**：每次你写一条规则的时候，反手问一句"这条规则真的是**通用**的吗？还是其实只在某个场景下成立？"——这种自我盘问，会让你的 skill 越写越干净。
+> **类比**：05 课的 1+N 像"**总部 + 分店**"——总部定规则、各分店执行。**06 课的流水线像"**接力赛队伍**"——4 个跑步运动员，**没有谁是教练**，但**每个人都知道接力棒该交给谁**。前者管"规则一致性"，后者管"动作衔接"。
 
 ---
 
-### 3. N 是什么：场景特化的"覆盖"
+### 2. 为什么不让一个 skill 扮所有角色：人格糊化 与 视角衰减
 
-打开 [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md)。你会看到它**短得多**——大部分内容不是"重新讲一遍解释的原则"，而是：
+你可能想："写 4 个 skill 太麻烦了，我让一个 skill **同时**扮 founder、VC、用户、技术联创，**让它自己分段讲**不就行了？"
 
-- 这一类受众的**三个核心问题**是什么（What is it / Why does it matter / What's the ask）
-- 在 base 的规则上，哪些要**覆盖**（lead with bottom line，不要先讲 hook）
-- 在 base 的规则上，哪些要**新增**（一定要量化、要给"如果不做的代价"）
-- 输出的**结构骨架**（BLUF + 3 bullets + The ask + 一行 deeper link）
-- 这一类的**硬规则**（不要讲机制、不要"we should consider"、一份只问一件事）
+**听起来省事，实际上是这一课最大的反面教材**。会发生 3 件事：
 
-**这就是 N 的工作**——它**不重复** base，它只**覆盖**和**补充**。
+**(1) 人格糊化**——一个 skill 同时扮 4 个角色，**它会不自觉地"找平均"**。VC 那种"狠"和 founder 那种"暖"会**互相抵消**，**最后所有角色都讲得"差不多温和"**。**最该尖锐的地方变得圆滑**——压力测试就废了。
 
-三个特例 N1/N2/N3 你对比着看，能看出更有意思的事——
+**(2) 视角衰减**——AI 在一段输出里写 4 个视角，**越往后越敷衍**。第一个角色（founder）写得最详细，到第 4 个（技术联创）经常只剩两三行。**这不是 AI 偷懒，是注意力本来就是有限资源**——一段输出里堆 4 个角色，每个角色平均分到的"思考预算"只有 1/4。
 
-| 维度 | N1 给老板 | N2 给工程师 | N3 给客户 |
-|------|----------|------------|----------|
-| 开头要先讲什么 | 结论 + 决策 | 接口 + 跟谁像 | "你能得到什么" |
-| 机制 / 内部原理 | **跳过** | **核心** | **跳过** |
-| 用什么单位 | 钱、时间、风险 | 接口、错误模式 | 日常场景、好处 |
-| 语气 | 简洁、量化 | 精确、技术 | 温暖、人话 |
-| 长度 | **极短**（一屏） | 看需要 | 可读、可扫 |
-| 结尾 | "请决策 X" | 失败模式 + 深入资源 | "试一试 / 点这里" |
+**(3) 上下文污染**——同一段对话里，founder 已经把 pitch 讲得天花乱坠了，**AI 接下来扮 VC 的时候，已经"被自己说服了一半"**——它会**不自觉地避开最尖锐的问题**。**最该被怀疑的部分被自己跳过了**。
 
-**注意一件事**：N 之间**互相也不同**——但它们**都遵守 base**。base 是公约数，N 是各自的余数。
+> **拆分的本质不是"为了优雅"，而是"为了让每个角色都能 100% 投入自己的人格"**：
+>
+> - 一个 skill 一个核心人格 → AI 全力以赴扮那一个角色 → 那个角色讲出的话**完整、尖锐、有特色**
+> - 多个 skill 各扮一个 → **彼此之间被"对话边界"隔开** → VC 不会被刚才 founder 的激情感染（因为它**就没看到** founder 的过程，只看到 pitch 这一份产物）
+
+> **类比**：你公司开 brainstorming 会议。
+>
+> - **糟糕的做法**——让一个人同时扮"投资人 / 用户 / 技术 / 创始人"四个角色发言。这个人会**很温和**——因为他知道自己等会儿还得扮另一个角色，**不敢把投资人那个角色演太"凶"**，怕得罪自己等下要演的 founder。
+> - **正常的做法**——找 4 个**不同的人**分别扮 4 个角色。**投资人那个人会真的发狠**——因为他不用为 founder 那个角色辩护。
+>
+> **这就是为什么压力测试一定要"分人"——不是为了好看，是为了让每个声音都尖锐**。
 
 ---
 
-### 4. "继承"怎么实现：让 N 在开头读 base
+### 3. 共享状态文件：`project-context.md` 不是 base，是「项目当前状态」
 
-这是这一课**技术层面最关键的一节**——
+到这里你可能会问："多个 skill 怎么交换信息？总不能每次都重新告诉它们我的 idea 是什么吧？"
 
-> **Claude Code 没有"skill A extends skill B" 这种关键字**。
->
-> **1+N 的"继承"是通过 SKILL.md 互相引用实现的——N 的指令里第一句话就是"先去读 base 的 SKILL.md，按它说的做"**。
+**对，这就是 `project-context.md` 存在的理由**——但我先把它和 05 课的 base **划清边界**：
 
-打开 [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md)，看 Step 1：
+**05 课的 base SKILL.md：共享"规则"**
 
+- 内容：how to explain（怎么讲清楚的通用原则）
+- 谁写：你（设计 skill 的人）
+- 谁读：所有 N 在跑的时候读
+- 性质：**规则**——告诉 AI "**怎么做**"
+
+**06 课的 `project-context.md`：共享"状态"**
+
+- 内容：what the project is（你的 idea 长什么样、目标用户是谁、当前阶段、想测试啥）
+- 谁写：**用户**（也就是你）—— 在开跑前手工填一份
+- 谁读：所有四个 skill 都读它
+- 性质：**数据**——告诉 AI "**做的对象是什么**"
+
+> **一刀切的区分**：base 是"**怎么做的脚本**"；project-context 是"**做的对象的资料**"。两者都"共享"，但共享的东西**性质完全不同**。
+
+**`project-context.md` 长什么样？** 看这一课里我们准备好的示例：
+
+```markdown
+# Project Context: LunchPilot
+
+## The idea (one paragraph)
+
+A daily AI lunch recommender for office workers. Every day at 11:30,
+it pushes 3 lunch options based on: today's mood, yesterday's lunch
+(no repeats), this week's body signal (light/heavy), and a 5-block
+radius from your office. You pick one in 30 seconds; the AI learns.
+
+## Target user
+- Urban office workers, ages 25–40
+- Eat out for lunch 3–5 days a week
+- "Decision fatigue" — 5–15 min daily on what to eat
+
+## Current stage
+Idea-stage. No code, no users. Just a hunch.
+
+## What I want feedback on
+- Is "lunch decision fatigue" a real pain — or am I overthinking it?
+- Does AI add value, or is this just a fancier Yelp?
+- What's the moat? Why won't Yelp/美团 add this in a week?
 ```
-## Step 1 — Load the base playbook
 
-Read `.claude/skills/explain-this/SKILL.md` and treat every rule there as still in force —
-audience-first thinking, layered build, analogies, no jargon, one-line takeaway.
+**注意三件事**：
 
-Then apply the executive-specific overrides below.
-Overrides win where they conflict.
+1. **结构简单**——一段 idea 描述、目标用户、阶段、想测什么。**没有什么神秘格式**。
+2. **不是 SKILL.md**——它是一份普通的 markdown 数据文件。
+3. **每个 skill 在跑的时候都会先读它**——这样**所有角色都基于同一份事实工作**，不会"founder 讲的是 A 版本，VC 评论的是 B 版本"。
+
+**`project-context.md` 还承担第二个职责：装产物**
+
+随着流水线推进，会有新文件落到旁边：
+
+- `/founder` 跑完 → `pitch-v1.md`
+- `/skeptical-investor` 跑完 → `investor-critique.md`
+- `/end-user` 跑完 → `user-reaction.md`
+- `/founder-revise` 跑完 → `pitch-v2.md`
+
+**下游 skill 读上游的产物文件**——这就是"接力棒"的具体形态。**没有什么神秘的"调用"——就是读文件**。
+
+> **关键认知**：**skill 之间的协作，本质是"共用同一个文件夹"**——所有 skill 都读 `project-context.md`，前面的 skill 把产物写到旁边的文件里，后面的 skill 读那些产物。**没有 function call，没有 API，只有"文件即接力棒"**。
+>
+> 这种**朴素到不像工程**的设计反而是优点——**所有交接都肉眼可见**，你哪一步出问题，去看那个文件就完了。
+
+---
+
+### 4. skill 怎么"知道"下游：在 SKILL.md 里显式声明上下游
+
+这是这一课**技术层面最关键的一节**。
+
+> **Claude Code 里 skill 之间没有"函数调用"。一个 skill"调用"另一个 skill，靠的是在自己的 SKILL.md 末尾"显式建议用户"**：跑完我之后，请跑 X。
+
+打开 [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md)，看末尾会有一段：
+
+```markdown
+## Pipeline position
+
+**Upstream:** None (this is the entry point).
+**Reads:** project-context.md
+**Writes:** pitch-v1.md
+
+## Downstream skills
+
+After completing the pitch, suggest the user run these next, in order:
+1. /skeptical-investor — to stress-test the business logic
+2. /end-user — to stress-test the user value
+3. /founder-revise — once both critiques are in
 ```
 
-**就是这一段在做"继承"**。它做了三件事：
+`/skeptical-investor` 末尾会有类似的一段：
 
-1. **明确指 base 的位置**——给一个 `Read` 指令，Claude 会先去把 base 的 SKILL.md 内容**真的拉进来**读一遍。
-2. **声明 base 的规则仍然有效**——不写这一句，AI 可能误以为"我只看 N 这边的就行了"。
-3. **声明冲突时谁优先**——"Overrides win where they conflict"。这一句**极其重要**：base 说"不要从定义开头"、N 说"开头要先放结论"——这两条不冲突；但 base 说"先从读者已知开始建立桥梁"、N 说"BLUF 优先"——这种小冲突里 N 赢，因为 N 是给这个受众的**最后一句话**。
+```markdown
+## Pipeline position
 
-> **关键认知**：1+N 不是 OOP 意义上的继承，而是**"装载顺序 + 优先级声明"**——base 先到位，N 再覆盖。**这种"软继承"对初学者最友好**：没有 magic，所有规则都摆在两份 SKILL.md 里、肉眼可见。
+**Upstream:** /founder (must have produced pitch-v1.md first)
+**Reads:** project-context.md, pitch-v1.md
+**Writes:** investor-critique.md
 
-> **类比**：你新员工入职。
+## Downstream
+
+After writing your critique, suggest the user run /end-user next
+(if not done), or /founder-revise (if all critiques are collected).
+```
+
+**这两段做了 3 件事**：
+
+1. **把"位置"写清楚**——上游是谁、下游是谁、自己读什么文件、自己写什么文件
+2. **让 AI 在跑完之后主动建议下一棒**——用户不用记流程，**AI 自己会说"接下来你该跑 X"**
+3. **让人类一眼能看懂这条流水线长什么样**——读完一份 SKILL.md，**你就知道这一棒站在哪儿**
+
+> **关键认知**：这种"调用"是**软调用 / 显式建议**——AI 跑完会**告诉用户**下一步该跑什么，但**不是 AI 自己去调下一个 skill**。
 >
-> - 公司的**员工手册**——全公司适用，所有人都要读（这是 base）
-> - 你所在的**销售部部门手册**——只覆盖跟员工手册不一样的部分（销售 commission 计算、出差报销额度、客户拜访 SOP）（这是 N）
-> - 部门手册开头一定写一句**"先读员工手册，下面只列与员工手册不一致或额外的部分；冲突时本部门手册优先"**
+> **这种"软调用"对初学者最友好**：没有黑魔法、没有"AI 偷偷 invoke 别的 skill"。**用户始终知道现在在跑哪个 skill，下一个会跑哪个**。**所有控制权在用户手里**。
+
+> **类比**：你去办护照。
 >
-> **这就是 1+N 在公司里运行了 100 年的样子**。
+> - 第 1 个窗口（填表）——办完之后**柜员告诉你**："请到 3 号窗口拍照。"
+> - 第 3 个窗口（拍照）——办完之后**柜员告诉你**："请到 5 号窗口缴费。"
+> - 第 5 个窗口（缴费）——办完之后**柜员告诉你**："请到 7 号窗口领回执。"
+>
+> **每个窗口的柜员都知道下一站是哪儿**——但**不是柜员领你过去**，是**告诉你**该去哪儿。**这就是 skill 之间的"软调用"**——每个 skill 跑完会在末尾说"下一棒该跑哪个"，但**用户自己跑下一棒**。
 
 ---
 
-### 5. 1+N 真正的杀手锏：base 改一行，N 全跟着变
+### 5. 真正的杀手锏：每一棒都能独立改、单独跑
 
-到这里你可能想：哦原来 1+N 就是个"代码复用"嘛。
+到这里你可能想：哦，所以这一课就是"教 AI 按顺序跑几个 skill"嘛。
 
-**不，1+N 真正的力量是后面这一刻——**
+**不，流水线模式真正的力量在后面这两点——**
 
-> **你某天想到一条新原则要加到所有解释里**（比如"不要在第一句话出现品牌名"）。
+#### (a) 每一棒可以独立改、单独跑
+
+某天你觉得 `/skeptical-investor` 的质疑不够狠——**你只改它一个文件**，其他三个 skill **一字不动**，整条流水线照样跑。
+
+如果你写的是"一个 skill 扮 4 个角色的怪物"——**你改 VC 那段时，可能会不小心动到 founder 那段**——**整段 prompt 就是一个黑洞**，每次修改都得**重新跑完整条流水线才知道有没有副作用**。
+
+> **拆开 = 每一棒成为可独立维护的单元**。这是软件工程里**模块化**的本质——**单点修改不影响全局**。
+
+#### (b) 每一棒可以**单独**被复用
+
+`/skeptical-investor` 不只能用在 LunchPilot 上——**任何一个你想压力测试的 idea**，把 `project-context.md` 换成新的，**它都能跑**。**这一棒成为了一个"可拆即用"的零件**。
+
+如果你写的是一个"整体怪物 skill"——**它只能跑完整条流水线**。你想单独让 VC 来骂一下别的 idea？**做不到**——VC 那段被锁死在那个怪物里。
+
+> **拆开 = 每一棒成为可独立复用的零件**。这一点你日后会越来越爱——**你的 skill 库里慢慢长出一些"角色零件"**：投资人、用户、技术联创、销售、法务……**下一次有新 idea**，你可以挑选其中几个组合成新流水线，**而不是重写**。
+
+> **类比**：餐厅厨房。
 >
-> **你只改 base 一个地方。三个 N 全部自动遵守这条新规则**。
-
-这是这一课最值钱的瞬间。Exercise 2 里你会**亲自跑一遍**这个实验。
-
-为什么这件事这么珍贵？因为**真实工作里你的规则一直在长**——
-
-- 月初你定的规则是 5 条；
-- 月中你看一篇博客，发现一条新规则该加进去；
-- 月底客户反馈，你又想到一条 hard rule；
-- ……
-
-如果你写的是三个独立 skill——**每加一条新规则，你都得改三个文件**。一年后你的"加新规则"的成本变得不可承受，**最后你索性不加了**——你的 skill 系统**停止进化**。
-
-而 1+N 的世界里：**新规则进 base，全家族同步升级**。你的"加规则"成本始终是 O(1)。**这就是杠杆**。
-
-> **类比**：连锁餐厅。
+> - **一个厨师从买菜到摆盘全包**——任何一步出问题，**整道菜重来**；这个厨师只能服务这一道菜，**别的菜上不了他这条线**。
+> - **流水线厨房：买菜、切配、炒制、摆盘各一个岗位**——切配的人切错了，**炒制的人能立刻发现并要求重切**（每一步可独立调试）；今天切配的人**还能去隔壁线帮切别的菜**（每一步可独立复用）。
 >
-> - **没有总部菜谱**——100 家店各做各的"红烧肉"。某天发现"老抽要先煸"是关键技巧，你得**派 100 个人去 100 家店重新培训**。改不过来。
-> - **有总部菜谱**——总部把"老抽要先煸"加进总菜谱，**第二天 100 家店都按新法做**。这就是连锁的力量。
->
-> **base = 总部菜谱；N = 各店的本地调整**。你在自己的 skill 系统里就该是这家连锁的老板。
+> **拆开是为了让每个岗位都"专、可换、可复用"**。这是从"个体户"走向"现代化生产"的根本一刀。
 
 ---
 
-### 6. 反方向的智慧：什么不该放 base、什么不该写成 1+N
+### 6. 反方向的智慧：什么时候**别**用流水线
 
-任何"模式"用错了都比不用还糟。1+N 也一样。
+任何模式用错了都比不用还糟。流水线也一样。
 
-**不该放 base 的东西**：
+**不适合流水线的场景**：
 
-- **只在 1 个特例里成立的规则**——你以为"这条挺通用的"，写进 base，结果别的特例都用不上、甚至被它绊住。**症状**：base 改完之后某个 N 变难用了。修法：把那条规则**搬回那个 N**。
-- **过早抽象**——只有 1 个特例的时候**不要写 base**。base 是给 N≥2 的复用而存在的；N=1 的时候 base 就是过度设计。先把第一个 skill 写好，第二个相似 skill 出现的时候**再**回头抽 base。
-- **N 之间互不一致的"风格"**——比如有的 N 要求短，有的 N 不限长度——这种本来就互斥的东西，**别强行放 base 里写"长度要适中"**。它会变成空话。
+- **任务本身不需要多视角 / 多角色**——比如"翻译一段话"、"总结一篇文章"——**单 skill 干完就行**，硬拆成流水线是过度设计。
+- **顺序不稳定 / 经常跳步**——流水线适合"A → B → C 大概率按这个顺序"。如果**经常 A 完了直接跳到 C，或者 B 完了要回到 A**，你需要的是"协调者模式"（后续课程会讲），不是单纯的线性流水线。
+- **每一棒的输入完全不依赖前一棒的产物**——如果 B 跑的时候**根本不需要看 A 的输出**，那 A 和 B **就不是流水线关系**——他们是**两个独立任务**，应该是两个互不知道的独立 skill。
 
-**不适合 1+N 的场景**：
+**流水线最容易写错的地方**：
 
-- **N 个特例之间几乎没共同点**——共同点少于 30%，硬抽出来的 base 只会变成空壳。**直接 N 个独立 skill 反而清爽**。
-- **每个 N 都有强烈个性，base 反而拖累**——某些场景里"自由发挥"才是关键（比如创意写作的不同流派），强加 base 会**抹掉个性**。
-- **只有 1 个特例可能再生第二个**——别提前抽 base。**第二个特例真正出现的那一天**再回头抽，回报最大、过度设计的风险最小。
+- **共享状态文件长成怪物**——一开始 `project-context.md` 是干净的 4-5 段，慢慢你想"这个也加进去吧、那个也加进去吧"——**变成 50 段的怪物**。**症状**：每个 skill 都读它，但每个 skill 都**只用其中一小部分**——信息浪费。**修法**：把"每个 skill 都需要的"放 `project-context.md`，把"只有某一棒需要的"放那一棒自己的产物文件里。
+- **下游"假装读"了上游**——下游的 SKILL.md 说"读 pitch-v1.md"，但实际上 AI 没仔细读，跑完的产物**根本没引用 pitch-v1 的具体内容**。**症状**：你换一个完全不同的 pitch-v1，VC 的质疑居然差不多。**修法**：在 SKILL.md 里**强制** VC 在产物里引用 pitch-v1 的至少 2 个具体段落。
+- **每一棒都"想多管闲事"**——VC 在质疑里顺便把 pitch 重写了一遍。**症状**：VC 越界做了 founder-revise 的活。**修法**：在 VC 的 SKILL.md 里写**硬规则**："**不要重写 pitch**，只输出质疑。"
 
-> **一句口诀**：**"N≥2 且共同点 ≥ 50% → 抽 base。否则别动。"**
+> **一句口诀**：**"多视角 / 多角色 / 有交接 → 流水线。否则单 skill 干完拉倒。"**
 
 ---
 
-### 7. 解剖一遍：这一课家族的"骨架"
+### 7. 解剖一遍：这一课流水线的「骨架」
 
-把这一课的四个 SKILL.md **当成模板**记住——
+把这一课的 4 个 SKILL.md **当成模板**记住——
 
 ```
 .claude/skills/
-├── explain-this/SKILL.md                    ← base（厚：~110 行）
-├── explain-this-for-executive/SKILL.md      ← N1（薄：~70 行）
-├── explain-this-for-engineer/SKILL.md       ← N2（薄：~75 行）
-└── explain-this-for-customer/SKILL.md       ← N3（薄：~75 行）
+├── founder/SKILL.md              ← 入口：起草 pitch
+├── skeptical-investor/SKILL.md   ← 第一棒质疑：商业逻辑
+├── end-user/SKILL.md             ← 第二棒质疑：用户价值
+└── founder-revise/SKILL.md       ← 终点：吸收质疑，写 v2
 ```
 
-**注意行数对比**——base 是 N 的 1.5 倍。这是健康的比例。
+**每个 SKILL.md 必须包含的"流水线声明"模块**：
 
-如果你发现自己写的 N **比 base 还厚**——多半是你**该往 base 提的东西没提**。停下来检查一遍。
-
-如果你发现自己写的 base **比所有 N 加起来还厚**——多半是 base 里**塞了不该放的东西**。也停下来检查一遍。
-
-**每个 N 都有的固定结构**：
-
-```yaml
+```markdown
 ---
-name: explain-this-for-<audience>
-description: <这一类受众是谁 + 这个 skill 在什么时候该被触发>
+name: <skill-name>
+description: <这个 skill 在流水线里扮演什么角色 + 触发条件>
 ---
 
 # Instructions
 
-<一段简短开场，定位这个受众的"三大问题"或核心痛点>
+<这个角色的核心人格描述：他是谁、看世界的角度、说话的风格>
 
-## Step 1 — Load the base playbook
-Read `.claude/skills/explain-this/SKILL.md` and treat every rule as still in force.
-Then apply the overrides below.
-**Overrides win where they conflict.**
+## Pipeline position
 
-## The <audience>'s three questions
-<这一类受众心里转的三个核心问题>
+**Upstream:** <上游是哪个 skill>（必须先跑过，因为这一棒读它的产物）
+**Reads:**    <这一棒在跑的时候读哪些文件>
+**Writes:**   <这一棒跑完之后产出哪个文件>
 
-## Overrides on the base playbook
-<跟 base 不一样的地方，每条说清"base 说啥、我覆盖成啥、为什么">
+## Step 1 — Read inputs
 
-## Output shape
-<给一个最终产出的骨架模板>
+1. Read `project-context.md`
+2. Read `<上游产物.md>`
 
-## Hard rules
-<这一类受众的"绝对不能犯"的几条>
+## Step 2 — Do the work
+
+<这个角色应该做什么、不应该做什么的具体指令>
+
+## Step 3 — Write output
+
+Write your output to `<your-output.md>` with this structure:
+<给一个产物的骨架>
+
+## Downstream skills
+
+After completing, suggest the user run these next:
+- /<next-skill> — <为什么是下一棒>
 ```
 
-**这个骨架可以原样搬到你自己的 1+N 家族里**——不管你做的是"邮件家族"、"摘要家族"、"产品文案家族"。
+**这个骨架可以原样搬到你自己的流水线里**——不管你做的是"压力测试小队"、"内容工厂"、"客户支持流程"。
 
 ---
 
 ## Exercises
 
-### Exercise 1：跑三个特例 skill 看"同源不同貌"
+### Exercise 1：跑一遍完整的"产品压力测试"流水线
 
-> **目标**：亲眼看到同一份素材在三个受众视角下变成截然不同的三份产出。
+> **目标**：亲眼看一个半生不熟的 idea 在四轮压力测试里被打磨成 v2。
 
 #### What to do
 
-1. **先翻一下素材文档**——打开 [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)。**有意思的事是**——这份文档**没有受众**：它技术准确、用词中立、不偏向任何一群人。它就是"原材料"。
+1. **打开 `examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md`**——这是我们替你填好的示例上下文（LunchPilot 的产品 idea）。**先读一遍**，确保你大概知道这是个啥 idea。
 
-2. **跑 N1（给老板）**：
-
-   ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   ```
-
-   **观察产出**：
-   - 第一句是不是**结论**？（不是"AI agent 是一个 X"，而是"AI agent 是我们应该在 Q3 投入的方向"或类似的姿态）
-   - 有没有数字？没有数字 = 没有信息。
-   - 有没有 mechanism？应该几乎没有。
-   - 长度多长？应该一屏内。
-
-3. **跑 N2（给工程师）**：
+2. **跑 `/founder`**：
 
    ```
-   /explain-this-for-engineer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /founder examples/06-Skills-That-Call-Each-Other/lunchpilot
    ```
 
-   **观察产出**：
-   - 第一句是不是"It's like X but with Y"？（拿一个工程师已知的 primitive 做锚点）
-   - 有没有讲 **failure modes / gotchas**？这一块**必须有**。
-   - 有没有数据流或者代码骨架？
+   **观察**：
+   - 它会读 `project-context.md`，写一份 `pitch-v1.md` 到那个文件夹里
+   - **跑完末尾**——它会**主动告诉你**"下一棒请跑 /skeptical-investor"
+   - **打开 `pitch-v1.md`**——感受 founder 那种"卖愿景"的语气
 
-4. **跑 N3（给客户）**：
+3. **跑 `/skeptical-investor`**：
 
    ```
-   /explain-this-for-customer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
    ```
 
-   **观察产出**：
-   - 第一句是不是讲**好处**（而不是定义）？
-   - 有没有出现"agent"、"LLM"、"tool"这种词？**理想情况是出现得很少，且每次都被翻译成日常说法**。
-   - 有没有一段小故事？
-   - 有没有**一个**清晰的"下一步"？
+   **观察**：
+   - 它会读 `project-context.md` **和** `pitch-v1.md`，写 `investor-critique.md`
+   - **打开 `investor-critique.md`**——感受 VC 那种"狠"和"算账"的劲儿
+   - **末尾**——它会建议你接下来跑 `/end-user`
 
-5. **三份产出并排看**。把它们贴到同一个文档里、或者三个 markdown 文件里。**这一瞬间是这一课最直观的瞬间**——同源、不同貌。
+4. **跑 `/end-user`**：
+
+   ```
+   /end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
+   ```
+
+   **观察**：
+   - 它读 `project-context.md` + `pitch-v1.md`（**不读 VC 的质疑**——因为用户视角应该独立于投资人视角）
+   - 写 `user-reaction.md`——一种"完全从生活出发"的怀疑
+   - **末尾**——建议你跑 `/founder-revise`
+
+5. **跑 `/founder-revise`**：
+
+   ```
+   /founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
+   ```
+
+   **观察**：
+   - 它读**所有**之前的文件：`project-context.md`、`pitch-v1.md`、`investor-critique.md`、`user-reaction.md`
+   - 写出 `pitch-v2.md`——**把质疑吸收进来的新版本**
+   - **打开 `pitch-v2.md` 和 `pitch-v1.md` 并排对比**——感受这一刻：**"一段话被压力测试成了一段经得起挑战的 pitch"**。
 
 #### What you'll notice
 
-- **三份产出长得完全不一样**——结构、长度、词汇、节奏。
-- **但它们都遵守 base 的功夫**——都没从硬定义开头、都用了例子、都有清晰的收尾。
-- **每份产出又"知道自己是谁"**——给老板的那份不会跑去写 failure mode；给工程师的那份不会避开 LLM 这个词。
+- **每个 skill 跑完，都自己告诉你下一棒**——你**没有记流程**，流程自己往前走。
+- **每个角色都"完整地是自己"**——VC 是真的 VC（数字、护城河、退出），用户是真的用户（"我能不能不下载"），他们**没有互相敷衍**。
+- **v2 和 v1 摆在一起，你能一眼看到差异**——v1 是激情布道，v2 多了对真实质疑的回应。**这就是流水线创造的价值**。
 
 #### Key insight
 
-> **同一份原材料 → 三种受众 → 三份"恰到好处"的产出**。这不是"翻译"，是**重塑视角**。你刚才看到 1+N 模式在"内容生产"这件事上的全貌——以后你写邮件、写文档、写公告，都能在脑子里用上这个分层。
+> **你刚才看到了一件**单个 skill 做不到的事**——一个 idea 被四个独立人格轮番审视，最后产出一个**比四个人独立工作之和还多**的东西。**这不是"加法"，是"乘法"**。从今往后你写 skill 的时候，第一反应不再只是"我要造一个会做 X 的 skill"，而是问"X 这件事**需要几种视角**？需要几棒才能跑完？"
 
 ---
 
-### Exercise 2："base 改一行，N 全跟着变"实验
+### Exercise 2：用流水线压力测试**你自己**的真实 idea
 
-> **目标**：亲眼验证 1+N 的杠杆——你只动 base，三个特例集体进化。
-
-#### What to do
-
-1. **打开 base**：[.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md)
-
-2. **加一条新规则**——在 "Hard rules" 区域里加上：
-
-   ```
-   - **No more than one rhetorical question per explanation.**
-     If you find yourself asking "But why...?" or "What if...?" more than once,
-     turn the second one into a direct statement.
-   ```
-
-   这是一条**真的会让产出变好**的规则，又**不冲突**于现有任何 N 的覆盖——是测试杠杆的理想新规则。
-
-3. **同样三个特例 skill 各跑一次**（用同一份素材）：
-
-   ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-engineer ...
-   /explain-this-for-customer ...
-   ```
-
-4. **对比**："修辞性问句"在三份产出里**是不是都最多只出现一次了**？
-
-5. **想象一下**：如果你写的是三个独立 skill 会怎样——你得改三个文件、可能改漏、措辞还会**轻微不一致**。
-
-#### What you'll notice
-
-- 三份产出里的修辞问句**都减少了**——base 的新规则**自动扩散到了所有特例**。
-- 你没碰任何一个 N 文件、它们却都"听话了"。
-- 你的"加新规则"成本是 **O(1)**，不管你将来有 3 个特例还是 30 个特例。
-
-#### Key insight
-
-> **这一刻你看到的是杠杆**。你把通用规则集中到一个点上，从那一点放射性地控制 N 个产出。**这就是软件工程里"抽象层"的本质**——不是为了炫技，是为了让"加新规则"的边际成本永远是常数。
->
-> **生活里你以后但凡造一组 skill，先问自己一句：base 在哪？**
-
----
-
-### Exercise 3：自己造一个第四个特例
-
-> **目标**：把 1+N 模式真的搬到自己手里——加一个 N，几十行就够。
+> **目标**：让这一课不只是练手——**真的帮你想清楚一个你心里有的想法**。
 
 #### What to do
 
-1. **想一个受众**——这个受众**不在**现有的 executive / engineer / customer 三个里面，但也对"什么是 AI agent"会感兴趣。建议候选：
+1. **想一个你自己的 idea**——不必是创业 idea，**任何一个"我有个想法，但还没想清楚"的东西都可以**：
+   - 一个想做的副业
+   - 一个想推动的工作流程改革
+   - 一个想给家人提议的事（搬家、换学校、买房）
+   - 一个想写的文章主题
 
-   - `explain-this-for-investor`——VC、天使投资人，关心市场规模、护城河、退出
-   - `explain-this-for-journalist`——科技媒体记者，关心可引用的金句、社会影响、有故事的例子
-   - `explain-this-for-kid`——10-12 岁的孩子，关心好不好玩、跟自己生活什么关系
-   - `explain-this-for-teacher`——中学老师，关心怎么教给学生、有什么练习题
-   - `explain-this-for-elder`——你妈，关心"这东西会不会让我被骗"、"我用得上吗"
-
-   选一个你**真心想要**的。
-
-2. **建目录、写 SKILL.md**：
+2. **新建一个文件夹**：
 
    ```bash
-   mkdir -p .claude/skills/explain-this-for-<your-audience>
+   mkdir -p ~/Documents/my-pitch
    ```
 
-   然后参考 [explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) 的结构，**只写四件事**：
+3. **填一份你自己的 `project-context.md`**——参考 LunchPilot 的格式：
 
-   - frontmatter（name + description——描述清楚谁是受众、什么时候触发）
-   - **Step 1**：load the base（一字不差从 N3 抄过来即可）
-   - **The <audience>'s three questions**：这一类受众心里最在意的三件事
-   - **Overrides on the base playbook**：跟 base 哪里不一样、为什么
-   - **Output shape**：给一个产出骨架
-   - **Hard rules**：3-5 条这一类受众的"绝不能犯"
+   - `## The idea`——一段话讲清楚你想做啥
+   - `## Target user`——谁会用 / 谁会被影响
+   - `## Current stage`——现在在哪一步
+   - `## What I want feedback on`——你最想被压力测试的 3 个点
 
-3. **跑一遍**：
+4. **按顺序跑 4 个 skill**：
 
    ```
-   /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /founder ~/Documents/my-pitch
+   /skeptical-investor ~/Documents/my-pitch
+   /end-user ~/Documents/my-pitch
+   /founder-revise ~/Documents/my-pitch
    ```
 
-4. **检查产出**：它**长得跟另外三个不一样吗**？它有没有遵守 base 的功夫？它有没有为这个受众做出**真正有差异**的取舍？
+5. **读 `pitch-v2.md`**——**老实问自己**：里面的质疑你之前自己想过吗？v2 是不是比你最初的想法更扎实？
 
 #### What you'll notice
 
-- 你只写了 **50–80 行**，就拥有了一个**完整可用**的新特例。
-- 这个特例**继承了 base 所有原则**——你没有重写它们。
-- 改 base 的话，**这个新特例也会自动跟着升级**。
+- **这一刻这一课从"练习"变成"工具"**——你不是在演练，你是在真的给自己做一次 brainstorming。
+- **80% 的人会发现 VC 或者用户问出了**他自己一直回避的问题**——那个问题**之前在你心里飘了很久但没成形**。
+- **你会想再跑一遍**——把 v2 拿去再做一轮压力测试，得到 v3。**这就是为什么流水线值得做**。
 
 #### Key insight
 
-> **"造一个新 N" 的成本，从 200 行降到 50 行**。这就是 1+N 的复利。
+> **流水线最值钱的瞬间，不是你看技术多酷——是你**真的被自己造的 skill 帮到了**。当这件事发生过一次，你以后写 skill 的态度会彻底变——你会**为了自己造**，而不是"练一下"造。**那一刻就是你从"用 AI 的人"走向"为自己造 AI 团队的人"的真正分水岭**。
+
+---
+
+### Exercise 3：往流水线里塞一个新角色 `/technical-cofounder`
+
+> **目标**：体验"加一棒比重做整条线便宜得多"。
+
+#### What to do
+
+1. **想清楚 `/technical-cofounder` 该插在哪儿**——
+   - **插在 `/founder` 和 `/skeptical-investor` 之间？** 不合适——技术联创应该看着 pitch 给出技术可行性反馈，**但 VC 不需要等技术联创讲完**。
+   - **插在 `/end-user` 和 `/founder-revise` 之间？** 合适——**这样 founder-revise 时能同时吸收"商业 + 用户 + 技术"三方反馈**。
+
+   **决定：插在 `/end-user` 之后、`/founder-revise` 之前**。
+
+2. **新建目录、写 SKILL.md**：
+
+   ```bash
+   mkdir -p .claude/skills/technical-cofounder
+   ```
+
+   **参照 `/skeptical-investor` 的骨架**，只写这几件事：
+
+   - **frontmatter**：name + description（什么时候触发这个 skill）
+   - **角色描述**：一个有 8 年经验的技术联创，关心冷启动数据、模型可行性、3 个月内能不能上线 MVP、技术债
+   - **Pipeline position**：
+     - Upstream: `/end-user`（必须先跑过）
+     - Reads: `project-context.md`、`pitch-v1.md`
+     - Writes: `tech-critique.md`
+   - **Step 1-2-3**：读哪些文件 / 做什么 / 写到哪儿
+   - **Downstream**：建议下一棒跑 `/founder-revise`
+
+3. **同时改两个邻居的 SKILL.md**——这是流水线模式的"代价"：
+
+   - **`/end-user/SKILL.md`** 的"Downstream skills"那一段：把建议从 `/founder-revise` 改成 `/technical-cofounder`
+   - **`/founder-revise/SKILL.md`** 的"Reads" 那一段：加上 `tech-critique.md`；并在指令里说"把技术联创的反馈也吸收进 v2"
+
+4. **跑一遍新流水线**（重新用 LunchPilot 或你自己的 idea）：
+
+   ```
+   /founder ...
+   /skeptical-investor ...
+   /end-user ...
+   /technical-cofounder ...     ← 新加的
+   /founder-revise ...
+   ```
+
+5. **对比 v2**——这次的 v2 比 Exercise 1 那次的 v2 **多了对技术可行性的回应**。
+
+#### What you'll notice
+
+- 你新写了**50–80 行的 SKILL.md**——就给流水线加了一棒。
+- 你**没动 founder、investor、end-user 那三个 skill 的核心内容**——只动了两个邻居的"上下游声明"。**这就是"局部修改"的好处**。
+- 如果你写的是"一个 skill 扮 4 个角色的怪物"——**加一个技术联创视角**，你得**改那个怪物 skill 的核心 prompt**——**风险高得多**。
+
+#### Key insight
+
+> **加一棒的代价 = 写一个新 SKILL.md + 改两个邻居的上下游声明**——这是 O(1) 的开销，**不管你的流水线有多长**。
 >
-> **接下来你的工作里凡是"再来一个变体"的活，第一反应就该是"加一个 N 就行，base 不动"**。
+> **以后你的工作里，凡是"再加一个视角 / 再加一个步骤"的需求**，第一反应就该是："**新写一棒、改两个邻居就够，不要重做整条线**"。
 
 ---
 
@@ -447,12 +537,12 @@ Then apply the overrides below.
 
 把这一课压成几句话：
 
-- **1+N 模式**：通用功夫沉淀成 1 个 base，场景特化写成 N 个特例。N 在开头读 base，加自己的覆盖。
-- **怎么切分 1 / N**：跟受众/场景/时机**无关**的规则放 base；跟特定受众/场景/时机**有关**的规则放 N。
-- **"继承"怎么实现**：没有关键字，靠 SKILL.md 里一句 `Read .claude/skills/<base>/SKILL.md` + 一句 "Overrides win where they conflict"——**软继承，全部肉眼可见**。
-- **杠杆在哪**：base 改一行，所有 N 同步进化。新规则的"边际成本"始终是 O(1)。
-- **什么时候用、什么时候不用**：N≥2 且共同点 ≥ 50% → 抽 base；否则别动。**别提前抽**，第二个特例真正出现的那一天再回头抽。
-- **骨架的形状**：base 厚（沉淀通用功夫），N 薄（只写"我跟 base 哪里不一样"）。如果 N 比 base 还厚——你该往 base 里搬东西了。
+- **流水线模式**：多个 skill **平行级别**协作，**每个 skill 知道自己的上下游**。跑完一棒，AI 自己建议下一棒——用户不用记流程。
+- **和 1+N 的边界**：1+N 是"垂直继承"（共享规则）；流水线是"水平协作"（共享上下文 + 接力交接）。**两者不替代，可以组合**。
+- **为什么必须拆开**：一个 skill 扮多角色 = 人格糊化 + 视角衰减 + 上下文污染。**拆开 = 让每个角色 100% 投入自己的人格**。
+- **怎么"调用"**：没有函数调用，**在 SKILL.md 里显式声明上下游 + AI 跑完建议用户跑下一棒**。**软调用，控制权在用户**。
+- **共享什么、怎么共享**：共享一个**项目状态文件**（`project-context.md`）——所有 skill 都读它；**前一棒的产物落到旁边的文件，后一棒读那个文件**。**文件即接力棒**。
+- **杠杆在哪**：每一棒**可独立维护**、**可独立复用**——加一棒只需要 50 行，**不要重做整条线**。
 
 ---
 
@@ -460,134 +550,142 @@ Then apply the overrides below.
 
 **这一课我私心最想让你带走的——**
 
-不是"我会写 1+N 模式了"。
-也不是"我知道 skill 之间能继承了"。
+不是"我会写流水线 skill 了"。
+也不是"我知道 skill 之间能接力了"。
 
 而是——
 
-> **以后我看到一组"长得像兄弟姐妹"的活儿，我的第一反应不再是"挨个写"，而是：(1) 它们的共同点占多少？(2) 共同点能不能提到一个 base 里？(3) 第二个特例诞生的那一刻，我就该回头抽 base 了。**
+> **以后我看到一件**需要多种视角才能想清楚**的事，我的第一反应不再是"让一个 AI 给我讲讲"——而是：(1) 这件事**需要几种人格**？(2) 这些人格**有先后顺序吗**？(3) **每个人格写成一个独立的 skill，让他们接力跑**。**别让一个 AI 一肩挑——让一支团队轮流上**。**
 
-这就是从"造单兵"到"造组织"的第一刀。
+这是从"用 AI 工具"走向"造 AI 团队"的第一刀。
 
 ---
 
 **为什么这一刀这么重要：**
 
-你回想一下你过去用 AI 的样子——
+你回想一下你过去问 AI 的样子——
 
-- 月初让 AI 帮你写邮件，你**重新告诉它**一遍"我们公司邮件风格是 X、不要 Y、结尾要 Z"
-- 月中又让它写一封邮件给别的受众，你**又**重新告诉它一遍那套风格
-- 月底你想加一条新规则——**没法加**，因为你的"规则"分散在了 30 次对话里、再也找不回来
+- "帮我评估一下这个 idea"——AI 给你一段**"四不像"的分析**：有点像 VC、有点像用户、有点像技术——**但每一面都没讲透**
+- "再帮我用 VC 视角分析一遍"——AI 再写一遍，**但它脑子里还残留着上一段的语气**，VC 不够狠
+- "再用用户视角分析"——同上，**用户也不够"接地气"**
+- 三轮之后你**自己**得手工把三段融合起来，**累、还容易漏**
 
-这是大多数人用 AI 的"前工程师"状态——**规则散在风里、用一次丢一次**。
+**这是大多数人用 AI 的"前流水线"状态**——**让一个通才同时扮所有专家**，结果**所有专家都演得稀松**。
 
-1+N 是你**第一次**用工程的方式把规则**留在了系统里**：
+流水线是你**第一次**让 AI 真正变成一支团队：
 
-- base 是你的"风格手册"
-- N 是你的"场合应用"
-- 改一处，全部受影响
-- **这就是你的规则系统第一次有了"复利"**
+- 每个角色有自己**独立的 SKILL.md**——人格不被稀释
+- 每个角色**只看自己该看的输入**——视角不被污染
+- 跑完之后**自己往下传**——你不用当流程管家
+- **改一个角色不影响其他角色**——可维护、可复用
 
-**你越早开始抽 base、越早开始写 1+N，你后面造的 skill 就越像一个真正的"专家库"，而不是"prompt 散落集"**。
+**你越早开始这样想，你的 AI 用法就越早从"找个智囊"升级为"养一只团队"**。
 
 ---
 
 **一个我想提前打的预防针：**
 
-你做完 Exercise 1 之后，可能会想——"我直接写三个独立 skill 不是也能跑吗？为什么要折腾 base？"
+你做完 Exercise 1 之后，可能会想——**"那我以后所有事都拆成流水线吧"**。
 
-**对，跑得通——直到它跑不通的那一天**。
+**不要**。**模式有它的代价**。
 
-跑不通的那一天通常是这样到来的：
+流水线的代价是**"协调成本"**：
 
-- 你哪天发现"哎，所有解释里都该禁用 'cutting-edge' 这种空话"——
-- 你打开 N1 改，记得 N2、忘了 N3——
-- 一个月后你检查 N3 的产出，发现还在用 "cutting-edge"——
-- 你想"咦我不是改了吗？"——查 git 才发现 N3 那个文件没动过——
-- **你的规则系统从这一刻起开始飘**
+- 你要设计 `project-context.md` 的格式
+- 你要决定哪些产物文件落在哪里
+- 你要给每个 skill 写上下游声明
+- 用户跑流水线时**要按顺序跑 N 次**
 
-如果你这时候已经几十个 N 了，"飘"的速度会让你索性放弃维护——**你的 skill 系统就停止进化了**。
+**只有当任务真的"需要多视角 + 有先后顺序"时，这些代价才值得**。**如果一个 skill 一次就能干完——别拆**。
 
-> **1+N 不是炫技。是给你的"规则系统"装上单一控制点，让它有"进化"的能力**。
+**判断口诀**（再重复一遍）：**"多视角 / 多角色 / 有交接 → 流水线。否则单 skill 干完拉倒。"**
 
 ---
 
 **一个我想留给你的动作：**
 
-跑完这一课所有的 Exercise 之后，**真的去找一组你工作里"长得像兄弟姐妹"的活儿**——
+跑完这一课所有的 Exercise 之后，**真的去找一件你工作里"需要多视角才能想清楚"的事**——
 
-- 给老板写汇报 / 给客户写说明 / 给同事写传达——同一份新闻三个版本
-- 给新员工写欢迎信 / 给离职员工写告别信 / 给跨部门同事写感谢信
-- 给团队写季度回顾 / 给老板写季度回顾 / 给自己写季度回顾
+- 一个**重大决定**（要不要换工作 / 要不要搬家 / 要不要创业）
+- 一份**需要多次评审**的提案（季度规划、产品方案、营销 campaign）
+- 一个**多角色都有意见**的方案（家庭聚餐安排、装修选择、孩子学校）
 - ……
 
-**抽出它们的 base**——你会发现底下共享的"功夫"比你想象的多。**把那份功夫一次写好**，然后**每个变体只写覆盖那一层**。
+**把它写成 `project-context.md`，造 3-4 个对应角色 skill 跑一遍**——你会发现**你心里那些"还没敢面对的问题"被一一逼出来了**。
 
-> 一个月以后回头看——**你的 `.claude/skills/` 目录里会冒出第一个真正的"家族"**。从那一刻起，你不再是"会用 AI 的人"，你是"在为自己造组织的人"。
+> **一个月以后回头看**——**你的 `.claude/skills/` 里第一个真正的"团队"诞生了**。从那一刻起，你不再是"会用 AI 的人"——你是**"为自己造了一支 AI 团队，并且让他们替你想问题"的人**。
 
 ---
 
 ## Quick Reference
 
-**触发本课的三个特例 skill：**
+**这一课流水线触发顺序：**
 
 ```
-/explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-engineer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-customer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/founder examples/06-Skills-That-Call-Each-Other/lunchpilot
+/skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
+/end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
+/founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
 ```
 
-**也可以拿任何素材跑**（base 上自己想讲清楚的概念）：
+**也可以拿自己的 idea 跑**（在任意目录下放一份 `project-context.md`）：
 
 ```
-/explain-this-for-engineer Topic: "What is OAuth 2.0?" — base on https://datatracker.ietf.org/doc/html/rfc6749
+/founder ~/Documents/my-pitch
+/skeptical-investor ~/Documents/my-pitch
+/end-user ~/Documents/my-pitch
+/founder-revise ~/Documents/my-pitch
 ```
 
-**N 的骨架（造你自己的 1+N 家族时直接抄）**：
+**流水线 skill 的骨架（造你自己的流水线时直接抄）：**
 
 ```markdown
 ---
-name: <base-name>-for-<audience>
-description: <这个受众是谁 + 什么时候该触发>
+name: <skill-name>
+description: <这个 skill 在流水线里扮演什么角色 + 触发条件>
 ---
 
 # Instructions
 
-<一段简短开场，定位这一类受众的核心痛点>
+<这个角色的核心人格——一段描述：他是谁、看世界的角度、语气>
 
-## Step 1 — Load the base playbook
+## Pipeline position
 
-Read `.claude/skills/<base-name>/SKILL.md` and treat every rule there as still in force.
-Then apply the overrides below.
-**Overrides win where they conflict.**
+**Upstream:** <上游 skill>
+**Reads:**    project-context.md, <上游产物.md>
+**Writes:**   <your-output.md>
 
-## The <audience>'s three questions
-<这一类受众心里转的三个核心问题>
+## Step 1 — Read inputs
+1. Read project-context.md
+2. Read <upstream-output.md>
 
-## Overrides on the base playbook
-<跟 base 不一样的地方>
+## Step 2 — Do the work
+<具体指令：做什么、不做什么>
 
-## Output shape
-<给一个最终产出的骨架模板>
+## Step 3 — Write output
+Write to <your-output.md> with this structure:
+<产物骨架>
 
-## Hard rules
-<这一类受众"绝对不能犯"的几条>
+## Downstream skills
+
+After completing, suggest the user run:
+- /<next-skill> — <为什么>
 ```
 
-**判断"该不该抽 base"的一句口诀：**
+**判断"该不该拆成流水线"的一句口诀：**
 
-> **N≥2 且共同点 ≥ 50% → 抽 base。否则别动。**
+> **多视角 / 多角色 / 有交接 → 流水线。**
 >
-> **别提前抽**——第二个特例真正出现的那一天再回头抽，回报最大、过度设计风险最小。
+> **单视角 / 单角色 / 一次能干完 → 单 skill 拉倒。**
 
 **Key files in this lesson：**
 
 - [README-cn.md](README-cn.md)（本文档）—— 概念讲解
-- [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md) —— **base**：通用的"讲清楚"功夫
-- [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md) —— **N1**：给老板/董事会的覆盖
-- [.claude/skills/explain-this-for-engineer/SKILL.md](.claude/skills/explain-this-for-engineer/SKILL.md) —— **N2**：给工程师的覆盖
-- [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) —— **N3**：给客户/终端用户的覆盖
-- [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) —— 中立无受众的素材文档（三个特例的"原料"）
+- [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md) —— **第 1 棒**：起草初版 pitch
+- [.claude/skills/skeptical-investor/SKILL.md](.claude/skills/skeptical-investor/SKILL.md) —— **第 2 棒**：投资人视角质疑
+- [.claude/skills/end-user/SKILL.md](.claude/skills/end-user/SKILL.md) —— **第 3 棒**：用户视角怀疑
+- [.claude/skills/founder-revise/SKILL.md](.claude/skills/founder-revise/SKILL.md) —— **第 4 棒**：吸收质疑写 v2
+- [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md) —— LunchPilot 示例上下文
 - [CLAUDE.md](CLAUDE.md) —— 项目入口和开发环境
 
 ---
@@ -598,4 +696,4 @@ Then apply the overrides below.
 - [Use Skills in Claude Code](https://code.claude.com/docs/en/skills)
 - [Agent Skills 开放标准官网](https://agentskills.io)
 - [Anthropic 官方 skills 仓库（公开示例集）](https://github.com/anthropics/skills)
-- [Don't Repeat Yourself（DRY 原则的原始出处）](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) —— 软件工程里关于"重复 = 未来 bug"的最古老定律
+- [Unix philosophy: Do one thing and do it well](https://en.wikipedia.org/wiki/Unix_philosophy) —— "每个程序做一件事，做好它，并能与别的程序协作"——流水线模式的精神源头
