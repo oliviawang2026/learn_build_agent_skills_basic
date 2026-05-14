@@ -17,3 +17,7 @@ Move from single-prompt skills to multi-step workflows. A workflow skill encodes
 ## 04-Skill-Plus-Python-Script
 
 Pair a skill with a Python script. The "AI sandwich" pattern: AI extracts structure from messy input → script aggregates deterministically → AI interprets the numbers as a narrative. Run `/watchlog-insights` on a dozen inconsistently-formatted watch-log notes, then run a counter-demo where AI tries the same math without the script — and watch it drift. The rule installed: "right" → script, "understood" → AI.
+
+## 05-One-Base-Plus-N-Variations
+
+Build a skill family instead of a lone skill. Lift universal craft into one base `SKILL.md`; N variation skills load it via a `Read` directive and add only their overrides. Run `/explain-this-for-executive|engineer|customer` on the same source — same DNA, three faces. Change one rule in the base, watch all variations evolve together. Then build your own fourth variation in 50 lines. Reflex installed: "do these siblings share a base?"
