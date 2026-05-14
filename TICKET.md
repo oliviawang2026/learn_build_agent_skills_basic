@@ -1,119 +1,163 @@
-# Build a Skill Family — and Internalize the "Lift the Base" Reflex
+# Build a Skill Pipeline — and Install the "Split the Roles" Reflex
 
 ## Objective
 
-The point of this lesson isn't to memorize the 1+N pattern. It's to install three reflexes:
+The point of this lesson isn't to memorize the pipeline pattern. It's to install three reflexes:
 
-**(1)** When you see a cluster of "sibling" skills (or sibling tasks), your first instinct becomes **"how much do they actually share — and can the shared part be lifted into a base?"** — instead of writing each one independently.
-**(2)** When you write a rule, you flip it over and ask **"is this audience-agnostic, or does it only hold in one scenario?"** — and route it to base or N accordingly.
-**(3)** You've felt firsthand the leverage of "change one line in the base, all N evolve together," so adding a new rule never costs you O(N) again.
+**(1)** When you see a task that needs **multiple perspectives to think through**, your first instinct stops being "let one AI handle it" and becomes **"how many roles does this need, and what's the order between them?"**
+**(2)** You feel — viscerally — why one skill playing many roles produces mush (persona blur, perspective decay, context contamination), and you instinctively **give each role its own home.**
+**(3)** When you need to extend a pipeline, your default is **"write one new leg + edit two neighbors' upstream/downstream declarations"** — not "rewrite the whole thing."
 
-This ticket walks you through running three variation skills on the same source, doing the "change-one-line-in-the-base" experiment, and then building your own fourth variation from scratch.
+This ticket walks you through running the LunchPilot pressure-test pipeline end to end, running it on **your own real idea**, and then slotting a brand-new role into the pipeline yourself.
 
-Read the tutorial: [05 - One Base + N Variations](https://github.com/easyscale-academy/learn_build_agent_skills_basic-project/tree/05-One-Base-Plus-N-Variations)
+Read the tutorial: [06 - Skills That Call Each Other](https://github.com/easyscale-academy/learn_build_agent_skills_basic-project/tree/06-Skills-That-Call-Each-Other)
 
 ## Actionable Items
 
 1. **Read `README.md` (or `README-cn.md`) end-to-end.** Pay extra attention to:
-   - Key Concept 1 — why writing N independent skills leads to the "change-it-once vs. change-it-N-times" disaster (DRY).
-   - Key Concept 4 — how "inheritance" is implemented through `SKILL.md` cross-references, and why the line **"Overrides win where they conflict"** is non-negotiable.
-   - Key Concept 5 — the real leverage moment: change the base by one line and watch all N variations follow.
-   - Key Concept 6 — the inverse wisdom: when **not** to extract a base, and why pre-abstraction is a trap.
+   - Key Concept 1 — the boundary between today's pipeline (horizontal) and lesson 05's 1+N (vertical). **They solve different problems and don't replace each other.**
+   - Key Concept 2 — why one skill playing many roles produces persona blur + perspective decay + context contamination.
+   - Key Concept 3 — `project-context.md` is a shared **state** file (data), not a shared **rules** file (a base). Files-as-batons.
+   - Key Concept 4 — "soft invocation": skills don't function-call each other; they explicitly declare upstream/downstream in `SKILL.md` and tell the user what to run next.
+   - Key Concept 5 — the real leverage isn't reuse, it's **independent maintainability + independent reusability of each leg.**
 
-2. **Skim the source doc.** Open [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md). **Notice it has no audience** — it's technically accurate, neutrally worded, and doesn't lean toward anyone. That's the raw material the three variations will reshape.
+2. **Open the pre-filled example context** at [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md). **Read it once** — get a rough sense of what the LunchPilot idea is, who the target user is supposed to be, and what feedback the founder wants.
 
-3. **Read all four `SKILL.md` files** and feel the structural contrast:
-   - [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md) — the base (~110 lines, thick, full of universal craft)
-   - [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md) — N1 (~70 lines, thin, only "where I differ from the base")
-   - [.claude/skills/explain-this-for-engineer/SKILL.md](.claude/skills/explain-this-for-engineer/SKILL.md) — N2 (~75 lines)
-   - [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) — N3 (~75 lines)
+3. **Read all four `SKILL.md` files** and feel the structural pattern:
+   - [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md) — entry point, no upstream
+   - [.claude/skills/skeptical-investor/SKILL.md](.claude/skills/skeptical-investor/SKILL.md) — upstream is `/founder`
+   - [.claude/skills/end-user/SKILL.md](.claude/skills/end-user/SKILL.md) — upstream is `/founder`, **deliberately does NOT read the VC's critique**
+   - [.claude/skills/founder-revise/SKILL.md](.claude/skills/founder-revise/SKILL.md) — upstream is everything; final leg
 
-   Spot four things in each N:
-   - The `Step 1 — Load the base playbook` block — the "soft inheritance" wire.
-   - The line `Overrides win where they conflict` — the priority rule.
-   - The `Three questions` section — what makes this audience unique.
-   - The `Output shape` skeleton — the audience-specific final form.
+   For each file, locate four structural elements:
+   - The `Pipeline position` block (`Upstream` / `Reads` / `Writes`)
+   - The `Step 1 — Read inputs` instruction (what files this leg reads)
+   - The `Step 3 — Write output` instruction (what artifact file this leg writes)
+   - The `Downstream skills` block (what the AI will suggest to the user when done)
 
-4. **Run all three variation skills on the same source — back to back.** This is the visceral moment of "same DNA, different faces."
-
-   ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-engineer  Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-customer  Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   ```
-
-5. **Lay the three outputs side by side.** Paste into one document, or into three markdown files. Compare:
-   - **Opening:** is N1's first line a decision/conclusion? Is N2's an "it's like X but with Y"? Is N3's a benefit (not a definition)?
-   - **Mechanism:** absent in N1, central in N2, absent in N3?
-   - **Length:** N1 fits one screen; N2 as long as needed; N3 scannable?
-   - **Vocabulary:** "LLM" / "tool" appear in N2 but rarely in N3?
-   - **Closing:** N1 ends with "please decide X"; N2 ends with failure modes + deeper links; N3 ends with one clear next step?
-
-   **Note at least one specific difference per pair.**
-
-6. **Do the "change one line in the base" experiment.** Open [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md) and **add a new rule** under "Hard rules":
+4. **Run the full pipeline on the bundled LunchPilot example, leg by leg.** Don't skip ahead — actually read each artifact before running the next skill.
 
    ```
-   - **No more than one rhetorical question per explanation.**
-     If you find yourself asking "But why...?" or "What if...?" more than once,
-     turn the second one into a direct statement.
+   /founder examples/06-Skills-That-Call-Each-Other/lunchpilot
+   /skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
+   /end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
+   /founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
    ```
 
-7. **Rerun all three variations on the same source.** Compare the new outputs to the old ones. **Verify the new rule is obeyed across all three** — without you touching any N file. **Write down what you saw** in one sentence: "I changed one line in the base and N1/N2/N3 all started…"
+5. **At each leg, confirm the hand-off works as advertised:**
+   - **After `/founder`** — open `pitch-v1.md`. Did the AI proactively suggest `/skeptical-investor` as the next step?
+   - **After `/skeptical-investor`** — open `investor-critique.md`. Does the critique actually quote or paraphrase specific lines from `pitch-v1.md`? Did the AI suggest `/end-user` next?
+   - **After `/end-user`** — open `user-reaction.md`. Is it written in first person as a specific user persona (not "users would think...")? Did the AI suggest `/founder-revise` next?
+   - **After `/founder-revise`** — open `pitch-v2.md`. Does the "What changed from v1" paragraph honestly reflect what got addressed, conceded, or pushed back on?
 
-8. **Imagine the alternative.** Spend 60 seconds asking yourself: if you had written three independent skills instead, how would you have added this new rule? Three file edits, possibly missing one, phrasing drift over time. **Write down what you'd lose.**
+6. **Lay `pitch-v1.md` and `pitch-v2.md` side by side and diff them.** Specifically:
+   - Which sections got sharpened (engaged with critique)?
+   - Which sections got conceded (acknowledged a gap)?
+   - Which sections did the founder push back on (rejected a critique with reasoning)?
+   - Any sections that look unchanged — are they truly untouched by the critiques, or did the founder dodge?
 
-9. **Build your own fourth variation (the lesson's takeaway exercise).** Pick an audience that isn't already covered:
-   - `explain-this-for-investor` — VCs / angels; market size, moats, exit
-   - `explain-this-for-journalist` — tech reporters; quotable lines, social angle
-   - `explain-this-for-kid` — 10–12 years old; "is this fun?"
-   - `explain-this-for-teacher` — middle / high school; "how do I teach this?"
-   - `explain-this-for-grandma` — your mom or grandma; "is this going to scam me?"
-   - Or invent your own.
+7. **Run the "counter-experiment" to feel persona blur firsthand.** Open a brand-new chat (fresh context) and paste this prompt:
 
-   Create the directory:
+   > *"Below is a product idea. Please give me feedback on it from FOUR perspectives, in one response: (1) as a passionate founder pitching, (2) as a skeptical Series A investor, (3) as a real target user, (4) as a technical co-founder. Be thorough on all four. [paste the contents of `project-context.md` here]"*
+
+   **Save the response.** Then compare it to the four artifact files produced by the pipeline. Specifically:
+   - Is the VC voice in the monolithic response as sharp as it is in `investor-critique.md`?
+   - Is the user voice as concretely lived-in as it is in `user-reaction.md`?
+   - Do the later perspectives (especially the technical one) get noticeably less detail?
+   - Are there places where the monolithic response avoids a sharp question the pipeline version asks?
+
+   **Write down at least one specific quality gap** you can point to. That gap is your evidence — and your reason to never let one skill play many roles again.
+
+8. **Pressure-test an idea of your own.** Pick one — any one — from your real life:
+   - A side project you've been mulling
+   - A workflow change you want to push at work
+   - A family decision (moving, school choice, a big purchase)
+   - An essay or talk you want to write
+
+   Create a folder and a `project-context.md` in it (use the LunchPilot file as a format reference):
 
    ```bash
-   mkdir -p .claude/skills/explain-this-for-<your-audience>
+   mkdir -p ~/Documents/my-pitch
    ```
 
-   Copy the skeleton from [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) and **only write four things:** the frontmatter, the Step-1 base-load block, the "three questions," the override list, the output shape, and 3–5 hard rules. Aim for **50–80 lines.**
+   Fill out the four sections: `## The idea`, `## Target user`, `## Current stage`, `## What I want feedback on`.
 
-10. **Run your new variation:**
+9. **Run the pipeline on your own idea:**
+
+   ```
+   /founder ~/Documents/my-pitch
+   /skeptical-investor ~/Documents/my-pitch
+   /end-user ~/Documents/my-pitch
+   /founder-revise ~/Documents/my-pitch
+   ```
+
+   **Read `pitch-v2.md` honestly.** Did the VC or user surface anything you hadn't fully thought through? **Write down one specific concern** that came up which you'd been quietly avoiding.
+
+10. **Slot a new leg into the pipeline: build `/technical-cofounder`.**
+
+    Decision: insert it **after `/end-user` and before `/founder-revise`** (so the revise step can absorb business + user + technical feedback all at once).
+
+    ```bash
+    mkdir -p .claude/skills/technical-cofounder
+    ```
+
+    Write `SKILL.md` modeled on `/skeptical-investor`'s skeleton. Include all of:
+    - **frontmatter** — `name` and a `description` that says when this skill should trigger and what it depends on
+    - **Persona** — an 8-years-experience technical co-founder; cares about cold-start data, model feasibility, whether an MVP ships in 3 months, tech debt
+    - **Pipeline position** — Upstream: `/end-user`; Reads: `project-context.md`, `pitch-v1.md`; Writes: `tech-critique.md`
+    - **Step 1–3** — what files to read, what to do, where to write
+    - **Hard rules** — at least one ("don't rewrite the pitch — output critique only" is a safe default)
+    - **Downstream skills** — suggest `/founder-revise` next
+
+11. **Edit the two neighbors' `SKILL.md` files** — this is the "coordination cost" of the pipeline:
+    - **`/end-user/SKILL.md`** — update the `Downstream skills` block to suggest `/technical-cofounder` instead of `/founder-revise`.
+    - **`/founder-revise/SKILL.md`** — add `tech-critique.md` to the `Reads` line; update the instructions so the v2 pitch absorbs technical feedback alongside business and user feedback.
+
+12. **Run the extended pipeline** (on LunchPilot or your own idea):
 
     ```
-    /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+    /founder ...
+    /skeptical-investor ...
+    /end-user ...
+    /technical-cofounder ...     ← the new leg
+    /founder-revise ...
     ```
 
-    **Inspect the output:** does it look genuinely different from the existing three? Does it still obey the base's craft (no opening definition, examples used, clean takeaway)? Are the audience-specific trade-offs really showing up?
+    **Compare the new `pitch-v2.md` against the original Exercise 1 `pitch-v2.md`.** The new one should explicitly address technical feasibility — that wasn't there before.
 
-11. **Spot a real-world "sibling-task cluster" in your own work.** Pick something concrete:
-    - Writing the same news as a CEO brief / customer one-pager / team announcement
-    - A welcome note / a farewell note / a thank-you note
-    - A quarterly review for your team / your boss / yourself
-    - Or something equivalent from your own life
+13. **Spot a real-world "pipeline-shaped" job in your life.** Pick one concrete situation:
+    - A major decision that touches multiple stakeholders
+    - A proposal that has to clear multiple reviewers
+    - A piece of content that goes through draft → edit → publish
 
-    **Sketch what the base would contain** (3–5 universal rules) and **what each N would add** (2–3 overrides per variation). **You don't need to build it** — the point is to confirm the "1+N glasses" are now on your face when you look at real work.
+    **Sketch in 3–5 lines:** what would `project-context.md` contain? What 3–4 role-skills would make up the pipeline? In what order?
 
-12. **Apply the "should I lift a base?" one-liner to a real situation.** Find one cluster of similar prompts you've been writing repeatedly. Ask: (1) is N ≥ 2? (2) is shared ground ≥ 50%? Write down your honest answers, and what they imply.
+    **You don't have to build it.** The point is to confirm the "relay eye" is now on your face when you look at real work.
 
-**Estimated time:** 90–120 minutes (20 min reading, 15 min skimming the four SKILL.md files, 20 min running the three variations + comparing, 15 min on the base-change experiment, 25–30 min building your own fourth variation, 10 min on the real-world sketches).
+14. **Apply the "should this be a pipeline?" test** to one repetitive task from your current life. Ask: (1) Does it need multiple perspectives or roles? (2) Are the hand-offs in a stable order? **Write down your honest answers** and what they imply.
+
+**Estimated time:** 90–150 minutes (20 min reading, 15 min reading all four `SKILL.md` files, 25–30 min running the LunchPilot pipeline + reading every artifact, 15 min on the counter-experiment, 30–40 min on your own idea, 25–30 min building `/technical-cofounder` + rewiring neighbors, 10 min on the real-world sketch).
 
 ## Checklist
 
 - [ ] **Read the tutorial fully** — including the Mentor's Note.
-- [ ] **Skimmed the source doc** at [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) and noticed it has no audience.
-- [ ] **Read all four `SKILL.md` files** and can point to the `Step 1 — Load the base playbook` block + the `Overrides win where they conflict` line in any N.
-- [ ] **Ran all three variation skills** on the same source.
-- [ ] **Laid the three outputs side by side** and identified at least one concrete difference for each pair (N1 vs N2, N2 vs N3, N1 vs N3).
-- [ ] **Added the "No more than one rhetorical question" rule** to the base.
-- [ ] **Reran all three variations** and verified the new rule is obeyed in every one — without touching any N file.
-- [ ] **Wrote down in one sentence** what you saw when the base change propagated. ("I changed one line and N1/N2/N3 all…")
-- [ ] **Built your own fourth variation** (`/explain-this-for-<audience>`) in ~50–80 lines.
-- [ ] **Ran your new variation** on the source doc and confirmed it produces an audience-appropriate output that still obeys the base.
-- [ ] **Identified a real "sibling-task cluster"** from your own work and sketched the base + N overrides for it (3–5 base rules, 2–3 overrides per N).
-- [ ] **Applied the "N≥2 and shared ground ≥ 50%" test** to one cluster of prompts you actually have, and wrote down your answers.
-- [ ] **Can articulate in one sentence, without notes, why "change-once vs. change-N-times" is the real reason 1+N matters** — and why pre-abstracting before the second variation arrives is a trap.
+- [ ] **Read the pre-filled `project-context.md`** and can describe in one sentence what the LunchPilot idea is and what the founder wants pressure-tested.
+- [ ] **Read all four `SKILL.md` files** and can point to the `Pipeline position` block + the `Downstream skills` block in any of them.
+- [ ] **Ran the full pipeline on LunchPilot** — `/founder` → `/skeptical-investor` → `/end-user` → `/founder-revise`.
+- [ ] **Confirmed at each leg** that the AI proactively suggested the next leg in its closing message.
+- [ ] **Opened every artifact file** — `pitch-v1.md`, `investor-critique.md`, `user-reaction.md`, `pitch-v2.md` — and read all four.
+- [ ] **Verified `investor-critique.md` actually engages with specific lines from `pitch-v1.md`** — not just generic skepticism.
+- [ ] **Verified `user-reaction.md` is in first person as a specific persona** — not "users would think...".
+- [ ] **Diffed `pitch-v1.md` vs `pitch-v2.md`** and identified at least one section that was sharpened, one that was conceded, and (optionally) one that was pushed back on.
+- [ ] **Ran the counter-experiment** — single-prompt, all four perspectives in one shot — and identified at least one specific quality gap vs. the pipeline output.
+- [ ] **Wrote a `project-context.md` for an idea of your own** and ran the full pipeline on it.
+- [ ] **Wrote down one specific concern** the pipeline surfaced about your own idea that you'd been avoiding.
+- [ ] **Built `/technical-cofounder`** as a new `SKILL.md` (~50–80 lines, modeled on `/skeptical-investor`).
+- [ ] **Edited `/end-user/SKILL.md`** to point downstream at `/technical-cofounder`.
+- [ ] **Edited `/founder-revise/SKILL.md`** to read `tech-critique.md` and absorb technical feedback in v2.
+- [ ] **Ran the extended pipeline** and confirmed the new v2 explicitly addresses technical feasibility.
+- [ ] **Sketched a real-world pipeline-shaped job** from your life — `project-context.md` outline + 3–4 role-skills + order.
+- [ ] **Can articulate in one sentence, without notes, the difference between lesson 05's 1+N and lesson 06's pipeline** — and when to use which.
 
 ## Submission & Verification
 
@@ -123,13 +167,15 @@ When you're done, run `/teach-check` to verify your work against the checklist. 
 
 > **For instructors and `/teach-check` assistant** — Students may skip this section.
 
-- **Read the source doc and identified its audience-neutrality:** verify the student can articulate that `what-is-an-ai-agent.md` is deliberately written without a target audience — it's the raw material, not the product.
-- **Read all four `SKILL.md` files:** student should be able to point to specific structural elements — the `Step 1 — Load the base playbook` block, the `Overrides win where they conflict` line, the "three questions" pattern. **Look for evidence of structural comparison**, not just "I read them."
-- **Ran the three variations on the source:** the three outputs should exist (in chat history, files, or pasted side-by-side). Verify the outputs **actually differ** in structure / opening / vocabulary / closing — not just "rephrased the same thing."
-- **Identified concrete differences across variations:** student should name at least one specific contrast per pair. Acceptable answers include: "N1 opens with a decision while N2 opens with an interface analogy," "N1 has no mechanism while N2's mechanism section is dominant," "N3 avoids 'LLM' while N2 uses it freely." Reject vague answers like "they're written differently."
-- **Did the "change one line in the base" experiment:** verify the edit was actually made to `explain-this/SKILL.md` (git diff or file content), and that the student reran all three variations and confirmed the new rule propagated. **The "aha" moment is non-negotiable here** — the student should be able to articulate that they did not touch any N file.
-- **Built a fourth variation:** verify `.claude/skills/explain-this-for-<something>/SKILL.md` exists. The file should contain (a) frontmatter with a meaningful description, (b) the Step 1 base-load block, (c) the three-questions section, (d) overrides, (e) an output shape, (f) hard rules. **Length should be 50–80 lines, not 200+** — if it's that long, the student likely re-wrote base material instead of inheriting.
-- **Ran the fourth variation and inspected the output:** the output should be audience-appropriate AND still obey the base's universal craft (no opening hard definition, examples present, one-line takeaway). If the output is just a rephrased version of an existing N, the override layer didn't do its job.
-- **Real-world cluster identification:** student should describe one concrete sibling-task cluster from their own work (writing emails, summaries, announcements, etc.) and sketch a plausible base + N split. **The split must follow the audience-agnostic vs. audience-specific principle** — generic style rules go in the base; per-audience tweaks go in N.
-- **Applied the "N≥2 and shared ground ≥ 50%" test:** student should give an honest assessment for a real cluster and the resulting implication. A correct answer might be "yes I have 3 versions and they share ~70%, so I should lift a base" or "I only have one variation right now, so I shouldn't pre-abstract."
-- **Can articulate the core insight in one sentence:** verify the student can explain — without notes — why 1+N's real value isn't reuse but **single-point-of-control for rule evolution**, and why pre-abstracting before N=2 is over-engineering.
+- **Read all four `SKILL.md` files:** student should be able to point to specific structural elements — the `Pipeline position` block, the `Downstream skills` block, the `Hard rules` (especially the ones that prevent role-overlap, e.g., "don't rewrite the pitch" on the investor and "don't read the investor critique" on the end-user). Reject vague "I read them" answers.
+- **Ran the pipeline on the LunchPilot example:** all four artifact files should exist in the example folder: `pitch-v1.md`, `investor-critique.md`, `user-reaction.md`, `pitch-v2.md`. **Quickly skim each one** — they should sound like genuinely different voices, not minor rewordings of each other.
+- **Hand-off verification:** student should be able to confirm that each skill's closing message actually suggested the next skill (this is the user-visible evidence that "soft invocation" worked).
+- **Independence verification:** student should be able to confirm `user-reaction.md` was written without the AI having seen `investor-critique.md`. (Look at the timing of the runs, or check that `/end-user`'s SKILL.md still has the hard rule and the user-reaction artifact doesn't reference VC-specific concerns like "moat" or "CAC.")
+- **Did the counter-experiment:** verify the student saved the monolithic four-perspectives-in-one-prompt response somewhere. **Look for a specific, concrete quality-gap callout** — examples of acceptable answers: "the VC voice in the single response never asked about CAC, but `investor-critique.md` opened with it," or "the technical perspective got only 3 sentences in the monolithic version vs. a full critique file from the pipeline." Reject vague "the pipeline was better" answers.
+- **Pressure-tested a real personal idea:** verify the student created their own `project-context.md` and ran the full pipeline. **The student should be able to name one specific question that surfaced which they'd been avoiding** — this is the "tool, not tutorial" moment, and the evidence is the specificity of what they admit.
+- **Built `/technical-cofounder`:** verify `.claude/skills/technical-cofounder/SKILL.md` exists. The file should include: (a) frontmatter with `name` and a meaningful `description` that names the upstream dependency, (b) a clear persona description, (c) a `Pipeline position` block, (d) Step 1–3 instructions, (e) at least one hard rule, (f) a `Downstream skills` block suggesting `/founder-revise`. **Length should be ~50–100 lines** — if it's 200+, the student probably duplicated content that should have lived in the persona section.
+- **Rewired the two neighbors:** verify `.claude/skills/end-user/SKILL.md` now points downstream at `/technical-cofounder`, and `.claude/skills/founder-revise/SKILL.md` now reads `tech-critique.md` and incorporates technical feedback. **A `git diff` is the quickest check.**
+- **Ran the extended pipeline:** the new `pitch-v2.md` should contain explicit discussion of technical feasibility (cold-start data, MVP scope, model practicality, etc.) that was absent from the original Exercise 1 `pitch-v2.md`.
+- **Real-world pipeline sketch:** student should describe a concrete pipeline-shaped task from their own life — `project-context.md` outline + 3–4 role-skills + a stable order. **The split should follow the "multiple perspectives + explicit hand-offs" principle** — if the student proposes a "pipeline" for a single-shot task (translate text, summarize an article), gently correct them.
+- **"Should this be a pipeline?" test applied to a real task:** student gives an honest assessment for something in their life — either "yes, multiple perspectives in stable order, build the pipeline" or "no, single skill handles it, don't over-engineer."
+- **Can articulate the 05-vs-06 boundary in one sentence:** verify the student can explain — without notes — that 1+N is vertical (shared rules, variations don't talk to each other) and the pipeline is horizontal (peer-level skills with explicit hand-offs), and that the two patterns solve different problems and often combine.

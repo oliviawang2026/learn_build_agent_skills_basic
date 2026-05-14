@@ -21,3 +21,7 @@ Pair a skill with a Python script. The "AI sandwich" pattern: AI extracts struct
 ## 05-One-Base-Plus-N-Variations
 
 Build a skill family instead of a lone skill. Lift universal craft into one base `SKILL.md`; N variation skills load it via a `Read` directive and add only their overrides. Run `/explain-this-for-executive|engineer|customer` on the same source — same DNA, three faces. Change one rule in the base, watch all variations evolve together. Then build your own fourth variation in 50 lines. Reflex installed: "do these siblings share a base?"
+
+## 06-Skills-That-Call-Each-Other
+
+Build a pipeline of peer skills that hand off to each other. Four role-skills (`/founder` → `/skeptical-investor` → `/end-user` → `/founder-revise`) share one `project-context.md` and pass artifacts as batons. Each `SKILL.md` declares its upstream/downstream and tells the user what to run next — "soft invocation," no function calls. Pressure-test the bundled LunchPilot idea, then your own, then slot in a new `/technical-cofounder` role. Reflex installed: "does this need multiple perspectives in order?"

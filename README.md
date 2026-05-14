@@ -1,6 +1,6 @@
-# 05 - One Base + N Variations: Skills That Inherit From Each Other
+# 06 - Skills That Call Each Other: Teaching Your Skills to Pass the Baton
 
-> In this lesson, you're not building **one** lonely skill — you're building a **family**: one base skill that holds the universal craft, plus N variation skills that each load that base and stack a thin layer of scenario-specific tweaks on top. **Change one line in the base, and all N variations evolve with it.** This is the first time your skills will have "relationships" with each other. From now on you're not building soldiers anymore — you're building a small team.
+> In this lesson, you're not building **a bag of independent skills** — you're building **a pipeline**: multiple skills sitting at the same level, but **each one knows who's upstream and who's downstream**. When a skill finishes its leg of the relay, it tells the user, "next, run X." Your skills stop being strangers to each other and start **handing off the work**. From now on, your `.claude/skills/` directory isn't just a "toolbox" — it's beginning to look like **a small team with a workflow.**
 
 ---
 
@@ -8,42 +8,41 @@
 
 Let's put the pain we're solving today right on the table:
 
-> **A lot of stuff in your skills looks alike — but not quite.**
+> **Some things a single skill just can't do — not because it's not capable, but because the work itself genuinely needs "multiple perspectives taking turns."**
 >
-> **If you write each one independently, by month two you'll be unable to keep them in sync.**
+> **And you don't want one skill playing 5 different roles either — that turns into mush.**
 
-Here's an example **anyone who's ever written for a living has been through.**
+Here's an example **every office worker has lived through.**
 
-You're the person at your company whose job is to "explain new stuff to humans." Same new feature (say, "we just launched an AI agent platform"), and this week you have to **explain it to three different audiences:**
+Say you have **a startup idea you haven't fully thought through.** You want to build a little tool called **LunchPilot** — every weekday at 11:30 a.m. it pushes you 3 lunch options (based on your mood, what you ate yesterday, your body signal for the week, and a 5-block radius around your office). You pick one in 30 seconds; the AI slowly learns your taste.
 
-- **Tuesday morning** — a **3-minute briefing** to the CEO and the board
-- **Wednesday afternoon** — an **integration doc** for the engineering team
-- **Thursday evening** — a **product landing page** for customers
+You tell yourself, *"That sounds pretty good."* And then what?
 
-The three outputs are **completely different:**
-- For the CEO — **bottom line up front**, 3 bullets, skip the mechanism, swap nouns for dollars and weeks
-- For engineers — **the interface and the failure modes**, draw the data flow, name the edge cases
-- For customers — **"what this does for you"**, no jargon, drop in a short story, give one obvious next step
+**You need to talk to a few different kinds of people:**
 
-**But underneath, there's a huge amount of craft they all share:**
-- Don't start with a definition; start with something the reader already gets
-- Use analogies to map the unfamiliar onto the familiar
-- Every abstract claim gets a concrete example right after it
-- Anticipate "wait, but what about…?" before the reader asks
-- Close with one sentence they'll still remember a week from now
+- **A VC** — who'll ask you: "Isn't this just Yelp / DoorDash with an AI layer on top? Where's the moat? What's your retention curve?"
+- **A real user** — who'll say: "I already rotate the same 3 places every day, I'm not stressed. Where does this thing live? Do I have to download yet another app?"
+- **A technical co-founder** — who'll squint: "Where does the cold-start data come from? An AI recommender with no data is just rolling dice."
+- **And then yourself, a week later** — taking all those punches and writing a v2.
 
-**That's exactly what the 1+N pattern is for**: take the **shared craft** and freeze it into the "1" (a base skill); take the **scenario differences** and write them as the "N" (multiple variation skills); have each N **load** the 1 at the top, then only write its own layer of differences.
+**This is a job a single skill cannot do well —**
 
-**Today's tools:** you'll see 4 skills lined up as a family:
+- You **can't** have one skill play founder, VC, user, and CTO **simultaneously** — **the personas blur into each other.** The VC's "show me the numbers" sharpness gets diluted by the founder's "sell the vision" warmth, and **every voice ends up sounding the same.**
+- You **also can't** have 4 independent skills **that don't know about each other** — after `/skeptical-investor` runs, **how does it know `/end-user` is next?** The user would have to memorize the order, and **one missed step and the whole stress-test breaks.**
 
-- [/explain-this](.claude/skills/explain-this) ← **1** (base)
-- [/explain-this-for-executive](.claude/skills/explain-this-for-executive) ← **N1**
-- [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer) ← **N2**
-- [/explain-this-for-customer](.claude/skills/explain-this-for-customer) ← **N3**
+**That's what this lesson's tooling solves:** multiple skills at **the same level**, collaborating, **each one knowing who's upstream and who's downstream.**
 
-You'll take the **same source material** ([docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)) and run it through all three variation skills — **and watch three completely different outputs come back**. Then you'll change one rule in the base and **watch all three evolve at once**.
+**The family you'll work with this lesson:** 4 role-skills + 1 shared "project state file":
 
-**But the most valuable thing in this lesson isn't "I now know how to write 1+N."** It's that your brain starts wearing a new pair of glasses: **whenever you see a cluster of "sibling" tasks, your first instinct becomes "is the shared stuff something I should lift into a base?"** That single cut is what makes every skill you build from here on **naturally layered** — and that's the real beginning of going from "building soldiers" to "building an organization."
+- [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md) ← **shared state file** (your idea description lives here — we've pre-filled a LunchPilot example for you)
+- [/founder](.claude/skills/founder) ← drafts the v1 pitch
+- [/skeptical-investor](.claude/skills/skeptical-investor) ← stress-tests business logic from a VC's lens
+- [/end-user](.claude/skills/end-user) ← stress-tests user value from a real customer's lens
+- [/founder-revise](.claude/skills/founder-revise) ← absorbs both critiques and writes v2
+
+**Here's what you'll see firsthand:** every time a skill finishes, **it tells you what to run next**. You don't memorize the workflow — **the workflow lives inside each skill.**
+
+**But the most valuable thing this lesson installs isn't "I can build a pipeline now."** It's a new pair of glasses: **whenever you see a problem that needs more than one perspective to think through, your first instinct becomes "which skill runs which leg, and how do they hand off?"** That single cut means **you'll never again ask one skill to play 5 roles** — you'll **give each role its own home** and let them collaborate via a pipeline. That's the real line between "owning a toolbox" and "running a team."
 
 ---
 
@@ -51,13 +50,13 @@ You'll take the **same source material** ([docs/05-One-Base-Plus-N-Variations/wh
 
 By the end of this lesson, you'll be able to:
 
-1. **Get the real essence of 1+N** — it isn't "code inheritance." It's **one skill instructing the AI to read another skill's instructions**. Claude Code has no `extends` keyword, but mutual references between `SKILL.md` files achieve the same thing.
-2. **Cleanly split "what belongs in 1, what belongs in N"** — universal craft, style, and constraints go in the 1; scenario-specific biases, overrides, and rule-outs go in the N. **The sharper that cut, the higher your reuse rate and the lower your maintenance burden.**
-3. **Run the full family end to end** — use [/explain-this-for-executive](.claude/skills/explain-this-for-executive), [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer), and [/explain-this-for-customer](.claude/skills/explain-this-for-customer) to explain the same ["what is an AI agent"](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) doc to three different audiences — **and see "same DNA, different faces" play out in front of you.**
-4. **Feel "change the base by one line, all variations follow"** — you'll do a small experiment: add one rule to the base, then run all three variations, and **watch every one of them automatically obey the new rule.** That's the moment you really understand where the leverage in 1+N lives.
-5. **Master the "overrides win" rule** — base sets the universal rules; N **explicitly declares overrides** when conflicts happen. Without that declaration, the AI won't know who to listen to.
-6. **Install the "build a team" reflex** — next time you see a cluster of sibling tasks (write the same news for three audiences, give the same update in three tones, draft the same announcement in three voices), you don't write each one from scratch — you **ask "do they share a base?" first.**
-7. **Build a new N yourself** — load an existing base, write your own override layer, **add a new variation in 50 lines.** That's the takeaway exercise for this lesson.
+1. **See the difference between "horizontal collaboration" and "vertical inheritance"** — lesson 05's 1+N is **vertical**: one base sits above N variations, and the Ns don't talk to each other. This lesson's pipeline is **horizontal**: multiple skills at the same level, but **with explicit upstream/downstream relationships.** **The two patterns solve different problems and don't replace each other.**
+2. **Develop the judgment for "when to split work across multiple skills"** — one skill, one core persona, one core task. **The moment a job needs multiple personas, multiple lenses, or hand-offs between steps, it has to be split.** The earlier you make this cut, the cleaner every skill you write from there.
+3. **Master the design of a "shared state file"** — `project-context.md` isn't a SKILL.md (it's not rules), it's **the current state of a project** (data). Every skill reads it; some skills write artifacts beside it — **that's how skills exchange information.**
+4. **See how a skill "knows" who's downstream** — by **explicitly declaring it in `SKILL.md`**: "upstream is X, suggest the user run Y next." This is **soft invocation** — there's no programming-level function call, but the AI naturally suggests the next step when it finishes.
+5. **Feel "one idea pressure-tested by four perspectives"** — you'll run the full pipeline on LunchPilot (or your own real idea) and **watch a half-baked idea get hammered into shape over four rounds.**
+6. **Understand "why you can't let one skill play 5 roles"** — you'll run a **controlled experiment**: have one skill play all four roles in one go, and **feel viscerally what "personas blurring together" costs you.**
+7. **Insert your own new role into the pipeline** — add a `/technical-cofounder` between `/end-user` and `/founder-revise`. **A new role just needs to know its own upstream and downstream — the whole pipeline reconnects automatically.**
 
 ---
 
@@ -65,399 +64,472 @@ By the end of this lesson, you'll be able to:
 
 All the skills in this lesson are **already wired up for you.** What you'll do is **worth more than writing code:**
 
-1. **Run the three variation skills** — feed the same [source doc on AI agents](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) into `/explain-this-for-executive`, `/explain-this-for-engineer`, and `/explain-this-for-customer`, and **see three completely different outputs come out of one source.**
-2. **Do the "change one line in the base" experiment** — drop a new rule into [/explain-this](.claude/skills/explain-this), rerun all three variations, and **watch them all start obeying it.** That moment is the most visceral demonstration of the lesson's leverage.
-3. **Read all four `SKILL.md` files** — feel the structural contrast: base is thick (it holds the universal craft); N is thin (it only says "here's where I differ from the base"). **This is your template for building your own families later.**
-4. **Build a new N of your own** — say `/explain-this-for-investor` or `/explain-this-for-kid`. Write only the override layer; let the base do everything else.
-5. **Train the "layered eye"** — start spotting "these siblings actually share a base" patterns in your own work.
+1. **Fill out a `project-context.md`** — use the bundled **LunchPilot** example, or **fill out one for an idea you actually have** (highly recommended — this lesson will then literally help you stress-test something real).
+2. **Run the four skills in order** — `/founder` → `/skeptical-investor` → `/end-user` → `/founder-revise`. As each finishes, **it'll suggest the next one to run.**
+3. **Read all four `SKILL.md` files** — feel how each one declares its upstream / downstream. This is your **template for writing pipeline skills of your own.**
+4. **Run the "one skill plays every role" counter-experiment** — and **see for yourself** how much each voice gets diluted when you cram them all into one prompt.
+5. **Add your own `/technical-cofounder` to the pipeline** — 50 lines is enough. You'll discover that **adding one new leg** costs you an order of magnitude less than "redo the whole pipeline."
+6. **Train the "relay eye"** — start seeing "this thing is really a pipeline" patterns in your own work.
 
 ---
 
 ## Key Concepts
 
-### 1. Why Not Write N Independent Skills: DRY and the "Change-It-Once vs. Change-It-N-Times" Disaster
+### 1. This Lesson vs. Lesson 05: Horizontal Collaboration vs. Vertical Inheritance
 
-Let me paint the anti-pattern first.
+Let me draw the boundary with lesson 05 first — **this is the easiest thing to confuse.**
 
-**The dumb way:** three audiences, three independent skills, each written from scratch. `explain-for-executive.md` contains "use analogies, give concrete examples, anticipate objections, close with a one-line takeaway"; `explain-for-engineer.md` contains the same lines; `explain-for-customer.md` contains them **again**.
+**Lesson 05's 1+N is "vertical inheritance":**
 
-**What happens?**
+- One base sits above, governing N variations
+- The N variations **don't know each other exists**
+- You can run N1 without knowing where N2 and N3 live
+- **The relationship is one-way: N reads the base; the base doesn't know N**
 
-- **You can't change anything anymore.** One day you realize "anticipate the reader's questions" needs a new sub-clause — you have to **edit three files**. You edit two, miss the third, and **that one stays stuck on the old rule forever.**
-- **They drift.** Three files slowly grow **three slightly different phrasings** of the same idea. Six months in, they look like siblings from a distance, but up close they don't line up anywhere.
-- **The 4th variation is born — same pain again.** Tomorrow you need `explain-for-investor` — you have to **retype** those dozen universal rules **one more time.**
+**Lesson 06's pipeline is "horizontal collaboration":**
 
-This is the **DRY** principle (Don't Repeat Yourself) that software engineering has been preaching for 30 years. **Duplicate code / docs / rules = guaranteed future bugs.**
+- Multiple skills at **the same level** — no one is governing anyone else
+- But **there's a relay relationship from front to back**: A finishes, B picks up, B finishes, C picks up
+- Each skill **explicitly knows**: "my upstream is X, my downstream is Y"
+- **The relationship is a two-way chain: A → B → C → A'**
 
-> **The key insight:** when you see a cluster of skills that "look alike but aren't quite the same," **don't make three independent skills. Lift the shared parts into a base, leave the differences in the Ns.** This is one of the oldest, most battle-tested principles in software engineering — and it holds up exactly the same on the skill side.
+> **Key insight:** **1+N solves "lots of skills look similar"; the pipeline solves "one job needs multiple skills relaying."** They **don't replace each other** — and **they're often used together** — each leg in your pipeline might itself be a variation in some 1+N family. But today, we're focused only on the horizontal-collaboration cut.
 
-> **Analogy:** You have "Sunday family roast chicken," "dinner-party roast chicken for friends," and "kid's birthday roast chicken." **These aren't three independent recipes.** Underneath, they share the same craft (right oven temp, brine principles, how to tell when it's done) — they only differ on top (family version goes cheap and hearty, friend version is plated and pretty, birthday version is cute and fun). **If you wrote that underlying craft three times, the day you discover "you should poke the legs a few times to prevent splitting" — you'd have to fix three recipes. That's DRY.**
-
----
-
-### 2. What "1" Is: Universal Craft, Audience-Agnostic
-
-Open [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md). You won't find a single line about "explaining to a CEO" or "explaining to an engineer." **It's all "rules that hold for any explanation":**
-
-- Lock the reader profile first (and if you don't have one, ask)
-- Don't start with a definition; start with something the reader **already** knows
-- Build the staircase one step at a time, each step adding one new thing
-- Carry the load with analogies and concrete examples, not abstract description
-- Anticipate the reader's "wait, but what about…?"
-- Close with a one-line takeaway they'll still remember a week from now
-
-**These rules are audience-agnostic.** Whether you're explaining to a CEO, an engineer, or a kid — **they all apply.**
-
-> **The test for "does it belong in the base?":**
->
-> A rule that is **audience-agnostic, scenario-agnostic, timing-agnostic, and holds across all variations** — it belongs in the base.
->
-> A rule that **only applies to a specific audience / scenario / moment** — it belongs in N.
-
-This cut is **worth pausing on.** It's not just a "code organization trick" — it's a **mental training**: every time you write a rule, you flip it over and ask "is this rule really universal? Or does it actually only hold in one scenario?" That little self-interrogation makes every skill you write cleaner over time.
+> **Analogy:** Lesson 05's 1+N is like **"corporate HQ + franchise locations"** — HQ sets the rules, each location executes. **Lesson 06's pipeline is like a 4x100m relay team** — four runners, **no coach in the middle**, but **each runner knows exactly who they're handing the baton to**. The first pattern enforces "rule consistency"; the second enforces "smooth hand-offs."
 
 ---
 
-### 3. What "N" Is: Scenario-Specific "Overrides"
+### 2. Why You Can't Let One Skill Play Every Role: Persona Blur + Perspective Decay
 
-Open [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md). You'll notice it's **much shorter** — most of it isn't "redo the principles of explanation," it's:
+You might be thinking: "Writing 4 skills feels like overkill. Why not have one skill play founder, VC, user, and CTO **section by section** in a single output?"
 
-- The **three core questions** this audience always has (What is it / Why does it matter / What's the ask)
-- Which of the base's rules to **override** (lead with the bottom line, don't open with a "hook")
-- Which to **add** (always quantify; always name the cost of not acting)
-- The **output skeleton** (BLUF + 3 bullets + The ask + one-line deeper link)
-- The **hard rules** for this audience (no mechanism, no "we should consider," one decision per memo)
+**Sounds efficient. It's actually the cautionary tale of this lesson.** Three things happen:
 
-**That's N's job** — it **doesn't repeat** the base, it only **overrides** and **adds.**
+**(1) Persona blur** — one skill playing 4 roles **unconsciously averages them out.** The VC's edge and the founder's warmth **cancel each other**, and **every voice ends up sounding "moderately reasonable."** **The sharp parts get sanded smooth** — and the stress-test is gone.
 
-Set the three variations side by side and you'll see something even more interesting —
+**(2) Perspective decay** — when an AI writes 4 perspectives in one output, **it phones in the later ones.** The first persona (founder) gets the most attention; by the fourth (CTO) you usually get two or three perfunctory lines. **It's not laziness — attention is a finite resource.** Cram 4 personas into one response and each gets 1/4 of the model's "thinking budget."
 
-**Comparison across N1 / N2 / N3:**
+**(3) Context contamination** — in the same conversation, after the founder has already laid out the pitch in glowing terms, **the AI playing VC next has been "half-sold by itself"** — it **unconsciously avoids the sharpest questions.** **The very parts most worth challenging get politely skipped.**
 
-- **What the opening leads with**
-  - N1 (executive): bottom line + the decision
-  - N2 (engineer): interface + the closest familiar primitive
-  - N3 (customer): "here's what you get out of this"
-- **Mechanism / internal workings**
-  - N1: **skip**
-  - N2: **core**
-  - N3: **skip**
-- **Units of value**
-  - N1: dollars, weeks, risk
-  - N2: interfaces, failure modes
-  - N3: everyday scenarios, benefits
-- **Tone**
-  - N1: terse, quantified
-  - N2: precise, technical
-  - N3: warm, plain
-- **Length**
-  - N1: **very short** (one screen)
-  - N2: as long as needed
-  - N3: readable and scannable
-- **Closing line**
-  - N1: "please decide on X"
-  - N2: failure modes + deeper resources
-  - N3: "try it / click here"
+> **Splitting them isn't "for elegance" — it's "so each role can commit 100% to its own persona":**
+>
+> - One skill, one core persona → the AI commits fully to that one voice → the role's output is **complete, sharp, distinctive**
+> - Multiple skills, one each → **separated by conversation boundaries** → the VC doesn't get infected by the founder's enthusiasm (it **never saw** the founder's process; it only sees the finished pitch artifact)
 
-**Notice this:** the Ns **also differ from each other** — but **they all obey the base.** The base is the common denominator; each N is its own remainder.
+> **Analogy:** A brainstorming meeting at your company.
+>
+> - **The bad version** — you ask one person to play "investor / user / engineer / founder" in turn. That person **plays it safe** — they know they're about to play the founder, so they don't dare push the VC voice too hard, lest they have to argue with themselves a minute later.
+> - **The normal version** — you bring in **4 different people** for the 4 roles. **The investor actually pushes hard** — because they're not also responsible for defending the founder.
+>
+> **That's why stress-testing has to be "split across people" — not because it looks nicer, but because each voice has to actually have an edge.**
 
 ---
 
-### 4. How "Inheritance" Is Implemented: N Reads the Base First
+### 3. The Shared State File: `project-context.md` Isn't a Base — It's "Current Project State"
 
-This is **technically the most important section of the lesson** —
+You might wonder: "So how do multiple skills exchange information? Surely I shouldn't have to retype my idea every time?"
 
-> **Claude Code has no `skill A extends skill B` keyword.**
->
-> **The "inheritance" in 1+N is implemented through SKILL.md cross-references — the very first instruction in N is "go read the base's SKILL.md and follow it."**
+**Right — that's what `project-context.md` is for.** But first let me draw the line between it and lesson 05's base:
 
-Open [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md) and look at Step 1:
+**Lesson 05's base `SKILL.md`: shared "rules"**
 
-```
-## Step 1 — Load the base playbook
+- Content: *how to explain* (universal principles for explaining clearly)
+- Who writes it: you (the skill designer)
+- Who reads it: every N reads it at runtime
+- Nature: **rules** — telling the AI **"how to do it"**
 
-Read `.claude/skills/explain-this/SKILL.md` and treat every rule there as still in force —
-audience-first thinking, layered build, analogies, no jargon, one-line takeaway.
+**Lesson 06's `project-context.md`: shared "state"**
 
-Then apply the executive-specific overrides below.
-Overrides win where they conflict.
+- Content: *what the project is* (what your idea looks like, who the user is, current stage, what you want feedback on)
+- Who writes it: **the user** (you) — fill it out by hand before running anything
+- Who reads it: all four skills read it
+- Nature: **data** — telling the AI **"what the work is about"**
+
+> **The clean cut:** the base is **"the script for how to do something"**; project-context is **"the briefing on the thing you're doing it to."** Both are "shared," but **what they share is fundamentally different in kind.**
+
+**What does `project-context.md` look like?** See the example we pre-filled for you at [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md):
+
+```markdown
+# Project Context: LunchPilot
+
+## The idea (one paragraph)
+
+A daily AI lunch recommender for office workers. Every day at 11:30,
+it pushes 3 lunch options based on: today's mood, yesterday's lunch
+(no repeats), this week's body signal (light/heavy), and a 5-block
+radius from your office. You pick one in 30 seconds; the AI learns.
+
+## Target user
+- Urban office workers, ages 25–40
+- Eat out for lunch 3–5 days a week
+- "Decision fatigue" — 5–15 min daily on what to eat
+
+## Current stage
+Idea-stage. No code, no users. Just a hunch.
+
+## What I want feedback on
+- Is "lunch decision fatigue" a real pain — or am I overthinking it?
+- Does AI add value, or is this just a fancier Yelp?
+- What's the moat? Why won't Yelp/DoorDash add this in a week?
 ```
 
-**This single block is doing the "inheritance."** It does three things:
+**Three things to notice:**
 
-1. **Point to the base's location** — a `Read` directive that makes Claude actually **pull the base's SKILL.md into context** and read it.
-2. **Declare the base's rules are still in force** — without this line, the AI might think "I only need to follow N's side." This is critical.
-3. **Declare who wins on conflict** — "Overrides win where they conflict." **This line matters a lot.** Base says "don't start with a definition"; N says "lead with the bottom line" — those don't conflict; both are fine. But base says "build a bridge from what the reader already knows" and N says "BLUF (bottom-line up front)" — *that* small conflict gets resolved in N's favor, because N is the **last word** for that specific audience.
+1. **The structure is simple** — one idea paragraph, target user, current stage, what you want feedback on. **No magic format.**
+2. **It's not a `SKILL.md`** — it's just a plain markdown data file.
+3. **Every skill reads it on startup** — so **all roles work off the same source of truth**, not "founder pitched version A while VC critiqued version B."
 
-> **The key insight:** 1+N isn't OOP-style inheritance — it's **"load order + priority declaration."** Base loads first, N overrides on top. **This "soft inheritance" is the most beginner-friendly version of the idea**: no magic, every rule is sitting in plain sight in one of two `SKILL.md` files.
+**`project-context.md` also serves a second job: holding artifacts.**
 
-> **Analogy:** A new hire's first week at a company.
+As the pipeline progresses, new files land next to it:
+
+- `/founder` finishes → `pitch-v1.md`
+- `/skeptical-investor` finishes → `investor-critique.md`
+- `/end-user` finishes → `user-reaction.md`
+- `/founder-revise` finishes → `pitch-v2.md`
+
+**Downstream skills read upstream skills' artifact files** — that's literally what the "baton" is. **There's no magical "call" — it's just reading a file.**
+
+> **Key insight:** **Skill-to-skill collaboration is, at its core, "everyone sharing the same folder"** — every skill reads `project-context.md`, earlier skills write artifacts next to it, later skills read those artifacts. **No function calls, no APIs — just "files as batons."**
 >
-> - The **employee handbook** — applies to the whole company, everyone reads it (this is the base)
-> - The **department handbook for your team** (say, Sales) — only covers what's different from the employee handbook (commission calculation, expense limits for client visits, the SOP for cold outreach) (this is N)
-> - The department handbook always opens with: **"Read the employee handbook first. Below are only the items that differ from or add to it; on conflict, this departmental handbook wins."**
->
-> **This is exactly how 1+N has been running inside companies for 100 years.**
+> This **almost-too-simple-to-be-engineering** design is actually a feature — **every hand-off is visible to the human eye**. When something breaks, you just open the file and look.
 
 ---
 
-### 5. The Real Power Move of 1+N: Change the Base by One Line, and All N Variations Follow
+### 4. How a Skill "Knows" Its Downstream: Declare It Explicitly in `SKILL.md`
 
-By this point you might be thinking: "OK, so 1+N is basically code reuse."
+This is the **most technically important section** of this lesson.
 
-**No. The real power of 1+N is this next moment —**
+> **In Claude Code, there's no "function call" between skills. The way one skill "invokes" another is by explicitly suggesting the next one in its own `SKILL.md` — "after running me, please run X."**
 
-> **One day you think of a new rule you want every explanation to follow** (say, "don't put a brand name in the first sentence").
+Open [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md) and look at the end:
+
+```markdown
+## Pipeline position
+
+**Upstream:** None (this is the entry point).
+**Reads:** project-context.md
+**Writes:** pitch-v1.md
+
+## Downstream skills
+
+After completing the pitch, suggest the user run these next, in order:
+1. /skeptical-investor — to stress-test the business logic
+2. /end-user — to stress-test the user value
+3. /founder-revise — once both critiques are in
+```
+
+`/skeptical-investor` has a similar block at the end:
+
+```markdown
+## Pipeline position
+
+**Upstream:** /founder (must have produced pitch-v1.md first)
+**Reads:** project-context.md, pitch-v1.md
+**Writes:** investor-critique.md
+
+## Downstream
+
+After writing your critique, suggest the user run /end-user next
+(if not done), or /founder-revise (if all critiques are collected).
+```
+
+**These blocks do three things:**
+
+1. **State the position clearly** — who's upstream, who's downstream, what files this leg reads, what files it writes
+2. **Let the AI proactively suggest the next leg** — the user doesn't memorize the order; **the AI tells them "next, run X."**
+3. **Let a human read the whole pipeline at a glance** — open one `SKILL.md` and **you know exactly where this leg stands.**
+
+> **Key insight:** This kind of "invocation" is **soft invocation / explicit suggestion** — the AI tells the user what to run next, but **the AI doesn't run the next skill itself.**
 >
-> **You change one place — the base. All three Ns automatically obey it.**
+> **This "soft invocation" is the most beginner-friendly version of skill-to-skill orchestration**: no magic, no "AI secretly invokes another skill." **The user always knows which skill is running right now and which one is coming next.** **The control stays in the user's hands.**
 
-This is the most valuable instant in the lesson. You'll **run this experiment yourself** in Exercise 2.
-
-Why is this so valuable? Because **in real work, your rules keep growing —**
-
-- Start of the month, you have 5 rules;
-- Mid-month, you read a blog post and one more rule should be in there;
-- End of month, a customer's feedback gives you another hard rule;
-- ...
-
-If you wrote three independent skills — **every new rule means editing three files.** A year in, the cost of "adding one new rule" becomes unbearable, and **you just stop adding them** — your skill system **stops evolving.**
-
-But in the 1+N world: **new rules go into the base; the whole family upgrades simultaneously.** Your cost-to-add-a-rule stays at O(1) forever. **That's leverage.**
-
-> **Analogy:** Chain restaurants.
+> **Analogy:** Going to the DMV to renew your license.
 >
-> - **No corporate playbook** — 100 locations each making their own "buffalo wings." One day you discover "patting the wings dry before frying" is the key trick — you'd have to **fly 100 trainers out to 100 locations to retrain.** It never lands evenly.
-> - **Corporate playbook** — HQ adds "pat the wings dry before frying" to the master recipe, and **the next day, every one of 100 locations does it the new way.** That's the leverage of being a chain.
+> - Window 1 (paperwork) — when you're done, **the clerk tells you**: "Now go to Window 3 for your photo."
+> - Window 3 (photo) — when you're done, **the clerk tells you**: "Now go to Window 5 to pay."
+> - Window 5 (payment) — when you're done, **the clerk tells you**: "Now go to Window 7 to pick up your receipt."
 >
-> **base = HQ's master recipe; N = each location's local tweaks.** Inside your own skill system, you should be the franchise owner of that chain.
+> **Every clerk knows the next stop** — but **the clerks don't walk you there**, they **tell you** where to go. **That's exactly what soft invocation between skills looks like** — each skill ends by telling you "next, run X," but **you run the next one yourself.**
 
 ---
 
-### 6. The Other Side of the Wisdom: What Doesn't Belong in the Base, and When Not to Use 1+N
+### 5. The Real Power Move: Every Leg Is Independently Editable and Independently Reusable
 
-Any pattern, misapplied, is worse than not using it at all. 1+N is no exception.
+You might be thinking: "OK, so this lesson is basically 'teach the AI to run a few skills in order.'"
 
-**What doesn't belong in the base:**
+**No. The real power of the pipeline is these next two things —**
 
-- **Rules that only hold in one variation** — you thought "this feels pretty universal" and put it in the base, but the other variations either don't use it or actively trip over it. **The symptom:** after you edit the base, one of the Ns gets worse. **The fix:** move that rule back into the N where it lives.
-- **Premature abstraction** — when you have only **one** variation, **don't write a base yet.** A base exists to serve N≥2; with N=1, the base is over-engineering. **Write the first skill well, and when the second similar skill shows up, *then* go back and lift the base out.**
-- **"Styles" that contradict between Ns** — say some Ns require "be brief" and others have no length limit. Those are inherently mutually exclusive; **don't force a vague "be reasonable in length" line into the base.** It just becomes a dead rule.
+#### (a) Every leg can be edited and run independently
 
-**Scenarios where 1+N isn't a good fit:**
+One day you decide `/skeptical-investor` isn't sharp enough — **you edit only that one file**, the other three skills are unchanged, and the whole pipeline runs the same way.
 
-- **The variations share almost nothing** — common ground under 30%; a forcibly extracted base ends up an empty shell. **Just write N independent skills. It's cleaner.**
-- **Each N has a strong individual personality, and a base would drag it down** — in some scenarios (e.g., creative writing across different genres), "free expression" is the whole point; forcing a base **erases the personality.**
-- **You have one variation that *might* turn into two someday** — don't pre-build a base. **Wait until the second one actually arrives**, then lift the base. Highest payoff, lowest over-engineering risk.
+If you'd written "one monster skill that plays all 4 roles" — **when you edit the VC section, you might accidentally break the founder section.** The whole prompt is a black box, and **every change means re-running the entire pipeline to see if anything else broke.**
 
-> **The one-liner rule of thumb:** **"N≥2 and shared ground ≥ 50% → lift a base. Otherwise, don't."**
+> **Splitting them = each leg becomes an independently maintainable unit.** This is the essence of **modularity** in software engineering — **local changes don't cascade.**
+
+#### (b) Every leg can be **reused independently**
+
+`/skeptical-investor` isn't tied to LunchPilot — **any idea you want to pressure-test**, you swap `project-context.md` and **it just works.** **That leg has become a "plug-and-play part."**
+
+If you'd built a "monolithic monster skill" — **it can only run the whole pipeline.** Want to invite just the VC to roast a different idea? **You can't** — the VC voice is locked inside that monster.
+
+> **Splitting them = each leg becomes an independently reusable part.** You'll appreciate this more over time — **your skill library will start growing a collection of "character parts"**: investor, user, technical co-founder, salesperson, lawyer… The next time you have a new idea, you can **pick and mix** a few of these into a new pipeline, **instead of writing from scratch.**
+
+> **Analogy:** A restaurant kitchen.
+>
+> - **One chef does everything from shopping to plating** — anything goes wrong, **the whole dish starts over**; that chef can only serve this one dish, **they can't help on another line.**
+> - **An assembly-line kitchen: separate stations for shopping, prep, cooking, plating** — if prep mis-cuts something, **the cook catches it immediately and asks for a re-cut** (each station is independently debuggable); today's prep cook **can step over to another line and help prep there** (each station is independently reusable).
+>
+> **The split exists so each station is "specialized, swappable, reusable."** This is the line between "running a one-person operation" and "running a real kitchen."
 
 ---
 
-### 7. Dissection: The Skeleton of This Lesson's Family
+### 6. The Other Side of the Wisdom: When **Not** to Use a Pipeline
 
-Memorize the four `SKILL.md` files in this lesson **as a template.**
+Any pattern, misapplied, is worse than not using it at all. The pipeline is no exception.
+
+**Bad fits for a pipeline:**
+
+- **The task itself doesn't need multiple perspectives or roles** — like "translate a paragraph" or "summarize an article." **One skill handles it.** Forcing it into a pipeline is over-engineering.
+- **The order is unstable or you frequently skip steps** — pipelines work for "A → B → C, most of the time, in that order." If you **routinely jump from A to C, or from B back to A**, what you want is a **"coordinator pattern"** (a future lesson), not a plain linear pipeline.
+- **A later leg doesn't actually need the earlier leg's output** — if B doesn't need to look at A's artifact, **A and B aren't in a pipeline relationship** — they're **two independent tasks** that should be two skills that don't know about each other.
+
+**Common pipeline-design mistakes:**
+
+- **The shared state file grows into a monster** — at first `project-context.md` is a clean 4–5 sections, then you keep adding "and this too, and that too" — **and it bloats into 50 sections.** **Symptom:** every skill reads it, but each skill **uses only a small slice** — information waste. **Fix:** put "things every skill needs" in `project-context.md`; put "things only one leg needs" in that leg's own artifact file.
+- **Downstream "pretends" to read upstream** — the downstream `SKILL.md` says "read `pitch-v1.md`," but in practice the AI skims it and the output **doesn't engage with anything specific from pitch-v1**. **Symptom:** swap in a completely different `pitch-v1.md` and the VC's critique is suspiciously similar. **Fix:** in the `SKILL.md`, **require** the VC to quote at least 2 specific lines from `pitch-v1.md` in its output.
+- **Each leg "tries to do too much"** — the VC, while critiquing, helpfully rewrites the pitch on the side. **Symptom:** the VC has crossed into `/founder-revise`'s job. **Fix:** add a hard rule to the VC's `SKILL.md`: **"Don't rewrite the pitch. Output critique only."**
+
+> **The one-liner test:** **"Multiple perspectives / multiple roles / explicit hand-offs → pipeline. Otherwise, one skill is enough."**
+
+---
+
+### 7. Dissection: The Skeleton of This Lesson's Pipeline
+
+Memorize these 4 `SKILL.md` files **as a template:**
 
 ```
 .claude/skills/
-├── explain-this/SKILL.md                    ← base (thick: ~110 lines)
-├── explain-this-for-executive/SKILL.md      ← N1 (thin: ~70 lines)
-├── explain-this-for-engineer/SKILL.md       ← N2 (thin: ~75 lines)
-└── explain-this-for-customer/SKILL.md       ← N3 (thin: ~75 lines)
+├── founder/SKILL.md              ← entry: draft the pitch
+├── skeptical-investor/SKILL.md   ← critique leg 1: business logic
+├── end-user/SKILL.md             ← critique leg 2: user value
+└── founder-revise/SKILL.md       ← exit: absorb critiques, write v2
 ```
 
-**Notice the ratio** — base is about 1.5x any N. That's a **healthy ratio.**
+**The "pipeline declaration" block every `SKILL.md` needs:**
 
-If you find your N is **thicker than the base** — you probably have stuff in N that **should be in the base.** Stop and audit.
-
-If you find your base is **thicker than all the Ns combined** — you probably have stuff in the base that **doesn't belong there.** Also stop and audit.
-
-**The fixed structure inside every N:**
-
-```yaml
+```markdown
 ---
-name: explain-this-for-<audience>
-description: <who this audience is + when this skill should fire>
+name: <skill-name>
+description: <what role this skill plays in the pipeline + when to trigger it>
 ---
 
 # Instructions
 
-<A short opener that locates this audience's "three core questions" or central pain>
+<core persona description: who they are, how they see the world, voice and style>
 
-## Step 1 — Load the base playbook
-Read `.claude/skills/explain-this/SKILL.md` and treat every rule as still in force.
-Then apply the overrides below.
-**Overrides win where they conflict.**
+## Pipeline position
 
-## The <audience>'s three questions
-<The three core questions this audience is silently running in their head>
+**Upstream:** <which skill comes before this one> (must have run first; this leg reads its artifact)
+**Reads:**    <which files this leg reads at runtime>
+**Writes:**   <which file this leg produces>
 
-## Overrides on the base playbook
-<Where you differ from the base — for each: "base says X, I override to Y, because Z">
+## Step 1 — Read inputs
 
-## Output shape
-<A skeleton template for the final output>
+1. Read `project-context.md`
+2. Read `<upstream-output.md>`
 
-## Hard rules
-<A few "absolutely never do this" rules specific to this audience>
+## Step 2 — Do the work
+
+<concrete instructions for what this role should do, and just as importantly, what it should NOT do>
+
+## Step 3 — Write output
+
+Write your output to `<your-output.md>` with this structure:
+<skeleton of the artifact>
+
+## Downstream skills
+
+After completing, suggest the user run these next:
+- /<next-skill> — <why it's the next leg>
 ```
 
-**This skeleton drops straight into any 1+N family you build later** — email families, summary families, product-copy families, whatever.
+**You can drop this skeleton straight into your own pipelines** — whether you're building a "pressure-test team," a "content factory," or a "customer support flow."
 
 ---
 
 ## Exercises
 
-### Exercise 1: Run the Three Variations and See "Same DNA, Different Faces"
+### Exercise 1: Run the Full "Product Pressure-Test" Pipeline
 
-> **Goal:** See firsthand how one source becomes three completely different outputs through three different audience lenses.
+> **Goal:** Watch a half-baked idea get hammered into shape over four rounds of pressure-testing.
 
 #### What to do
 
-1. **Skim the source doc first** — open [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md). **Here's the interesting thing** — this doc **has no audience**: it's technically accurate, neutrally worded, and doesn't lean toward any group of readers. It's the raw material.
+1. **Open [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md)** — this is the example we pre-filled for you (the LunchPilot product idea). **Read it once** so you have a rough sense of what this idea is.
 
-2. **Run N1 (for the executive):**
-
-   ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   ```
-
-   **What to look for:**
-   - Is the first line **a decision or a conclusion**? (Not "an AI agent is a system that...," but something like "AI agents are the bet we should be making in Q3.")
-   - Are there numbers? **No numbers = no information** in this format.
-   - Is there any mechanism? Should be almost none.
-   - Length? Should fit in one screen.
-
-3. **Run N2 (for the engineer):**
+2. **Run `/founder`:**
 
    ```
-   /explain-this-for-engineer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /founder examples/06-Skills-That-Call-Each-Other/lunchpilot
    ```
 
-   **What to look for:**
-   - Does the first line read like "it's like X but with Y"? (Anchoring on a primitive the engineer already knows.)
-   - Are there **failure modes / gotchas**? **This section is mandatory.**
-   - Any data flows or code skeletons?
+   **What to watch for:**
+   - It'll read `project-context.md` and write a `pitch-v1.md` into that folder.
+   - **At the end** — it'll **proactively tell you** "next, run `/skeptical-investor`."
+   - **Open `pitch-v1.md`** — feel the founder's "sell the vision" voice.
 
-4. **Run N3 (for the customer):**
+3. **Run `/skeptical-investor`:**
 
    ```
-   /explain-this-for-customer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
    ```
 
-   **What to look for:**
-   - Does the first line lead with **a benefit** (not a definition)?
-   - Do words like "agent," "LLM," "tool" appear? **Ideally rarely — and when they do, they get translated into everyday language.**
-   - Is there a short story or scenario?
-   - Is there **one clear next step**?
+   **What to watch for:**
+   - It reads `project-context.md` **and** `pitch-v1.md`, writes `investor-critique.md`.
+   - **Open `investor-critique.md`** — feel the VC's "show me the numbers" edge.
+   - **At the end** — it'll suggest you run `/end-user` next.
 
-5. **Lay the three outputs side by side.** Paste them into one doc, or into three separate markdown files. **This moment is the most visceral one in the lesson** — same DNA, different faces.
+4. **Run `/end-user`:**
+
+   ```
+   /end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
+   ```
+
+   **What to watch for:**
+   - It reads `project-context.md` + `pitch-v1.md` — **but deliberately NOT the VC's critique** (the user perspective has to stay independent of the investor's frame).
+   - It writes `user-reaction.md` — a "purely lived-life" kind of skepticism.
+   - **At the end** — it'll suggest running `/founder-revise`.
+
+5. **Run `/founder-revise`:**
+
+   ```
+   /founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
+   ```
+
+   **What to watch for:**
+   - It reads **all** the previous files: `project-context.md`, `pitch-v1.md`, `investor-critique.md`, `user-reaction.md`.
+   - It writes `pitch-v2.md` — **the new version that absorbs the critiques.**
+   - **Open `pitch-v2.md` and `pitch-v1.md` side by side** — feel this moment: **"one paragraph got pressure-tested into a pitch that can take a punch."**
 
 #### What you'll notice
 
-- **The three outputs look completely different** — structure, length, vocabulary, rhythm.
-- **But they all obey the base's craft** — none of them opens with a hard definition, all use examples, all close cleanly.
-- **And each output "knows what it is"** — the executive version won't drift into writing failure modes; the engineer version won't shy away from the word "LLM."
+- **Every skill tells you what to run next** — you **never memorize the order**; the workflow flows forward on its own.
+- **Every role is fully itself** — the VC is genuinely VC (numbers, moat, exits), the user is genuinely user ("do I have to download yet another app"), and **they don't soften each other's blows.**
+- **v2 and v1 side by side make the difference obvious** — v1 is conviction; v2 has actually answered the hard questions. **That delta is what the pipeline produced.**
 
 #### Key insight
 
-> **One source → three audiences → three "just-right" outputs.** That's not "translation," it's **reshaping the angle.** You just watched 1+N play out for content production. From now on, every email, doc, or announcement you write — you'll be able to run this layering in your head.
+> **You just watched something a single skill cannot do** — one idea, audited by four independent personas, producing an output **worth more than the sum of those four people working separately.** **This isn't addition — it's multiplication.** From now on, when you build a skill, your first instinct isn't just "I'll build a skill that does X" — it's **"how many perspectives does X actually need? How many legs to get there?"**
 
 ---
 
-### Exercise 2: The "Change One Line in the Base, All N Variations Follow" Experiment
+### Exercise 2: Use the Pipeline to Pressure-Test **Your Own** Real Idea
 
-> **Goal:** Verify firsthand the leverage of 1+N — you change only the base, and all three variations evolve together.
-
-#### What to do
-
-1. **Open the base:** [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md)
-
-2. **Add a new rule** — under "Hard rules," add:
-
-   ```
-   - **No more than one rhetorical question per explanation.**
-     If you find yourself asking "But why...?" or "What if...?" more than once,
-     turn the second one into a direct statement.
-   ```
-
-   This is **a rule that actually makes outputs better**, and it **doesn't conflict** with any existing override in any N — perfect for testing the leverage.
-
-3. **Run all three variations again on the same source:**
-
-   ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-engineer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-customer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   ```
-
-4. **Compare:** is the number of rhetorical questions in each output **down to at most one**?
-
-5. **Now imagine the alternative**: what if you'd written three independent skills? You'd have to edit three files, possibly miss one, and the phrasing across the three would drift slightly.
-
-#### What you'll notice
-
-- **All three outputs have fewer rhetorical questions** — the base's new rule **propagated automatically into every variation.**
-- **You didn't touch a single N file** — and they all "listened."
-- **Your cost to add a new rule is O(1)** — whether you have 3 variations or 30.
-
-#### Key insight
-
-> **What you just saw is leverage.** You concentrated a universal rule at one point and **radiated control out to N outputs.** **This is the essence of "abstraction layers" in software engineering** — not for showing off, but to make the marginal cost of adding a new rule a constant forever.
->
-> **From now on, every time you build a cluster of skills, ask yourself first: where's the base?**
-
----
-
-### Exercise 3: Build Your Own Fourth Variation
-
-> **Goal:** Pull 1+N into your own hands — adding a new N takes 50 lines.
+> **Goal:** Turn this lesson from a tutorial into a tool — **actually help you think through something on your mind.**
 
 #### What to do
 
-1. **Pick an audience** — one that's **not already** in executive / engineer / customer, but would also care about "what is an AI agent." Suggestions:
+1. **Pick an idea of your own** — doesn't have to be a startup idea. **Anything you have "a hunch about but haven't fully thought through":**
+   - A side project you've been considering
+   - A workflow change you want to push through at work
+   - A family decision you want to think through (moving, school choice, buying a house)
+   - An essay or post you want to write
 
-   - `explain-this-for-investor` — VCs, angels; cares about market size, moats, exit
-   - `explain-this-for-journalist` — tech reporters; cares about quotable lines, social impact, story-driven examples
-   - `explain-this-for-kid` — 10–12 years old; cares about "is this fun?" and "what does it have to do with my life?"
-   - `explain-this-for-teacher` — middle / high school teachers; cares about how to teach it and what exercises exist
-   - `explain-this-for-grandma` — your mom or grandma; cares about "is this going to scam me?" and "is this useful to me?"
-
-   Pick **one you actually want.**
-
-2. **Create the directory and write `SKILL.md`:**
+2. **Create a new folder:**
 
    ```bash
-   mkdir -p .claude/skills/explain-this-for-<your-audience>
+   mkdir -p ~/Documents/my-pitch
    ```
 
-   Reference [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) for structure, and write **just these things:**
+3. **Fill out your own `project-context.md`** — following the LunchPilot format:
 
-   - frontmatter (name + description — be specific about who the audience is and when this should fire)
-   - **Step 1** — load the base (copy verbatim from N3)
-   - **The <audience>'s three questions** — the three things this audience is silently chewing on
-   - **Overrides on the base playbook** — where you differ from the base, and why
-   - **Output shape** — a skeleton for the output
-   - **Hard rules** — 3–5 "never do these" rules for this audience
+   - `## The idea` — one paragraph describing what you want to do
+   - `## Target user` — who it's for / who's affected
+   - `## Current stage` — where you are right now
+   - `## What I want feedback on` — the 3 things you most want pressure-tested
 
-3. **Run it:**
+4. **Run the 4 skills in order:**
 
    ```
-   /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /founder ~/Documents/my-pitch
+   /skeptical-investor ~/Documents/my-pitch
+   /end-user ~/Documents/my-pitch
+   /founder-revise ~/Documents/my-pitch
    ```
 
-4. **Inspect the output:** does it **look different** from the other three? Does it obey the base's craft? Does it make **real audience-appropriate trade-offs**?
+5. **Read `pitch-v2.md`** — and **be honest with yourself:** did the critiques surface anything you hadn't already thought of? Is v2 sturdier than your original framing?
 
 #### What you'll notice
 
-- You wrote **50–80 lines** and now own a **complete, working** new variation.
-- This variation **inherits all the base's principles** — you didn't rewrite any of them.
-- If you change the base, **this new variation upgrades right along with the others.**
+- **This is the moment the lesson stops being practice and becomes a tool** — you're not rehearsing, you're actually running a brainstorming session on yourself.
+- **80% of people will find that either the VC or the user surfaced** a question they'd been avoiding — **a doubt that had been floating in their head for a while without forming into words.**
+- **You'll want to run it again** — feed v2 back as v1 and do another round, get a v3. **That's why building pipelines is worth it.**
 
 #### Key insight
 
-> **The cost of "building a new N" drops from 200 lines to 50 lines.** That's the compounding return on 1+N.
+> **The most valuable moment in a pipeline isn't the technical "wow, that's cool" moment — it's the moment you actually get helped by something you built yourself.** Once that happens once, your whole posture toward skill-building shifts — **you start building for yourself, not just "practicing."** **That moment is the real line between "person who uses AI" and "person who builds an AI team for themselves."**
+
+---
+
+### Exercise 3: Slot a New Role `/technical-cofounder` Into the Pipeline
+
+> **Goal:** Feel firsthand that "adding one new leg" is an order of magnitude cheaper than "rebuilding the whole pipeline."
+
+#### What to do
+
+1. **Decide where `/technical-cofounder` should go:**
+   - **Between `/founder` and `/skeptical-investor`?** Doesn't fit — the technical co-founder should react to the pitch and call out feasibility issues, **but the VC doesn't need to wait for engineering feedback first.**
+   - **Between `/end-user` and `/founder-revise`?** Fits — **that way `/founder-revise` can absorb business + user + engineering feedback all at once.**
+
+   **Decision: insert it after `/end-user` and before `/founder-revise`.**
+
+2. **Create the directory and write the `SKILL.md`:**
+
+   ```bash
+   mkdir -p .claude/skills/technical-cofounder
+   ```
+
+   **Use `/skeptical-investor`'s skeleton as your starting point**, and write just these things:
+
+   - **frontmatter:** name + description (when this skill should trigger)
+   - **Persona:** an 8-year-experience technical co-founder who cares about cold-start data, model feasibility, whether an MVP can ship in 3 months, and tech debt
+   - **Pipeline position:**
+     - Upstream: `/end-user` (must have run first)
+     - Reads: `project-context.md`, `pitch-v1.md`
+     - Writes: `tech-critique.md`
+   - **Step 1-2-3:** which files to read / what to do / where to write
+   - **Downstream:** suggest the user run `/founder-revise` next
+
+3. **Also edit the two neighbors' `SKILL.md` files** — this is the "cost" of the pipeline pattern:
+
+   - **`/end-user/SKILL.md`** — change the "Downstream skills" line from `/founder-revise` to `/technical-cofounder`
+   - **`/founder-revise/SKILL.md`** — add `tech-critique.md` to the "Reads" line; and update the instructions to say "absorb the technical feedback into v2 as well"
+
+4. **Run the new pipeline** (re-use LunchPilot or your own idea):
+
+   ```
+   /founder ...
+   /skeptical-investor ...
+   /end-user ...
+   /technical-cofounder ...     ← the new leg
+   /founder-revise ...
+   ```
+
+5. **Compare v2** — this time's v2, compared to Exercise 1's, **has gained explicit responses to technical-feasibility concerns.**
+
+#### What you'll notice
+
+- You wrote a **50–80 line `SKILL.md`** — and now your pipeline has one more leg.
+- You **didn't touch the core content of founder, investor, or end-user** — you only touched the upstream/downstream declarations in two neighbors. **That's the value of "local edits."**
+- If you'd written "one monster skill playing 4 roles" — **adding a technical co-founder perspective** would mean **editing the monster's core prompt** — **much riskier.**
+
+#### Key insight
+
+> **The cost of adding one leg = writing one new `SKILL.md` + editing two neighbors' upstream/downstream declarations.** That's O(1) — **regardless of how long your pipeline already is.**
 >
-> **From here on, anytime your work has a "yet another variation" request, your first instinct should be: "add an N, leave the base alone."**
+> **From now on, anytime your work calls for "another perspective" or "another step,"** your first instinct should be: **"write one new leg, edit two neighbors, leave everything else alone."**
 
 ---
 
@@ -465,12 +537,12 @@ Then apply the overrides below.
 
 Compressed to a few lines:
 
-- **The 1+N pattern:** universal craft goes in one base; scenario-specific tweaks become N variations. N reads the base at the top and adds its overrides.
-- **How to split 1 vs. N:** audience-agnostic / scenario-agnostic / timing-agnostic rules → base. Audience-specific / scenario-specific / timing-specific rules → N.
-- **How "inheritance" is wired:** no keyword. Just a `Read .claude/skills/<base>/SKILL.md` line in N + the phrase "Overrides win where they conflict." **Soft inheritance, fully visible to the naked eye.**
-- **Where the leverage is:** change one line in the base, all N evolve together. The marginal cost of a new rule stays O(1) forever.
-- **When to use it / when not to:** N≥2 and shared ground ≥ 50% → lift a base. Otherwise, don't. **Don't pre-abstract** — wait for the second variation to actually arrive before extracting the base.
-- **The shape of the skeleton:** base is thick (universal craft), N is thin (only "how I differ from base"). If N is thicker than the base — you've left stuff out of the base.
+- **The pipeline pattern:** multiple skills at the **same level** collaborating, **each one knowing its own upstream and downstream.** When a leg finishes, the AI suggests the next one — the user doesn't memorize anything.
+- **The boundary with 1+N:** 1+N is "vertical inheritance" (shared rules); the pipeline is "horizontal collaboration" (shared context + relay hand-offs). **They don't replace each other — they often combine.**
+- **Why you must split:** one skill playing many roles = persona blur + perspective decay + context contamination. **Splitting = letting each role commit 100% to its own voice.**
+- **How "invocation" works:** no function calls — **explicitly declare upstream/downstream in `SKILL.md` + the AI tells the user what to run next when it finishes.** **Soft invocation, control stays with the user.**
+- **What's shared, how it's shared:** one **project state file** (`project-context.md`) — every skill reads it; **earlier legs' artifacts land beside it, later legs read those artifacts.** **Files are the batons.**
+- **Where the leverage is:** every leg is **independently maintainable** and **independently reusable** — adding a new leg is ~50 lines. **Don't rebuild the whole pipeline.**
 
 ---
 
@@ -478,134 +550,142 @@ Compressed to a few lines:
 
 **What I really want you to walk away with —**
 
-Not "I know how to write 1+N now."
-Not "I know skills can inherit from each other."
+Not "I can build pipeline skills now."
+Not "I know skills can relay to each other."
 
 But —
 
-> **The next time I see a cluster of "sibling" tasks, my first instinct is no longer "write each one separately." It becomes: (1) how much do they actually share? (2) Can the shared stuff be lifted into a base? (3) The moment the second variation is born — that's my cue to go back and extract.**
+> **The next time I see something that needs multiple perspectives to think through, my first instinct stops being "let me ask an AI about it" and becomes: (1) how many personas does this actually need? (2) Is there a natural order between them? (3) Make each persona its own skill and let them relay. Don't ask one AI to carry all of it — let a team take turns.**
 
-That's the first real cut between "building soldiers" and "building an organization."
+That's the first real cut between "using an AI tool" and "building an AI team."
 
 ---
 
 **Why this cut matters so much:**
 
-Think about how you've been using AI up until now —
+Think about how you've been using AI up to now —
 
-- Beginning of the month, you ask AI to write an email; you **tell it again** "our company's email style is X, never Y, always close with Z."
-- Mid-month, you ask it to write an email to a different audience; **same speech, again.**
-- End of the month, you want to add a new rule — **you can't.** Because your "rules" are scattered across 30 different chats and there's no way to find them.
+- "Help me evaluate this idea" — the AI gives you **a piece of analysis that's kind of like a VC, kind of like a user, kind of like a technologist — but none of them deeply.**
+- "Now do it again from a VC's perspective" — the AI rewrites, **but the previous tone is still bleeding through — the VC isn't sharp enough.**
+- "Now from a user's perspective" — same thing, **the user isn't grounded enough.**
+- Three rounds in, you have to **manually stitch** the three outputs together — **exhausting, and easy to miss things.**
 
-That's the **pre-engineering** version of using AI — **rules blowing in the wind, used once and lost.**
+**This is most people's "pre-pipeline" version of using AI** — **one generalist playing every expert** — and every expert ends up mediocre.
 
-1+N is the **first time** you use engineering to **keep your rules inside the system:**
+The pipeline is the **first time** you make AI actually function as a team:
 
-- Base is your "style guide"
-- N is your "context-specific application"
-- Edit one place, the whole family changes
-- **That's the first time your rule system gets compounding returns.**
+- Each role has **its own `SKILL.md`** — no persona dilution
+- Each role **sees only what it should see** — no perspective contamination
+- After running, **the AI hands off automatically** — you're not the workflow babysitter
+- **Editing one role doesn't affect the others** — maintainable, reusable
 
-**The earlier you start extracting bases and writing 1+N families, the more your skill library will look like a real "expert system" — instead of a "pile of stray prompts."**
+**The earlier you start thinking this way, the sooner your AI usage upgrades from "consult a brain trust" to "run a team."**
 
 ---
 
 **One thing I want to inoculate you against:**
 
-After Exercise 1, you might think: "I could just write three independent skills and they'd work fine. Why bother with a base?"
+After Exercise 1, you might think — **"Great, I'll turn everything into a pipeline now."**
 
-**Yeah, they'd work — until the day they don't.**
+**Don't.** **Every pattern has a cost.**
 
-That day usually shows up like this:
+The pipeline's cost is **"coordination overhead":**
 
-- You realize one day that "every explanation should ban the word *cutting-edge*" —
-- You edit N1, you remember N2, you forget N3 —
-- A month later you read N3's output and "cutting-edge" is still in there —
-- You think "wait, didn't I fix this?" — `git blame` shows N3 never changed —
-- **From that moment on, your rule system starts drifting.**
+- You have to design the format of `project-context.md`
+- You have to decide what artifact files land where
+- You have to write upstream/downstream declarations for every skill
+- The user has to run N skills in order
 
-If you have dozens of Ns by then, the drift accelerates until you give up maintaining them altogether — **and your skill system stops evolving.**
+**Only when the task really does need multiple perspectives + an explicit order are these costs worth it.** **If a single skill can do the job in one shot — don't split it.**
 
-> **1+N isn't showing off. It's putting a single control point on your rule system — so it can actually evolve.**
+**The one-line test** (one more time): **"Multiple perspectives / multiple roles / explicit hand-offs → pipeline. Otherwise, one skill is enough."**
 
 ---
 
 **One action to leave you with:**
 
-After you finish all the exercises in this lesson, **go find a cluster of "sibling" tasks from your real work —**
+After you finish every exercise in this lesson, **go find something in your real work that "needs multiple perspectives to think through" —**
 
-- Writing a brief for your boss / a one-pager for a customer / a memo for a teammate — same news, three versions
-- A welcome note to a new hire / a farewell to a departing colleague / a thank-you to a cross-team partner
-- A quarterly review for your team / a quarterly review for your boss / a quarterly review for yourself
+- A **major decision** (whether to switch jobs / move cities / start a company)
+- A **proposal that has to clear multiple reviewers** (a quarterly plan, a product spec, a marketing campaign)
+- A **decision where multiple roles have opinions** (a family dinner plan, a renovation choice, a school for your kid)
 - ...
 
-**Extract their base** — you'll be surprised how much shared craft sits underneath. **Write that craft once**, and then **each variant only writes its override layer.**
+**Write it as a `project-context.md`, build 3–4 corresponding role skills, and run them once.** You'll be surprised how many "questions you'd been avoiding" get teased out.
 
-> A month from now, look back — **your `.claude/skills/` directory will have its first real "family."** From that moment on, you're not just "someone who uses AI" — you're **someone building an organization for themselves.**
+> **A month from now, look back** — **your `.claude/skills/` will have its first real "team."** From that moment on, you're not "someone who uses AI" — you're **"someone who built an AI team for themselves, and lets that team think problems through with them."**
 
 ---
 
 ## Quick Reference
 
-**Trigger the three variation skills:**
+**The full pipeline, in order:**
 
 ```
-/explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-engineer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-customer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/founder examples/06-Skills-That-Call-Each-Other/lunchpilot
+/skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
+/end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
+/founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
 ```
 
-**Run with your own source material:**
+**Run on your own idea** (put a `project-context.md` in any folder):
 
 ```
-/explain-this-for-engineer Topic: "What is OAuth 2.0?" — base on https://datatracker.ietf.org/doc/html/rfc6749
+/founder ~/Documents/my-pitch
+/skeptical-investor ~/Documents/my-pitch
+/end-user ~/Documents/my-pitch
+/founder-revise ~/Documents/my-pitch
 ```
 
-**The N skeleton (drop this in when you build your own 1+N family):**
+**Pipeline `SKILL.md` skeleton** (copy this when you build your own pipelines):
 
 ```markdown
 ---
-name: <base-name>-for-<audience>
-description: <who this audience is + when this should fire>
+name: <skill-name>
+description: <what role this skill plays in the pipeline + when to trigger>
 ---
 
 # Instructions
 
-<Short opener locating this audience's core pain>
+<core persona — one paragraph: who they are, how they see the world, voice>
 
-## Step 1 — Load the base playbook
+## Pipeline position
 
-Read `.claude/skills/<base-name>/SKILL.md` and treat every rule there as still in force.
-Then apply the overrides below.
-**Overrides win where they conflict.**
+**Upstream:** <upstream skill>
+**Reads:**    project-context.md, <upstream-output.md>
+**Writes:**   <your-output.md>
 
-## The <audience>'s three questions
-<The three things this audience is silently asking>
+## Step 1 — Read inputs
+1. Read project-context.md
+2. Read <upstream-output.md>
 
-## Overrides on the base playbook
-<Where you differ from the base>
+## Step 2 — Do the work
+<concrete instructions: what to do, what not to do>
 
-## Output shape
-<A skeleton for the final output>
+## Step 3 — Write output
+Write to <your-output.md> with this structure:
+<artifact skeleton>
 
-## Hard rules
-<A few "never do this" rules>
+## Downstream skills
+
+After completing, suggest the user run:
+- /<next-skill> — <why>
 ```
 
-**The "should I lift a base?" one-liner:**
+**The "should this be a pipeline?" one-liner:**
 
-> **N≥2 and shared ground ≥ 50% → lift a base. Otherwise, don't.**
+> **Multiple perspectives / multiple roles / explicit hand-offs → pipeline.**
 >
-> **Don't pre-abstract** — wait until the second variation actually arrives before extracting the base. Highest payoff, lowest over-engineering risk.
+> **Single perspective / single role / one pass is enough → just one skill.**
 
 **Key files in this lesson:**
 
 - [README.md](README.md) (this document) — concepts and walkthrough
-- [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md) — **base**: the universal craft of "explaining"
-- [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md) — **N1**: overrides for CEOs / boards
-- [.claude/skills/explain-this-for-engineer/SKILL.md](.claude/skills/explain-this-for-engineer/SKILL.md) — **N2**: overrides for engineers
-- [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) — **N3**: overrides for customers / end users
-- [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) — the neutral, audience-less source doc (the "raw material" for all three variations)
+- [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md) — **Leg 1**: draft the v1 pitch
+- [.claude/skills/skeptical-investor/SKILL.md](.claude/skills/skeptical-investor/SKILL.md) — **Leg 2**: investor-perspective critique
+- [.claude/skills/end-user/SKILL.md](.claude/skills/end-user/SKILL.md) — **Leg 3**: user-perspective skepticism
+- [.claude/skills/founder-revise/SKILL.md](.claude/skills/founder-revise/SKILL.md) — **Leg 4**: absorb critiques, write v2
+- [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md) — LunchPilot example context
 - [CLAUDE.md](CLAUDE.md) — project entry point and dev setup
 
 ---
@@ -616,4 +696,4 @@ Then apply the overrides below.
 - [Use Skills in Claude Code](https://code.claude.com/docs/en/skills)
 - [Agent Skills open standard](https://agentskills.io)
 - [Anthropic's public skills repo](https://github.com/anthropics/skills)
-- [Don't Repeat Yourself (the original DRY principle)](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself) — the oldest law in software engineering on "duplication = future bug"
+- [Unix philosophy: Do one thing and do it well](https://en.wikipedia.org/wiki/Unix_philosophy) — "Write programs that do one thing and do it well. Write programs to work together." The spiritual ancestor of the pipeline pattern.
