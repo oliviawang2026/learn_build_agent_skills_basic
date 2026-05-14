@@ -34,7 +34,7 @@
 
 **这一课的家族**：4 个角色 skill + 1 个共享的「项目状态文件」：
 
-- `project-context.md` ← **共享状态文件**（你的 idea 长什么样，写在这）
+- [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md) ← **共享状态文件**（你的 idea 长什么样，写在这——LunchPilot 示例已经替你填好了一份）
 - [/founder](.claude/skills/founder) ← 起草初版 pitch
 - [/skeptical-investor](.claude/skills/skeptical-investor) ← 用投资人视角质疑
 - [/end-user](.claude/skills/end-user) ← 用真实用户视角怀疑
@@ -147,7 +147,7 @@
 
 > **一刀切的区分**：base 是"**怎么做的脚本**"；project-context 是"**做的对象的资料**"。两者都"共享"，但共享的东西**性质完全不同**。
 
-**`project-context.md` 长什么样？** 看这一课里我们准备好的示例：
+**`project-context.md` 长什么样？** 看这一课里我们替你填好的示例 [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md)：
 
 ```markdown
 # Project Context: LunchPilot
