@@ -25,3 +25,7 @@ Build a skill family instead of a lone skill. Lift universal craft into one base
 ## 06-Skills-That-Call-Each-Other
 
 Build a pipeline of peer skills that hand off to each other. Four role-skills (`/founder` → `/skeptical-investor` → `/end-user` → `/founder-revise`) share one `project-context.md` and pass artifacts as batons. Each `SKILL.md` declares its upstream/downstream and tells the user what to run next — "soft invocation," no function calls. Pressure-test the bundled LunchPilot idea, then your own, then slot in a new `/technical-cofounder` role. Reflex installed: "does this need multiple perspectives in order?"
+
+## 07-Recap-And-Take-It-Home
+
+Closing lesson — no new patterns, no exercises. Compress lessons 02–06 into a 2×2 map (single vs. multi-skill × static vs. multi-step) and install two eyes: spotting skill candidates (with **your unique norms / habits / lessons-learned** as the highest-value class — your moat) and picking the right form via a decision tree. The course's highest-order reflex locks in: define the problem and the expert who solves it in the same breath.

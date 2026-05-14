@@ -1,692 +1,584 @@
-# 06 - Skills That Call Each Other: Teaching Your Skills to Pass the Baton
+# 07 - Recap & Take It Home: From "Building Skills" to "Seeing Them Everywhere"
 
-> In this lesson, you're not building **a bag of independent skills** — you're building **a pipeline**: multiple skills sitting at the same level, but **each one knows who's upstream and who's downstream**. When a skill finishes its leg of the relay, it tells the user, "next, run X." Your skills stop being strangers to each other and start **handing off the work**. From now on, your `.claude/skills/` directory isn't just a "toolbox" — it's beginning to look like **a small team with a workflow.**
+> This lesson doesn't teach you how to build anything new. It installs **a new pair of eyes** — so that the next time you're about to ask AI for help, your first instinct isn't *"let me ask Claude"* but **"wait — should I build an expert for this? And if so, which form?"**
+>
+> The first six lessons taught you **how to build**. This one teaches you **how to see**.
 
 ---
 
 ## Overview
 
-Let's put the pain we're solving today right on the table:
+We've come a long way.
 
-> **Some things a single skill just can't do — not because it's not capable, but because the work itself genuinely needs "multiple perspectives taking turns."**
->
-> **And you don't want one skill playing 5 different roles either — that turns into mush.**
+Look at what your hands have already touched:
 
-Here's an example **every office worker has lived through.**
+- **Lesson 01** — The mindset: build an expert first, then delegate the task. Why skills beat raw prompts. Why `description` is the hardest part to write.
+- **Lesson 02** — Built [/summarize](.claude/skills/summarize) — the simplest prompt-skill — using the **mother skill** [/write-agent-skill](.claude/skills/write-agent-skill). First taste of *using a skill to build a skill*.
+- **Lesson 03** — Ran [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) — a multi-step workflow skill with deliberate pauses for user feedback between stages.
+- **Lesson 04** — Cracked open [/watchlog-insights](.claude/skills/watchlog-insights) — the "AI sandwich" — and watched AI drift in the deterministic domain.
+- **Lesson 05** — Assembled [/explain-this](.claude/skills/explain-this) + three variations into a 1+N family. Changed one rule in the base, watched all three children update at once.
+- **Lesson 06** — Ran the pipeline [/founder](.claude/skills/founder) → [/skeptical-investor](.claude/skills/skeptical-investor) → [/end-user](.claude/skills/end-user) → [/founder-revise](.claude/skills/founder-revise). Multiple peer skills, soft hand-offs, shared context file as baton.
 
-Say you have **a startup idea you haven't fully thought through.** You want to build a little tool called **LunchPilot** — every weekday at 11:30 a.m. it pushes you 3 lunch options (based on your mood, what you ate yesterday, your body signal for the week, and a 5-block radius around your office). You pick one in 30 seconds; the AI slowly learns your taste.
+**Those five forms cover most of what you'll ever need.** Seriously — don't undersell that. As of today, you're someone in this craft who **can write, edit, hand off, and compose** skills.
 
-You tell yourself, *"That sounds pretty good."* And then what?
+But here's the thing this last lesson exists to make you see:
 
-**You need to talk to a few different kinds of people:**
+> **What ultimately decides how much value this craft creates for you isn't how much your hands can build. It's how much your eyes can see.**
 
-- **A VC** — who'll ask you: "Isn't this just Yelp / DoorDash with an AI layer on top? Where's the moat? What's your retention curve?"
-- **A real user** — who'll say: "I already rotate the same 3 places every day, I'm not stressed. Where does this thing live? Do I have to download yet another app?"
-- **A technical co-founder** — who'll squint: "Where does the cold-start data come from? An AI recommender with no data is just rolling dice."
-- **And then yourself, a week later** — taking all those punches and writing a v2.
+Most people who finish a "how to use the tool" course never actually use it — **not because their hands are clumsy**, but because they can't **see** the skill-shaped opportunities sitting in plain sight throughout their work and life. **The eyes never got installed.**
 
-**This is a job a single skill cannot do well —**
-
-- You **can't** have one skill play founder, VC, user, and CTO **simultaneously** — **the personas blur into each other.** The VC's "show me the numbers" sharpness gets diluted by the founder's "sell the vision" warmth, and **every voice ends up sounding the same.**
-- You **also can't** have 4 independent skills **that don't know about each other** — after `/skeptical-investor` runs, **how does it know `/end-user` is next?** The user would have to memorize the order, and **one missed step and the whole stress-test breaks.**
-
-**That's what this lesson's tooling solves:** multiple skills at **the same level**, collaborating, **each one knowing who's upstream and who's downstream.**
-
-**The family you'll work with this lesson:** 4 role-skills + 1 shared "project state file":
-
-- [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md) ← **shared state file** (your idea description lives here — we've pre-filled a LunchPilot example for you)
-- [/founder](.claude/skills/founder) ← drafts the v1 pitch
-- [/skeptical-investor](.claude/skills/skeptical-investor) ← stress-tests business logic from a VC's lens
-- [/end-user](.claude/skills/end-user) ← stress-tests user value from a real customer's lens
-- [/founder-revise](.claude/skills/founder-revise) ← absorbs both critiques and writes v2
-
-**Here's what you'll see firsthand:** every time a skill finishes, **it tells you what to run next**. You don't memorize the workflow — **the workflow lives inside each skill.**
-
-**But the most valuable thing this lesson installs isn't "I can build a pipeline now."** It's a new pair of glasses: **whenever you see a problem that needs more than one perspective to think through, your first instinct becomes "which skill runs which leg, and how do they hand off?"** That single cut means **you'll never again ask one skill to play 5 roles** — you'll **give each role its own home** and let them collaborate via a pipeline. That's the real line between "owning a toolbox" and "running a team."
+That's what this lesson is for.
 
 ---
 
 ## Learning Objectives
 
-By the end of this lesson, you'll be able to:
+By the end of this lesson, you'll:
 
-1. **See the difference between "horizontal collaboration" and "vertical inheritance"** — lesson 05's 1+N is **vertical**: one base sits above N variations, and the Ns don't talk to each other. This lesson's pipeline is **horizontal**: multiple skills at the same level, but **with explicit upstream/downstream relationships.** **The two patterns solve different problems and don't replace each other.**
-2. **Develop the judgment for "when to split work across multiple skills"** — one skill, one core persona, one core task. **The moment a job needs multiple personas, multiple lenses, or hand-offs between steps, it has to be split.** The earlier you make this cut, the cleaner every skill you write from there.
-3. **Master the design of a "shared state file"** — `project-context.md` isn't a SKILL.md (it's not rules), it's **the current state of a project** (data). Every skill reads it; some skills write artifacts beside it — **that's how skills exchange information.**
-4. **See how a skill "knows" who's downstream** — by **explicitly declaring it in `SKILL.md`**: "upstream is X, suggest the user run Y next." This is **soft invocation** — there's no programming-level function call, but the AI naturally suggests the next step when it finishes.
-5. **Feel "one idea pressure-tested by four perspectives"** — you'll run the full pipeline on LunchPilot (or your own real idea) and **watch a half-baked idea get hammered into shape over four rounds.**
-6. **Understand "why you can't let one skill play 5 roles"** — you'll run a **controlled experiment**: have one skill play all four roles in one go, and **feel viscerally what "personas blurring together" costs you.**
-7. **Insert your own new role into the pipeline** — add a `/technical-cofounder` between `/end-user` and `/founder-revise`. **A new role just needs to know its own upstream and downstream — the whole pipeline reconnects automatically.**
+1. **Hold the entire course in one diagram** — see how the five skill forms relate, and understand why each one solves a fundamentally different problem. **The map itself is one of this lesson's most valuable artifacts.**
+2. **Install the first eye: spotting skill candidates.** Look at a task and judge whether it's worth skill-ifying — rather than reflexively building everything or never building anything.
+3. **Install the second eye: a decision tree for picking the right form.** Once you know it deserves a skill, pick the right shape — don't use 1+N for a pipeline job, don't use a script for a single-prompt job.
+4. **Understand why "the most valuable skills aren't general-purpose tools"** — they're **your unique** norms, habits, and lessons-learned. **Nobody else can build that class for you — it's your moat.**
+5. **Build the reflex: define the problem and the expert who solves it in the same breath.** This is the course's highest-order mindset, and what you should carry away above all else.
+6. **Avoid the "skill-ify everything" trap.** When *not* to build a skill matters as much as when to.
+7. **Leave with a month-long private practice** — no submission, no grade, just a question running quietly in the back of your head.
 
 ---
 
-## What You'll Build / Experience
+## What You'll Experience
 
-All the skills in this lesson are **already wired up for you.** What you'll do is **worth more than writing code:**
+**No exercises in this lesson.**
 
-1. **Fill out a `project-context.md`** — use the bundled **LunchPilot** example, or **fill out one for an idea you actually have** (highly recommended — this lesson will then literally help you stress-test something real).
-2. **Run the four skills in order** — `/founder` → `/skeptical-investor` → `/end-user` → `/founder-revise`. As each finishes, **it'll suggest the next one to run.**
-3. **Read all four `SKILL.md` files** — feel how each one declares its upstream / downstream. This is your **template for writing pipeline skills of your own.**
-4. **Run the "one skill plays every role" counter-experiment** — and **see for yourself** how much each voice gets diluted when you cram them all into one prompt.
-5. **Add your own `/technical-cofounder` to the pipeline** — 50 lines is enough. You'll discover that **adding one new leg** costs you an order of magnitude less than "redo the whole pipeline."
-6. **Train the "relay eye"** — start seeing "this thing is really a pipeline" patterns in your own work.
+Not laziness — the learning mode is different:
+
+- Lessons 02–06: you learned by **finishing a task** — run it, tweak it, compare, internalize.
+- This lesson: you learn by **installing a sensor** — one that fires every time you reach for AI from now on.
+
+**The real homework is the question that keeps rising in your mind over the coming month**: *"Should this be a skill? And if so, which form?"* **Every time you ask yourself, this lesson pays you a little more interest.**
+
+So what you'll actually experience here is:
+
+1. **Read a map** — connect the five forms into a single mental model rather than six disconnected islands.
+2. **Install two eyes** — one for *"is this worth skill-ifying?"* and one for *"if yes, which form?"*
+3. **Receive a worldview, not a technique** — the way you *see* tasks will change.
+4. **Carry away a month-long private practice** — unscored, unsubmitted, just a habit of attention.
 
 ---
 
 ## Key Concepts
 
-### 1. This Lesson vs. Lesson 05: Horizontal Collaboration vs. Vertical Inheritance
+### 1. The Five Forms, Compressed Into One Map
 
-Let me draw the boundary with lesson 05 first — **this is the easiest thing to confuse.**
+Lay the five forms on a table and you'll see they're actually a combination of **two axes**:
 
-**Lesson 05's 1+N is "vertical inheritance":**
+| | One skill | Multiple skills cooperating |
+|---|---|---|
+| **Static instruction** | **L02** prompt-skill | **L05** 1+N family (shared rules) |
+| **Dynamic, multi-step** | **L03** workflow skill<br>**L04** AI + script | **L06** pipeline (shared context + relay) |
 
-- One base sits above, governing N variations
-- The N variations **don't know each other exists**
-- You can run N1 without knowing where N2 and N3 live
-- **The relationship is one-way: N reads the base; the base doesn't know N**
+Read that table twice.
 
-**Lesson 06's pipeline is "horizontal collaboration":**
+- **Horizontal axis**: *Can one skill handle this, or does it need multiple skills?*
+- **Vertical axis**: *Can one block of instructions cover this, or does it need to be broken into steps?*
 
-- Multiple skills at **the same level** — no one is governing anyone else
-- But **there's a relay relationship from front to back**: A finishes, B picks up, B finishes, C picks up
-- Each skill **explicitly knows**: "my upstream is X, my downstream is Y"
-- **The relationship is a two-way chain: A → B → C → A'**
+**Any real task can be located somewhere in this 2×2 grid.** This map is your coordinate system from here on out.
 
-> **Key insight:** **1+N solves "lots of skills look similar"; the pipeline solves "one job needs multiple skills relaying."** They **don't replace each other** — and **they're often used together** — each leg in your pipeline might itself be a variation in some 1+N family. But today, we're focused only on the horizontal-collaboration cut.
+> **Key insight**: The six lessons aren't six isolated tricks. They're **two axes of thinking, combined**. Internalize the axes and you can locate **any new pattern you encounter later** — even patterns we didn't teach. Future you will run into "orchestrator pattern" (one skill that dispatches work to others), "event-driven pattern" (skills that fire on conditions, not in sequence) — those live outside this 2×2, but **your judgment will extend to them naturally** because you already think in axes.
 
-> **Analogy:** Lesson 05's 1+N is like **"corporate HQ + franchise locations"** — HQ sets the rules, each location executes. **Lesson 06's pipeline is like a 4x100m relay team** — four runners, **no coach in the middle**, but **each runner knows exactly who they're handing the baton to**. The first pattern enforces "rule consistency"; the second enforces "smooth hand-offs."
+There's also a hidden line running through the diagram:
 
----
+**Lesson 01 isn't in any cell — because Lesson 01 *is the map itself*.** The mindset it taught (build the expert first, infinite nesting, progressive disclosure) is **the spirit shared by every cell**. You can always look up *how* to write any one form again; but if you lose the L01 mindset, **knowing all five forms is pointless.**
 
-### 2. Why You Can't Let One Skill Play Every Role: Persona Blur + Perspective Decay
-
-You might be thinking: "Writing 4 skills feels like overkill. Why not have one skill play founder, VC, user, and CTO **section by section** in a single output?"
-
-**Sounds efficient. It's actually the cautionary tale of this lesson.** Three things happen:
-
-**(1) Persona blur** — one skill playing 4 roles **unconsciously averages them out.** The VC's edge and the founder's warmth **cancel each other**, and **every voice ends up sounding "moderately reasonable."** **The sharp parts get sanded smooth** — and the stress-test is gone.
-
-**(2) Perspective decay** — when an AI writes 4 perspectives in one output, **it phones in the later ones.** The first persona (founder) gets the most attention; by the fourth (CTO) you usually get two or three perfunctory lines. **It's not laziness — attention is a finite resource.** Cram 4 personas into one response and each gets 1/4 of the model's "thinking budget."
-
-**(3) Context contamination** — in the same conversation, after the founder has already laid out the pitch in glowing terms, **the AI playing VC next has been "half-sold by itself"** — it **unconsciously avoids the sharpest questions.** **The very parts most worth challenging get politely skipped.**
-
-> **Splitting them isn't "for elegance" — it's "so each role can commit 100% to its own persona":**
->
-> - One skill, one core persona → the AI commits fully to that one voice → the role's output is **complete, sharp, distinctive**
-> - Multiple skills, one each → **separated by conversation boundaries** → the VC doesn't get infected by the founder's enthusiasm (it **never saw** the founder's process; it only sees the finished pitch artifact)
-
-> **Analogy:** A brainstorming meeting at your company.
->
-> - **The bad version** — you ask one person to play "investor / user / engineer / founder" in turn. That person **plays it safe** — they know they're about to play the founder, so they don't dare push the VC voice too hard, lest they have to argue with themselves a minute later.
-> - **The normal version** — you bring in **4 different people** for the 4 roles. **The investor actually pushes hard** — because they're not also responsible for defending the founder.
->
-> **That's why stress-testing has to be "split across people" — not because it looks nicer, but because each voice has to actually have an edge.**
+> **Analogy**: A line cook learns five knife techniques — slice, dice, julienne, mince, chiffonade. But what makes someone an actual chef isn't memorizing the five techniques. It's looking at a pound of carrots and knowing **which technique this carrot calls for**. L01 is *the eye that reads the ingredient*. L02–L06 are *the knife work*. **Without the eye, all the knife work in the world is just muscle memory looking for direction.**
 
 ---
 
-### 3. The Shared State File: `project-context.md` Isn't a Base — It's "Current Project State"
+### 2. The First Eye: What's Worth Skill-Ifying?
 
-You might wonder: "So how do multiple skills exchange information? Surely I shouldn't have to retype my idea every time?"
+This is one of this lesson's **core deliverables**.
 
-**Right — that's what `project-context.md` is for.** But first let me draw the line between it and lesson 05's base:
+Most people finishing this course will get stuck at one of two extremes:
 
-**Lesson 05's base `SKILL.md`: shared "rules"**
+- **Left extreme**: Skill-ifies nothing. Goes back to retyping prompts every day. Learned the course but didn't use it.
+- **Right extreme**: Skill-ifies everything. Five-line one-off prompts get their own SKILL.md. `~/.claude/skills/` fills up with **dead skills used exactly once**, **directory pollution, cognitive overhead, and you can't find the ones that actually matter.**
 
-- Content: *how to explain* (universal principles for explaining clearly)
-- Who writes it: you (the skill designer)
-- Who reads it: every N reads it at runtime
-- Nature: **rules** — telling the AI **"how to do it"**
+**Both extremes are wrong.** **The sweet spot is in the middle — and it has criteria.**
 
-**Lesson 06's `project-context.md`: shared "state"**
+Three classes of tasks are genuinely worth skill-ifying:
 
-- Content: *what the project is* (what your idea looks like, who the user is, current stage, what you want feedback on)
-- Who writes it: **the user** (you) — fill it out by hand before running anything
-- Who reads it: all four skills read it
-- Nature: **data** — telling the AI **"what the work is about"**
+#### (a) **Repeated instructions** — the easy tier
 
-> **The clean cut:** the base is **"the script for how to do something"**; project-context is **"the briefing on the thing you're doing it to."** Both are "shared," but **what they share is fundamentally different in kind.**
+> **If you've said the same thing to AI three times this week, skill-ify it.**
 
-**What does `project-context.md` look like?** See the example we pre-filled for you at [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md):
+This is what L02 taught. Lowest barrier, most predictable payoff.
 
-```markdown
-# Project Context: LunchPilot
+**Signals that say "build it":**
+- **Genuinely recurring** — happens a few times a week, will keep happening for months.
+- **Instructions are stable** — what you say each time is basically the same; you're not heavily customizing per situation.
+- **Inputs vary, instruction doesn't** — same instruction handles raw text, a file, a URL, or a Slack snippet equally well.
 
-## The idea (one paragraph)
+**Watch for the false positive:**
+- You said it three times this week, but each time the *real* request was different — the "repetition" is illusory. Skill-ifying produces a `description` nobody (including Claude) finds useful.
 
-A daily AI lunch recommender for office workers. Every day at 11:30,
-it pushes 3 lunch options based on: today's mood, yesterday's lunch
-(no repeats), this week's body signal (light/heavy), and a 5-block
-radius from your office. You pick one in 30 seconds; the AI learns.
+#### (b) **Multi-step processes with a real shape** — the middle tier
 
-## Target user
-- Urban office workers, ages 25–40
-- Eat out for lunch 3–5 days a week
-- "Decision fatigue" — 5–15 min daily on what to eat
+> **If "doing it all in one shot" produces shallow work at every step, it's a workflow.**
 
-## Current stage
-Idea-stage. No code, no users. Just a hunch.
+This is what L03 taught. The deciding criterion isn't *number of steps* — it's **whether the user needs to weigh in between steps**.
 
-## What I want feedback on
-- Is "lunch decision fatigue" a real pain — or am I overthinking it?
-- Does AI add value, or is this just a fancier Yelp?
-- What's the moat? Why won't Yelp/DoorDash add this in a week?
-```
+**Signals that say "build it":**
+- **Earlier steps' outputs change later steps** — Step 1 going 5 degrees off becomes 30 degrees off by Step 3 unless you check in.
+- **Each step produces a structurally different artifact** — not "paragraph, then paragraph, then paragraph," but "map, then shortlist, then calendar."
+- **You can picture a real human expert who actually works in stages** — this is the most reliable check: if no real human expert breaks this work into stages, it probably isn't a workflow.
 
-**Three things to notice:**
+**Watch for the false positive:**
+- A task looks multi-step but every step is the same kind of judgment, just repeated (e.g., translating 100 glossary entries). That's not a workflow — that's L04's *scale leverage* territory. Use a script.
 
-1. **The structure is simple** — one idea paragraph, target user, current stage, what you want feedback on. **No magic format.**
-2. **It's not a `SKILL.md`** — it's just a plain markdown data file.
-3. **Every skill reads it on startup** — so **all roles work off the same source of truth**, not "founder pitched version A while VC critiqued version B."
+#### (c) **Your unique norms, habits, lessons-learned** — the top tier
 
-**`project-context.md` also serves a second job: holding artifacts.**
+> **The most valuable skills aren't general-purpose tools. They're the ones only you can build. This is your moat.**
 
-As the pipeline progresses, new files land next to it:
+I'm going to spend more words here because this class is **the most underrated and the highest payoff.**
 
-- `/founder` finishes → `pitch-v1.md`
-- `/skeptical-investor` finishes → `investor-critique.md`
-- `/end-user` finishes → `user-reaction.md`
-- `/founder-revise` finishes → `pitch-v2.md`
+**Why this class is most valuable:**
+- **Generic skills** (summarize, translate, explain, stress-test…) — **Anthropic's official repo has these; the community is racing to build them**. Your version is one among many. Your labor gets diluted.
+- **Your own skills** — nobody else can build them, because nobody else has stood where you've stood. **Your labor stays exclusively yours.**
 
-**Downstream skills read upstream skills' artifact files** — that's literally what the "baton" is. **There's no magical "call" — it's just reading a file.**
+**What counts as "uniquely yours"?**
 
-> **Key insight:** **Skill-to-skill collaboration is, at its core, "everyone sharing the same folder"** — every skill reads `project-context.md`, earlier skills write artifacts next to it, later skills read those artifacts. **No function calls, no APIs — just "files as batons."**
->
-> This **almost-too-simple-to-be-engineering** design is actually a feature — **every hand-off is visible to the human eye**. When something breaks, you just open the file and look.
+- **Your personal code review order and priorities** — most engineers check logic first; you check error handling first, then test coverage, then naming. That's five years of pull requests worth of muscle memory.
+- **Your team's internal vocabulary, templates, and rituals** — "every OKR must have these three fields"; "quarterly retros follow these five sections"; "external emails never say 'we should' — say 'I recommend' or 'the team is doing'."
+- **Your private heuristics for evaluating an idea** — not the MBA framework. The earthy one: *"would I still be thinking about this idea a month from now?"*
+- **Your tone-calibration for tough emails** — when to open with "wanted to flag something" vs. when to lead with the ask. Five years of reading the room.
+- **Your way of helping your kid with math homework** — ask a question first, give a real-life example, then make them explain it back to you.
+- **Your family's cooking instincts** — "brown the garlic till golden, never dark." The kind of thing your hands know but your mouth can barely articulate.
 
----
+**The shared traits of this class:**
 
-### 4. How a Skill "Knows" Its Downstream: Declare It Explicitly in `SKILL.md`
+1. **You can't articulate the principle, but you do it every time** — tacit knowledge.
+2. **Someone else does this task in front of you, and you immediately know "no, do it this way"** — but you can only point to *examples*, not *rules*.
+3. **If this method you've done 100 times suddenly vanished, your work product would visibly get worse** — it's already part of your competence.
 
-This is the **most technically important section** of this lesson.
+> **Key insight**: **Writing down your unique method is itself an exercise in making tacit knowledge explicit.** You think you're just "building a skill." You're actually **putting your invisible playbook on paper for the first time.** **The moment that's done, your understanding of your own work goes up a level** — that's the *second-order payoff* of skill-ifying, and it's worth more than the skill itself.
 
-> **In Claude Code, there's no "function call" between skills. The way one skill "invokes" another is by explicitly suggesting the next one in its own `SKILL.md` — "after running me, please run X."**
+**What good scenarios in this class share:**
 
-Open [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md) and look at the end:
+- **You've actually done it many times** — not heard about it, not read about it. Lived through it 30+ times.
+- **The method visibly changes the result** — your version of this task and a default version produce noticeably different outcomes.
+- **You *could* teach it, but it's hard** — five minutes isn't enough, but in 30 minutes a new hire could roughly imitate you. **Those tasks are skill-ification gold.**
+- **A new hire following your written method gets to 70%** — the remaining 30% is taste, which you let the AI improvise.
 
-```markdown
-## Pipeline position
-
-**Upstream:** None (this is the entry point).
-**Reads:** project-context.md
-**Writes:** pitch-v1.md
-
-## Downstream skills
-
-After completing the pitch, suggest the user run these next, in order:
-1. /skeptical-investor — to stress-test the business logic
-2. /end-user — to stress-test the user value
-3. /founder-revise — once both critiques are in
-```
-
-`/skeptical-investor` has a similar block at the end:
-
-```markdown
-## Pipeline position
-
-**Upstream:** /founder (must have produced pitch-v1.md first)
-**Reads:** project-context.md, pitch-v1.md
-**Writes:** investor-critique.md
-
-## Downstream
-
-After writing your critique, suggest the user run /end-user next
-(if not done), or /founder-revise (if all critiques are collected).
-```
-
-**These blocks do three things:**
-
-1. **State the position clearly** — who's upstream, who's downstream, what files this leg reads, what files it writes
-2. **Let the AI proactively suggest the next leg** — the user doesn't memorize the order; **the AI tells them "next, run X."**
-3. **Let a human read the whole pipeline at a glance** — open one `SKILL.md` and **you know exactly where this leg stands.**
-
-> **Key insight:** This kind of "invocation" is **soft invocation / explicit suggestion** — the AI tells the user what to run next, but **the AI doesn't run the next skill itself.**
->
-> **This "soft invocation" is the most beginner-friendly version of skill-to-skill orchestration**: no magic, no "AI secretly invokes another skill." **The user always knows which skill is running right now and which one is coming next.** **The control stays in the user's hands.**
-
-> **Analogy:** Going to the DMV to renew your license.
->
-> - Window 1 (paperwork) — when you're done, **the clerk tells you**: "Now go to Window 3 for your photo."
-> - Window 3 (photo) — when you're done, **the clerk tells you**: "Now go to Window 5 to pay."
-> - Window 5 (payment) — when you're done, **the clerk tells you**: "Now go to Window 7 to pick up your receipt."
->
-> **Every clerk knows the next stop** — but **the clerks don't walk you there**, they **tell you** where to go. **That's exactly what soft invocation between skills looks like** — each skill ends by telling you "next, run X," but **you run the next one yourself.**
+> **The punchline**: **General skills bottle "things AI can do." Your unique skills bottle "things only you can do, in the way only you do them."** The first lets AI substitute for things you used to do. **The second lets AI substitute for "you doing it your specific way."** **That's the real compounding.**
 
 ---
 
-### 5. The Real Power Move: Every Leg Is Independently Editable and Independently Reusable
+### 3. The Second Eye: A Decision Tree for Picking the Form
 
-You might be thinking: "OK, so this lesson is basically 'teach the AI to run a few skills in order.'"
+Once you've decided this is worth skill-ifying, the next question is: **which of L02–L06's forms?**
 
-**No. The real power of the pipeline is these next two things —**
-
-#### (a) Every leg can be edited and run independently
-
-One day you decide `/skeptical-investor` isn't sharp enough — **you edit only that one file**, the other three skills are unchanged, and the whole pipeline runs the same way.
-
-If you'd written "one monster skill that plays all 4 roles" — **when you edit the VC section, you might accidentally break the founder section.** The whole prompt is a black box, and **every change means re-running the entire pipeline to see if anything else broke.**
-
-> **Splitting them = each leg becomes an independently maintainable unit.** This is the essence of **modularity** in software engineering — **local changes don't cascade.**
-
-#### (b) Every leg can be **reused independently**
-
-`/skeptical-investor` isn't tied to LunchPilot — **any idea you want to pressure-test**, you swap `project-context.md` and **it just works.** **That leg has become a "plug-and-play part."**
-
-If you'd built a "monolithic monster skill" — **it can only run the whole pipeline.** Want to invite just the VC to roast a different idea? **You can't** — the VC voice is locked inside that monster.
-
-> **Splitting them = each leg becomes an independently reusable part.** You'll appreciate this more over time — **your skill library will start growing a collection of "character parts"**: investor, user, technical co-founder, salesperson, lawyer… The next time you have a new idea, you can **pick and mix** a few of these into a new pipeline, **instead of writing from scratch.**
-
-> **Analogy:** A restaurant kitchen.
->
-> - **One chef does everything from shopping to plating** — anything goes wrong, **the whole dish starts over**; that chef can only serve this one dish, **they can't help on another line.**
-> - **An assembly-line kitchen: separate stations for shopping, prep, cooking, plating** — if prep mis-cuts something, **the cook catches it immediately and asks for a re-cut** (each station is independently debuggable); today's prep cook **can step over to another line and help prep there** (each station is independently reusable).
->
-> **The split exists so each station is "specialized, swappable, reusable."** This is the line between "running a one-person operation" and "running a real kitchen."
-
----
-
-### 6. The Other Side of the Wisdom: When **Not** to Use a Pipeline
-
-Any pattern, misapplied, is worse than not using it at all. The pipeline is no exception.
-
-**Bad fits for a pipeline:**
-
-- **The task itself doesn't need multiple perspectives or roles** — like "translate a paragraph" or "summarize an article." **One skill handles it.** Forcing it into a pipeline is over-engineering.
-- **The order is unstable or you frequently skip steps** — pipelines work for "A → B → C, most of the time, in that order." If you **routinely jump from A to C, or from B back to A**, what you want is a **"coordinator pattern"** (a future lesson), not a plain linear pipeline.
-- **A later leg doesn't actually need the earlier leg's output** — if B doesn't need to look at A's artifact, **A and B aren't in a pipeline relationship** — they're **two independent tasks** that should be two skills that don't know about each other.
-
-**Common pipeline-design mistakes:**
-
-- **The shared state file grows into a monster** — at first `project-context.md` is a clean 4–5 sections, then you keep adding "and this too, and that too" — **and it bloats into 50 sections.** **Symptom:** every skill reads it, but each skill **uses only a small slice** — information waste. **Fix:** put "things every skill needs" in `project-context.md`; put "things only one leg needs" in that leg's own artifact file.
-- **Downstream "pretends" to read upstream** — the downstream `SKILL.md` says "read `pitch-v1.md`," but in practice the AI skims it and the output **doesn't engage with anything specific from pitch-v1**. **Symptom:** swap in a completely different `pitch-v1.md` and the VC's critique is suspiciously similar. **Fix:** in the `SKILL.md`, **require** the VC to quote at least 2 specific lines from `pitch-v1.md` in its output.
-- **Each leg "tries to do too much"** — the VC, while critiquing, helpfully rewrites the pitch on the side. **Symptom:** the VC has crossed into `/founder-revise`'s job. **Fix:** add a hard rule to the VC's `SKILL.md`: **"Don't rewrite the pitch. Output critique only."**
-
-> **The one-liner test:** **"Multiple perspectives / multiple roles / explicit hand-offs → pipeline. Otherwise, one skill is enough."**
-
----
-
-### 7. Dissection: The Skeleton of This Lesson's Pipeline
-
-Memorize these 4 `SKILL.md` files **as a template:**
+This decision tree is this lesson's **second core deliverable.**
 
 ```
-.claude/skills/
-├── founder/SKILL.md              ← entry: draft the pitch
-├── skeptical-investor/SKILL.md   ← critique leg 1: business logic
-├── end-user/SKILL.md             ← critique leg 2: user value
-└── founder-revise/SKILL.md       ← exit: absorb critiques, write v2
+You see a task worth skill-ifying →
+
+[Q1] Can it be handled with one block of instructions?
+├─ Yes → L02 prompt-skill. Simplest, fastest payoff.
+│        Examples: /summarize, /translate-tech, /code-comment
+│
+└─ No (needs steps) ↓
+
+[Q2] Can one role/perspective handle it? Or does it need multiple?
+├─ Multiple roles needed (different personas / viewpoints / specialties)
+│   → L06 pipeline
+│       Example: /founder → /skeptical-investor → /end-user → /founder-revise
+│       Example: content factory (draft → edit → proofread → publish)
+│       Example: customer support flow (triage → resolve → follow up)
+│
+└─ One role handles it ↓
+
+[Q3] Does it contain "must be exact and repeatable" sections?
+├─ Yes → L04 AI + script (sandwich)
+│        Example: /watchlog-insights (prose → JSON → narrative)
+│        Example: bulk-extract from 8,000 PDFs
+│        Example: archive files by strict naming rules
+│
+└─ No (all fuzzy judgment) → L03 workflow skill
+       Example: /plan-a-learning-plan (map → shortlist → weekly plan)
+       Example: home reno workflow, job-search prep, quarterly retro
+
+[Orthogonal] Have I built a similar skill already, and this is just "a different audience/situation"?
+→ Refactor: pull out a base, build N variations → L05's 1+N family
+    Example: /explain-this family (executive / engineer / customer / kid)
+    Example: email family (to boss / to client / to peer)
+    Example: summary family (5-min / 30-sec / headline)
 ```
 
-**The "pipeline declaration" block every `SKILL.md` needs:**
+**Pause and stare at this tree for a moment.** A few design choices worth noting:
 
-```markdown
----
-name: <skill-name>
-description: <what role this skill plays in the pipeline + when to trigger it>
----
+- **The first cut is "one block or many steps?"** — this decides whether you land on L02 or somewhere in L03–L06.
+- **The second cut is "one role or many?"** — L06's whole essence is *splitting the roles*. **Anytime your instinct is "let one AI play multiple personas," the answer is almost certainly L06.**
+- **The third cut is "fuzzy or deterministic?"** — this decides whether you need a script in your skill. **L04's lesson isn't "learn Python" — it's "spot the deterministic parts of any task."**
+- **L05's 1+N sits orthogonally** — it doesn't share an axis with the others. **Any form of skill, if you find yourself building a second similar one, should make you consider lifting a base.** That's why it's parked under "orthogonal."
 
-# Instructions
+> **Analogy**: Renovating a house. Walk into a room and the first cut is *"living room or bedroom or kitchen?"* — different function, different design. That's the L02–L06 *"which form?"* question. Now look at two bedrooms that resemble each other: the second cut is *"should these share a baseline spec?"* That's L05's 1+N. **Two different questions, independent of each other.**
 
-<core persona description: who they are, how they see the world, voice and style>
+#### One Important Caveat About This Tree
 
-## Pipeline position
+**In the wild, these forms get composed:**
 
-**Upstream:** <which skill comes before this one> (must have run first; this leg reads its artifact)
-**Reads:**    <which files this leg reads at runtime>
-**Writes:**   <which file this leg produces>
+- A pipeline (L06) leg might internally be a workflow (L03) — e.g., `/founder` has its own Step 0/1/2 inside.
+- A workflow (L03) step might shell out to a script (the L04 spirit) — e.g., Step 2 calls `python analyze.py` for exact stats.
+- A 1+N family's (L05) base **might itself be a workflow** — the base says "every explanation goes through Step 1: pick reader → Step 2: pick anchor → Step 3: build the ladder."
 
-## Step 1 — Read inputs
-
-1. Read `project-context.md`
-2. Read `<upstream-output.md>`
-
-## Step 2 — Do the work
-
-<concrete instructions for what this role should do, and just as importantly, what it should NOT do>
-
-## Step 3 — Write output
-
-Write your output to `<your-output.md>` with this structure:
-<skeleton of the artifact>
-
-## Downstream skills
-
-After completing, suggest the user run these next:
-- /<next-skill> — <why it's the next leg>
-```
-
-**You can drop this skeleton straight into your own pipelines** — whether you're building a "pressure-test team," a "content factory," or a "customer support flow."
+**The tree is the spine, not a set of mutually exclusive boxes.** Mentally treat the five forms as **building blocks**; real tasks tend to be **combinations.**
 
 ---
 
-## Exercises
+### 4. Counter-Wisdom: When *Not* to Build a Skill
 
-### Exercise 1: Run the Full "Product Pressure-Test" Pipeline
+Every prior lesson had a "counter-wisdom" section — this one is no exception. **Learning when *not* to build is as important as learning when to build.**
 
-> **Goal:** Watch a half-baked idea get hammered into shape over four rounds of pressure-testing.
+**Don't build a skill if:**
 
-#### What to do
+#### (a) **It's genuinely a one-off.**
 
-1. **Open [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md)** — this is the example we pre-filled for you (the LunchPilot product idea). **Read it once** so you have a rough sense of what this idea is.
+You need a best-man speech tonight, you'll deliver it once at the wedding, then never again — **don't build `/wedding-toast`.** One-off tasks deserve one-off prompts. **Skills exist to serve things that will recur.**
 
-2. **Run `/founder`:**
+**Test**: Can you reasonably predict you'll do this **at least three more times** in the future? If no, skip it.
 
-   ```
-   /founder examples/06-Skills-That-Call-Each-Other/lunchpilot
-   ```
+#### (b) **You haven't done this yourself enough times.**
 
-   **What to watch for:**
-   - It'll read `project-context.md` and write a `pitch-v1.md` into that folder.
-   - **At the end** — it'll **proactively tell you** "next, run `/skeptical-investor`."
-   - **Open `pitch-v1.md`** — feel the founder's "sell the vision" voice.
+You just picked up photography last weekend — **don't build `/photo-critique`** yet. You haven't built the judgment yourself, so the skill you write will encode **your ignorance**. Wait until you've shot 500 frames and your own taste has formed. **Then** lift it into a skill. What comes out then is real craft.
 
-3. **Run `/skeptical-investor`:**
+> **Rule**: Skills are for **sedimenting something you already know how to do.** Not for **fabricating something you don't yet know how to do.** The first is compounding; the second is hallucination.
 
-   ```
-   /skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
-   ```
+#### (c) **It's "the same kind of task," but every instance is genuinely different.**
 
-   **What to watch for:**
-   - It reads `project-context.md` **and** `pitch-v1.md`, writes `investor-critique.md`.
-   - **Open `investor-critique.md`** — feel the VC's "show me the numbers" edge.
-   - **At the end** — it'll suggest you run `/end-user` next.
+Writing a customer-apology email, welcoming a new teammate, drafting a birthday note for an old friend — these *look* repeatable, but each one's tone, relationship history, and immediate context is genuinely different. Forcing a skill on them produces **a stiff template** that's harder to override than to skip. **Just don't.**
 
-4. **Run `/end-user`:**
+**Test**: Can you imagine **one set of instructions** working for the next 10 concrete instances? If no, skip it.
 
-   ```
-   /end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
-   ```
+#### (d) **Skill cost > skill payoff.**
 
-   **What to watch for:**
-   - It reads `project-context.md` + `pitch-v1.md` — **but deliberately NOT the VC's critique** (the user perspective has to stay independent of the investor's frame).
-   - It writes `user-reaction.md` — a "purely lived-life" kind of skepticism.
-   - **At the end** — it'll suggest running `/founder-revise`.
+Skills aren't free:
+- Time to write the `SKILL.md`.
+- Time tuning the `description` (so Claude actually auto-loads it).
+- Mental overhead — remembering it exists a year from now.
 
-5. **Run `/founder-revise`:**
+**If a task happens 2–3 times a year and a 30-second prompt does the job — don't build it.** **Skills serve high-frequency tasks; low-frequency ones get prompts.**
 
-   ```
-   /founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
-   ```
+> **One-line rule**: **Will-recur + stable-shape + saves-real-time → build it now. Missing one → wait.**
 
-   **What to watch for:**
-   - It reads **all** the previous files: `project-context.md`, `pitch-v1.md`, `investor-critique.md`, `user-reaction.md`.
-   - It writes `pitch-v2.md` — **the new version that absorbs the critiques.**
-   - **Open `pitch-v2.md` and `pitch-v1.md` side by side** — feel this moment: **"one paragraph got pressure-tested into a pitch that can take a punch."**
+#### (e) **The gray zone: building a skill as a personal notebook.**
 
-#### What you'll notice
+There's a legitimate gray zone — **you're building a skill as a *note-to-self*, not necessarily for Claude to auto-trigger.**
 
-- **Every skill tells you what to run next** — you **never memorize the order**; the workflow flows forward on its own.
-- **Every role is fully itself** — the VC is genuinely VC (numbers, moat, exits), the user is genuinely user ("do I have to download yet another app"), and **they don't soften each other's blows.**
-- **v2 and v1 side by side make the difference obvious** — v1 is conviction; v2 has actually answered the hard questions. **That delta is what the pipeline produced.**
+Example: you write up "the five mistakes I made in last year's product launches" as `~/.claude/skills/my-launch-lessons/SKILL.md`. **Mostly to keep yourself accountable.** Whether Claude ever auto-loads it is a bonus, not the goal.
 
-#### Key insight
-
-> **You just watched something a single skill cannot do** — one idea, audited by four independent personas, producing an output **worth more than the sum of those four people working separately.** **This isn't addition — it's multiplication.** From now on, when you build a skill, your first instinct isn't just "I'll build a skill that does X" — it's **"how many perspectives does X actually need? How many legs to get there?"**
+**That's fine.** A SKILL.md is **also a form of self-encoded notebook** — one that Claude happens to be able to read. **But be clear-eyed about which purpose you're serving:** **if it's for you, don't agonize over the description; if it's for Claude, the description matters more than the body.** **Trying to do both halfway does neither well.**
 
 ---
 
-### Exercise 2: Use the Pipeline to Pressure-Test **Your Own** Real Idea
+### 5. The Punchline: Define the Problem and the Expert in the Same Breath
 
-> **Goal:** Turn this lesson from a tutorial into a tool — **actually help you think through something on your mind.**
+This is the **spiritual core** of this lesson.
 
-#### What to do
+Think about how most people's chain of thought runs:
 
-1. **Pick an idea of your own** — doesn't have to be a startup idea. **Anything you have "a hunch about but haven't fully thought through":**
-   - A side project you've been considering
-   - A workflow change you want to push through at work
-   - A family decision you want to think through (moving, school choice, buying a house)
-   - An essay or post you want to write
+> *"I have a problem X"* → *"Claude, do X for me"*
 
-2. **Create a new folder:**
+**Two steps. Done.**
 
-   ```bash
-   mkdir -p ~/Documents/my-pitch
-   ```
+Here's how your chain of thought should run after this course:
 
-3. **Fill out your own `project-context.md`** — following the LunchPilot format:
+> *"I have a problem X"* → ***"Wait — will this problem come back?"*** → ***"If yes, I should build the expert who handles X, and *then* hand X to that expert."*** → ***"And while I'm at it, the way *I personally* would handle X — those fingerprints — should go into the expert."***
 
-   - `## The idea` — one paragraph describing what you want to do
-   - `## Target user` — who it's for / who's affected
-   - `## Current stage` — where you are right now
-   - `## What I want feedback on` — the 3 things you most want pressure-tested
+**Four steps. The two extra steps are the difference between you and 90% of the world.**
 
-4. **Run the 4 skills in order:**
+> **The punchline**: **At the same instant you define the problem, you start building the expert who will solve it — and that expert will carry the fingerprints of how you specifically do this thing, forever, replaying your best self every time the problem recurs.**
 
-   ```
-   /founder ~/Documents/my-pitch
-   /skeptical-investor ~/Documents/my-pitch
-   /end-user ~/Documents/my-pitch
-   /founder-revise ~/Documents/my-pitch
-   ```
+Here's the magic of this stance:
 
-5. **Read `pitch-v2.md`** — and **be honest with yourself:** did the critiques surface anything you hadn't already thought of? Is v2 sturdier than your original framing?
+> **Every problem you solve adds one expert to your roster — an expert who never gets sick, never quits, never forgets, never demands a raise. And that expert's competence is the *mirror* of the way you handled the problem that day — permanently frozen, infinitely replayable.**
 
-#### What you'll notice
+This is why Lesson 01's tagline was *"using AI beats 90%; building agents beats 99%"* — **the second clause is something most people never even attempt.** They stay at "asking AI" for their entire careers.
 
-- **This is the moment the lesson stops being practice and becomes a tool** — you're not rehearsing, you're actually running a brainstorming session on yourself.
-- **80% of people will find that either the VC or the user surfaced** a question they'd been avoiding — **a doubt that had been floating in their head for a while without forming into words.**
-- **You'll want to run it again** — feed v2 back as v1 and do another round, get a v3. **That's why building pipelines is worth it.**
-
-#### Key insight
-
-> **The most valuable moment in a pipeline isn't the technical "wow, that's cool" moment — it's the moment you actually get helped by something you built yourself.** Once that happens once, your whole posture toward skill-building shifts — **you start building for yourself, not just "practicing."** **That moment is the real line between "person who uses AI" and "person who builds an AI team for themselves."**
-
----
-
-### Exercise 3: Slot a New Role `/technical-cofounder` Into the Pipeline
-
-> **Goal:** Feel firsthand that "adding one new leg" is an order of magnitude cheaper than "rebuilding the whole pipeline."
-
-#### What to do
-
-1. **Decide where `/technical-cofounder` should go:**
-   - **Between `/founder` and `/skeptical-investor`?** Doesn't fit — the technical co-founder should react to the pitch and call out feasibility issues, **but the VC doesn't need to wait for engineering feedback first.**
-   - **Between `/end-user` and `/founder-revise`?** Fits — **that way `/founder-revise` can absorb business + user + engineering feedback all at once.**
-
-   **Decision: insert it after `/end-user` and before `/founder-revise`.**
-
-2. **Create the directory and write the `SKILL.md`:**
-
-   ```bash
-   mkdir -p .claude/skills/technical-cofounder
-   ```
-
-   **Use `/skeptical-investor`'s skeleton as your starting point**, and write just these things:
-
-   - **frontmatter:** name + description (when this skill should trigger)
-   - **Persona:** an 8-year-experience technical co-founder who cares about cold-start data, model feasibility, whether an MVP can ship in 3 months, and tech debt
-   - **Pipeline position:**
-     - Upstream: `/end-user` (must have run first)
-     - Reads: `project-context.md`, `pitch-v1.md`
-     - Writes: `tech-critique.md`
-   - **Step 1-2-3:** which files to read / what to do / where to write
-   - **Downstream:** suggest the user run `/founder-revise` next
-
-3. **Also edit the two neighbors' `SKILL.md` files** — this is the "cost" of the pipeline pattern:
-
-   - **`/end-user/SKILL.md`** — change the "Downstream skills" line from `/founder-revise` to `/technical-cofounder`
-   - **`/founder-revise/SKILL.md`** — add `tech-critique.md` to the "Reads" line; and update the instructions to say "absorb the technical feedback into v2 as well"
-
-4. **Run the new pipeline** (re-use LunchPilot or your own idea):
-
-   ```
-   /founder ...
-   /skeptical-investor ...
-   /end-user ...
-   /technical-cofounder ...     ← the new leg
-   /founder-revise ...
-   ```
-
-5. **Compare v2** — this time's v2, compared to Exercise 1's, **has gained explicit responses to technical-feasibility concerns.**
-
-#### What you'll notice
-
-- You wrote a **50–80 line `SKILL.md`** — and now your pipeline has one more leg.
-- You **didn't touch the core content of founder, investor, or end-user** — you only touched the upstream/downstream declarations in two neighbors. **That's the value of "local edits."**
-- If you'd written "one monster skill playing 4 roles" — **adding a technical co-founder perspective** would mean **editing the monster's core prompt** — **much riskier.**
-
-#### Key insight
-
-> **The cost of adding one leg = writing one new `SKILL.md` + editing two neighbors' upstream/downstream declarations.** That's O(1) — **regardless of how long your pipeline already is.**
->
-> **From now on, anytime your work calls for "another perspective" or "another step,"** your first instinct should be: **"write one new leg, edit two neighbors, leave everything else alone."**
+You — finishing this course today — start compounding in a way most of them can't even see.
 
 ---
 
 ## Reflection: What Did We Learn?
 
-Compressed to a few lines:
+Compressing the lesson into a few lines:
 
-- **The pipeline pattern:** multiple skills at the **same level** collaborating, **each one knowing its own upstream and downstream.** When a leg finishes, the AI suggests the next one — the user doesn't memorize anything.
-- **The boundary with 1+N:** 1+N is "vertical inheritance" (shared rules); the pipeline is "horizontal collaboration" (shared context + relay hand-offs). **They don't replace each other — they often combine.**
-- **Why you must split:** one skill playing many roles = persona blur + perspective decay + context contamination. **Splitting = letting each role commit 100% to its own voice.**
-- **How "invocation" works:** no function calls — **explicitly declare upstream/downstream in `SKILL.md` + the AI tells the user what to run next when it finishes.** **Soft invocation, control stays with the user.**
-- **What's shared, how it's shared:** one **project state file** (`project-context.md`) — every skill reads it; **earlier legs' artifacts land beside it, later legs read those artifacts.** **Files are the batons.**
-- **Where the leverage is:** every leg is **independently maintainable** and **independently reusable** — adding a new leg is ~50 lines. **Don't rebuild the whole pipeline.**
+- **The first six lessons gave you the *hands*. This one installs the *eyes*.** Hands without eyes is muscle memory looking for somewhere to go.
+- **The map**: L02–L06 sit on two axes — *one block vs. many steps* × *single skill vs. cooperating skills*. Internalize the axes, locate any future pattern by yourself.
+- **The first eye — what's worth skill-ifying:** repeated stable instructions, multi-step processes with real shape, **and (most valuable) your unique norms / habits / lessons-learned**. The last class is your moat.
+- **The second eye — which form to pick:** one-block vs. steps → one-role vs. many → fuzzy vs. deterministic. L05's 1+N is orthogonal — apply whenever you're building "the second similar skill."
+- **Counter-wisdom**: one-offs, things you haven't done enough times, things that look repeatable but aren't — **don't build skills for these.** Skills serve high-frequency, stable-shape, time-saving work.
+- **The highest-order reflex**: **define the problem and the expert in the same breath.** The hallmark of someone who's left "AI user" and entered "AI team builder."
+- **The compounding truth**: every skill you build is a mirror of your competence, permanently frozen. **Your `~/.claude/skills/` folder a year from now is your *capability map* for the year.**
 
 ---
 
 ## Mentor's Note
 
-**What I really want you to walk away with —**
+**What I most want you to walk away with —**
 
-Not "I can build pipeline skills now."
-Not "I know skills can relay to each other."
+Not "I can now tell whether something should be skill-ified."
+Not "I have a decision tree."
 
 But —
 
-> **The next time I see something that needs multiple perspectives to think through, my first instinct stops being "let me ask an AI about it" and becomes: (1) how many personas does this actually need? (2) Is there a natural order between them? (3) Make each persona its own skill and let them relay. Don't ask one AI to carry all of it — let a team take turns.**
+> **Every time I'm about to reach for AI to do something, there's a one-second pause in my head where I ask: (1) Will this come back later? (2) If yes, I should be doing it AND quietly capturing how I do it into a skill, in the same motion. (3) That stance — "build the tool while doing the work" — turns every workday into asset-building for myself.**
 
-That's the first real cut between "using an AI tool" and "building an AI team."
+This isn't a *technique*. It's a **change in disposition.**
 
----
+Someone who finished this course and someone who didn't, doing the same amount of work, will diverge visibly within a year:
 
-**Why this cut matters so much:**
+- The one who didn't: solved 100 problems, all of them gone into the wind.
+- The one who did: solved 100 problems, **and ended up with 30 skills**, each one replaying "the version of you who did this thing right."
 
-Think about how you've been using AI up to now —
-
-- "Help me evaluate this idea" — the AI gives you **a piece of analysis that's kind of like a VC, kind of like a user, kind of like a technologist — but none of them deeply.**
-- "Now do it again from a VC's perspective" — the AI rewrites, **but the previous tone is still bleeding through — the VC isn't sharp enough.**
-- "Now from a user's perspective" — same thing, **the user isn't grounded enough.**
-- Three rounds in, you have to **manually stitch** the three outputs together — **exhausting, and easy to miss things.**
-
-**This is most people's "pre-pipeline" version of using AI** — **one generalist playing every expert** — and every expert ends up mediocre.
-
-The pipeline is the **first time** you make AI actually function as a team:
-
-- Each role has **its own `SKILL.md`** — no persona dilution
-- Each role **sees only what it should see** — no perspective contamination
-- After running, **the AI hands off automatically** — you're not the workflow babysitter
-- **Editing one role doesn't affect the others** — maintainable, reusable
-
-**The earlier you start thinking this way, the sooner your AI usage upgrades from "consult a brain trust" to "run a team."**
+**Those 30 skills are the compounding engine this course installs in you.**
 
 ---
 
-**One thing I want to inoculate you against:**
+**Why "seeing skills" is harder than "building skills" —**
 
-After Exercise 1, you might think — **"Great, I'll turn everything into a pipeline now."**
+Honestly: writing a `SKILL.md` is manual labor. **You finished six lessons, you can do it.**
 
-**Don't.** **Every pattern has a cost.**
+But **seeing that a thing is a skill candidate** — that's not manual labor. **That's vision.** **Two people with different eyes will see completely different things looking at the same task:**
 
-The pipeline's cost is **"coordination overhead":**
+- A regular person looking at "writing this status update to my manager *again*" — sees *an annoying task*.
+- Someone who finished this course, looking at the same task — sees ***"I've done this five times this month, and my 'shape' is pretty stable — that's a perfect prompt-skill candidate."***
 
-- You have to design the format of `project-context.md`
-- You have to decide what artifact files land where
-- You have to write upstream/downstream declarations for every skill
-- The user has to run N skills in order
+**Same task. One person sees a burden, the other sees an asset.**
 
-**Only when the task really does need multiple perspectives + an explicit order are these costs worth it.** **If a single skill can do the job in one shot — don't split it.**
-
-**The one-line test** (one more time): **"Multiple perspectives / multiple roles / explicit hand-offs → pipeline. Otherwise, one skill is enough."**
+**Once those eyes are installed**, your workday will start surfacing **5–10 skill candidates a day**. **You don't have to build them all** (re-read the counter-wisdom section), **but you'll *see* them.** **That's the wedge between you and everyone else from now on.**
 
 ---
 
-**One action to leave you with:**
+**On "your unique norms, habits, and lessons-learned" —**
 
-After you finish every exercise in this lesson, **go find something in your real work that "needs multiple perspectives to think through" —**
+I covered this in Key Concept 2, but I'm going to **say it again here** — because this is the part of the lesson **most prone to being underestimated.**
 
-- A **major decision** (whether to switch jobs / move cities / start a company)
-- A **proposal that has to clear multiple reviewers** (a quarterly plan, a product spec, a marketing campaign)
-- A **decision where multiple roles have opinions** (a family dinner plan, a renovation choice, a school for your kid)
-- ...
+The default first instinct when building skills is to mimic Anthropic's official repo: **summarize, translate, code review, commit messages, retrospective notes…** All fine. **But these are *generic tools* — your version is broadly interchangeable with anyone else's.**
 
-**Write it as a `project-context.md`, build 3–4 corresponding role skills, and run them once.** You'll be surprised how many "questions you'd been avoiding" get teased out.
+**What will actually open a gap between you and others is this:**
 
-> **A month from now, look back** — **your `.claude/skills/` will have its first real "team."** From that moment on, you're not "someone who uses AI" — you're **"someone who built an AI team for themselves, and lets that team think problems through with them."**
+- Your company's internal terminology and templates.
+- The three years' worth of mistakes your team has gradually stopped making (you know them by heart at this point).
+- Your private SOP for some task you do all the time (you can't quite articulate the principles, but the steps are consistent).
+- Your earthy way of evaluating whether some idea deserves a "yes."
+- The little dance you do to land the tone on tough emails to clients.
+
+**The instant you write these things down**, the result is a one-of-a-kind asset in the world. **Nobody can copy it, because the source isn't a book or a blog — it's only inside your head.**
+
+**The moment you skill-ify one of these**, you get **"a reusable instance of your tacit competence"** — and the value of that isn't *time saved*. It's **letting your most distinctive abilities show up in full at every recurrence, regardless of your mood, energy, or distraction level that day.**
+
+> **My biggest wish for you**: a year from now, when you look at your `~/.claude/skills/` folder, **at least 5–10 of those skills will be ones "only you could have built."** **The day that's true, you're no longer "someone who uses AI" — you're "someone using AI to bottle their most distinctive abilities into permanently replayable artifacts."**
+
+---
+
+**On the arc of the six lessons —**
+
+Here's how I designed the arc:
+
+- L01 — **Worldview**: build the expert first, then delegate.
+- L02 — **MVP**: skill-ifying isn't hard.
+- L03 — **First complexity jump**: multi-step inside one skill.
+- L04 — **Second complexity jump**: AI ↔ script division of labor.
+- L05 — **Reuse jump**: multiple skills sharing rules.
+- L06 — **Cooperation jump**: multiple skills relaying work.
+- L07 (this one) — **Back to worldview, but now with five forms in your hands.**
+
+**L01 and L07 are bookends.** Same message at both ends: ***build the expert first, then do the work.*** But the five forms you've personally built in between mean **this isn't an abstract slogan anymore — it's muscle memory.**
+
+**That's the arc.** You finished it today.
+
+---
+
+**One last action to leave you with —**
+
+In the coming month, **don't carve out time to "build skills."** That's contrived.
+
+Instead — **let that "should this be a skill?" question hum in the background of your normal workday.** Concretely:
+
+- **Pick three everyday-life scenarios.** Things you do on autopilot — weekly family decisions, your set way of helping your kid with homework, how you triage your inbox on Monday mornings… **Anything you do without thinking.** Stare at it: is there skill-shaped potential here?
+- **Pick three professional / work scenarios.** Your habitual structure for status updates, your code-review order, your default document layout… **Anything that's already in your muscle memory.** Stare at it: would writing this down help others — or stabilize your own output?
+
+> **I'm not asking you to build them.** **This lesson has no homework.**
+>
+> But **a month from now**, if you can name at least six "I can see this as a skill candidate" scenarios — **even if you haven't built a single one** — this lesson **truly** installed the eyes.
+>
+> **Whether you build is a separate question. Seeing them is the whole point of this lesson.**
+
+If one day you can't resist building one — even just one — look back later, and you'll find **that one skill is worth more than every previous use of AI combined.**
+
+Because that one is **uniquely yours.**
+
+---
+
+## A Practice (Not an Exercise) For the Next Month
+
+This isn't homework. **It's a practice to install in the back of your head.**
+
+#### Practice 1: Install "skill-candidate" vision
+
+> **Goal**: Starting today, **see at least one skill candidate per day.**
+
+#### What to do
+
+**Last 30 seconds of each day** — ask yourself one question:
+
+> *"Of the things I asked AI today, was there anything I've now said three or more times this week?"*
+
+If yes — jot it down (a sticky note, an Apple Note, anything).
+
+**A week later, look at your jottings:**
+
+- Some "repetitions" are **genuinely repeated** — those are prompt-skill candidates.
+- Some "repetitions" are **fake** — each time the real request was different — strike those off.
+- Some "repetitions" you **hadn't even noticed you were repeating** — **those are the most valuable**. Your AI usage before vs. after recognizing them will be very different.
+
+#### Practice 2: Surface "your unique method"
+
+> **Goal**: Force one of your *uniquely yours* methods onto paper — not to ship a skill, but **so you can see it.**
+
+#### What to do
+
+Pick something you've done **at least 50 times**:
+
+- Your standing structure for status reports.
+- Your default opening questions for a 1:1.
+- Your warm-up routine in a first client meeting.
+- Your hand-feel for cooking a specific dish.
+
+**Spend five minutes writing it down** — **plain language, no polish.**
+
+Then look at what you wrote:
+
+- Could a new hire **follow this and produce 70% of your quality?**
+  - **Yes** → that's a candidate for the **most valuable class of skill.** Build it.
+  - **No** (*"the feel doesn't translate to words"*) → **you need to do this thing more times yourself**, until the principle starts to surface. **Don't try to skill-ify a competence you can't yet articulate.**
+
+#### Practice 3: Run the decision tree in real time
+
+> **Goal**: Every time you're about to build a skill, **walk through the decision tree first.**
+
+#### What to do
+
+Next time you reach for `/write-agent-skill` — **don't yet.** First walk through:
+
+1. Can this be handled with **one block of instructions**?
+2. If not, can **one role** do it, or do you need multiple?
+3. If one role, does it contain **"must be exact"** parts?
+4. **Have I built something similar before?** If yes — consider lifting a base.
+
+**Walk through those four questions, then build.** The form picks itself; **no agonizing.**
+
+#### What you'll notice over the month
+
+- **Your "what form is this?" anxiety disappears** — you used to worry about picking wrong; now you have a tree.
+- **Your skill repertoire diversifies** — you used to only build prompt-skills; now you'll build 1+N, pipelines, sandwiches.
+- **More importantly — you'll *see* more than you *build***. **That's this lesson's real payoff. Seeing is half the win.**
 
 ---
 
 ## Quick Reference
 
-**The full pipeline, in order:**
+**Two diagrams worth pinning above your desk —**
+
+#### Diagram 1: The map of forms
 
 ```
-/founder examples/06-Skills-That-Call-Each-Other/lunchpilot
-/skeptical-investor examples/06-Skills-That-Call-Each-Other/lunchpilot
-/end-user examples/06-Skills-That-Call-Each-Other/lunchpilot
-/founder-revise examples/06-Skills-That-Call-Each-Other/lunchpilot
+                    ┌────────────────────────────────┐
+                    │ L01: Mindset (build the expert) │
+                    │   ─ shared spirit of all forms ─│
+                    └────────────────────────────────┘
+                                  │
+                                  ▼
+                ┌──────────────────────────────────┐
+                │                                  │
+          One skill                       Multiple skills cooperating
+                │                                  │
+        ┌───────┼───────┐                  ┌──────┴───────┐
+        │       │       │                  │              │
+       L02     L03     L04                L05            L06
+       prompt  workflow AI+script         1+N family    pipeline
+                                          (rules)       (context+relay)
 ```
 
-**Run on your own idea** (put a `project-context.md` in any folder):
+#### Diagram 2: The decision tree
 
 ```
-/founder ~/Documents/my-pitch
-/skeptical-investor ~/Documents/my-pitch
-/end-user ~/Documents/my-pitch
-/founder-revise ~/Documents/my-pitch
+You see a task worth skill-ifying
+        │
+        ▼
+[1] One block of instructions?
+├─ Yes → L02 prompt-skill
+└─ No ↓
+[2] One role, or multiple?
+├─ Multiple → L06 pipeline
+└─ One ↓
+[3] Contains "must be exact" parts?
+├─ Yes → L04 AI + script
+└─ No → L03 workflow
+
+[Orthogonal] Built a similar one before?
+  → If yes + ≥50% overlap: lift a base → L05's 1+N
 ```
 
-**Pipeline `SKILL.md` skeleton** (copy this when you build your own pipelines):
+#### The three questions for "is it worth skill-ifying?"
 
-```markdown
----
-name: <skill-name>
-description: <what role this skill plays in the pipeline + when to trigger>
----
-
-# Instructions
-
-<core persona — one paragraph: who they are, how they see the world, voice>
-
-## Pipeline position
-
-**Upstream:** <upstream skill>
-**Reads:**    project-context.md, <upstream-output.md>
-**Writes:**   <your-output.md>
-
-## Step 1 — Read inputs
-1. Read project-context.md
-2. Read <upstream-output.md>
-
-## Step 2 — Do the work
-<concrete instructions: what to do, what not to do>
-
-## Step 3 — Write output
-Write to <your-output.md> with this structure:
-<artifact skeleton>
-
-## Downstream skills
-
-After completing, suggest the user run:
-- /<next-skill> — <why>
-```
-
-**The "should this be a pipeline?" one-liner:**
-
-> **Multiple perspectives / multiple roles / explicit hand-offs → pipeline.**
+> **(1) Will it recur?**
+> **(2) Is the shape stable across instances?**
+> **(3) Does building it save real time or improve output?**
 >
-> **Single perspective / single role / one pass is enough → just one skill.**
+> **Three yeses → build now.**
+> **Missing one → wait.**
 
-**Key files in this lesson:**
+#### The one question for "is this uniquely yours?"
 
-- [README.md](README.md) (this document) — concepts and walkthrough
-- [.claude/skills/founder/SKILL.md](.claude/skills/founder/SKILL.md) — **Leg 1**: draft the v1 pitch
-- [.claude/skills/skeptical-investor/SKILL.md](.claude/skills/skeptical-investor/SKILL.md) — **Leg 2**: investor-perspective critique
-- [.claude/skills/end-user/SKILL.md](.claude/skills/end-user/SKILL.md) — **Leg 3**: user-perspective skepticism
-- [.claude/skills/founder-revise/SKILL.md](.claude/skills/founder-revise/SKILL.md) — **Leg 4**: absorb critiques, write v2
-- [examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md](examples/06-Skills-That-Call-Each-Other/lunchpilot/project-context.md) — LunchPilot example context
-- [CLAUDE.md](CLAUDE.md) — project entry point and dev setup
+> **Could a new hire follow my written method and produce 70% of my quality?**
+>
+> **Yes → skill-ify immediately** — this is your moat.
+> **No → you haven't figured this task out yourself yet.** **Do it more times before bottling it.**
+
+---
+
+#### Six-lesson quick index
+
+| Lesson | Form | Lead skill | When to use |
+|---|---|---|---|
+| L01 | Mindset | — | The worldview underneath every other form |
+| L02 | prompt-skill | [/summarize](.claude/skills/summarize) | Repeated 3+ times, stable shape |
+| L03 | workflow skill | [/plan-a-learning-plan](.claude/skills/plan-a-learning-plan) | Multi-step with real user hand-offs between steps |
+| L04 | AI + script | [/watchlog-insights](.claude/skills/watchlog-insights) | Has deterministic parts, or needs scale leverage |
+| L05 | 1+N family | [/explain-this](.claude/skills/explain-this) + 3 variations | Sibling tasks with ≥50% shared craft |
+| L06 | pipeline | /founder → /skeptical-investor → /end-user → /founder-revise | Multiple perspectives, ordered relays |
+| L07 | Vision | — | Eyes for spotting candidates + picking forms |
+
+**The mother skill (builds every other skill):**
+
+```
+/write-agent-skill
+```
+
+**Whenever you want a new skill, that should be your first command.**
+
+---
+
+#### Key files in this lesson
+
+- [README.md](README.md) (this document) — concept walkthrough + two diagrams + three practices
+- [docs/tutorials/01-What-Is-Agent-Skill/README.md](docs/tutorials/01-What-Is-Agent-Skill/README.md) — L01 recap
+- [docs/tutorials/02-Your-First-Skill/README.md](docs/tutorials/02-Your-First-Skill/README.md) — L02 recap
+- [docs/tutorials/03-Skill-As-A-Workflow/README.md](docs/tutorials/03-Skill-As-A-Workflow/README.md) — L03 recap
+- [docs/tutorials/04-Skill-Plus-Python-Script/README.md](docs/tutorials/04-Skill-Plus-Python-Script/README.md) — L04 recap
+- [docs/tutorials/05-One-Base-Plus-N-Variations/README.md](docs/tutorials/05-One-Base-Plus-N-Variations/README.md) — L05 recap
+- [docs/tutorials/06-Skills-That-Call-Each-Other/README.md](docs/tutorials/06-Skills-That-Call-Each-Other/README.md) — L06 recap
+- [CLAUDE.md](CLAUDE.md) — project entry point and dev environment
 
 ---
 
@@ -695,5 +587,21 @@ After completing, suggest the user run:
 - [Agent Skills: Overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)
 - [Use Skills in Claude Code](https://code.claude.com/docs/en/skills)
 - [Agent Skills open standard](https://agentskills.io)
-- [Anthropic's public skills repo](https://github.com/anthropics/skills)
-- [Unix philosophy: Do one thing and do it well](https://en.wikipedia.org/wiki/Unix_philosophy) — "Write programs that do one thing and do it well. Write programs to work together." The spiritual ancestor of the pipeline pattern.
+- [Anthropic's official skills repo](https://github.com/anthropics/skills)
+- [Anthropic Engineering Blog: Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+
+---
+
+**The course is done.**
+
+**Your real work — building your team of experts — is just starting.**
+
+**You're not going out empty-handed.** You're walking out with **five forms in your hands, two new eyes in your head, and one question that will never stop echoing:**
+
+> ***"Wait — should I build the expert for this first?"***
+
+**That question is the entire point of this course.**
+
+**See you in a year. By then, I hope your `~/.claude/skills/` folder is full of experts only you could have built.**
+
+**See you then.**
