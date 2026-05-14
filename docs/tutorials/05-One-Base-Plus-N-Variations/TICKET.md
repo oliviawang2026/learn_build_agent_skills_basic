@@ -20,7 +20,7 @@ Read the tutorial: [05 - One Base + N Variations](https://github.com/easyscale-a
    - Key Concept 5 — the real leverage moment: change the base by one line and watch all N variations follow.
    - Key Concept 6 — the inverse wisdom: when **not** to extract a base, and why pre-abstraction is a trap.
 
-2. **Skim the source doc.** Open [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md). **Notice it has no audience** — it's technically accurate, neutrally worded, and doesn't lean toward anyone. That's the raw material the three variations will reshape.
+2. **Skim the source doc.** Open [examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md). **Notice it has no audience** — it's technically accurate, neutrally worded, and doesn't lean toward anyone. That's the raw material the three variations will reshape.
 
 3. **Read all four `SKILL.md` files** and feel the structural contrast:
    - [.claude/skills/explain-this/SKILL.md](.claude/skills/explain-this/SKILL.md) — the base (~110 lines, thick, full of universal craft)
@@ -37,9 +37,9 @@ Read the tutorial: [05 - One Base + N Variations](https://github.com/easyscale-a
 4. **Run all three variation skills on the same source — back to back.** This is the visceral moment of "same DNA, different faces."
 
    ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-engineer  Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-customer  Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-engineer  Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-customer  Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
 5. **Lay the three outputs side by side.** Paste into one document, or into three markdown files. Compare:
@@ -82,7 +82,7 @@ Read the tutorial: [05 - One Base + N Variations](https://github.com/easyscale-a
 10. **Run your new variation:**
 
     ```
-    /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+    /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
     ```
 
     **Inspect the output:** does it look genuinely different from the existing three? Does it still obey the base's craft (no opening definition, examples used, clean takeaway)? Are the audience-specific trade-offs really showing up?
@@ -102,7 +102,7 @@ Read the tutorial: [05 - One Base + N Variations](https://github.com/easyscale-a
 ## Checklist
 
 - [ ] **Read the tutorial fully** — including the Mentor's Note.
-- [ ] **Skimmed the source doc** at [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) and noticed it has no audience.
+- [ ] **Skimmed the source doc** at [examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) and noticed it has no audience.
 - [ ] **Read all four `SKILL.md` files** and can point to the `Step 1 — Load the base playbook` block + the `Overrides win where they conflict` line in any N.
 - [ ] **Ran all three variation skills** on the same source.
 - [ ] **Laid the three outputs side by side** and identified at least one concrete difference for each pair (N1 vs N2, N2 vs N3, N1 vs N3).

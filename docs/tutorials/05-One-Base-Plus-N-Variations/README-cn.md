@@ -41,7 +41,7 @@
 - [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer) ← **N2**
 - [/explain-this-for-customer](.claude/skills/explain-this-for-customer) ← **N3**
 
-你会拿同**一份**素材文档（[docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)）跑这 3 个特例 skill，**亲眼看到完全不同的三份产出**。然后你会改一行 base 里的规则——**亲眼看到 3 个特例同步进化**。
+你会拿同**一份**素材文档（[examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)）跑这 3 个特例 skill，**亲眼看到完全不同的三份产出**。然后你会改一行 base 里的规则——**亲眼看到 3 个特例同步进化**。
 
 **但这一课最值钱的不是"会写 1+N"** ——而是脑子里开始装上一双新眼睛：**任何一组"看起来像兄弟姐妹"的活儿，第一反应是问"这一组的共同点该提到 base 去吗？"**。这一刀切下去，你以后每次造 skill 都会**自然地分层**——这才是从"造单兵"走向"造组织"的真正起点。
 
@@ -53,7 +53,7 @@
 
 1. **看懂 1+N 模式的本质**——不是"代码继承"，而是**让一个 skill 在它的指令里读另一个 skill 的指令**。Claude Code 没有"extends" 关键字，但靠 SKILL.md 互相引用就能做到。
 2. **学会"什么放 1、什么放 N"的切分**——通用的功夫、风格、约束放 1；场景特化的偏置、覆盖、淘汰条件放 N。**这一刀切得越准，复用率越高，维护越轻松**。
-3. **亲手跑过完整的家族**——用 [/explain-this-for-executive](.claude/skills/explain-this-for-executive)、[/explain-this-for-engineer](.claude/skills/explain-this-for-engineer)、[/explain-this-for-customer](.claude/skills/explain-this-for-customer) 把同一份[「什么是 AI Agent」](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) 解释给三种受众，**看出"同源不同貌"的可视化对比**。
+3. **亲手跑过完整的家族**——用 [/explain-this-for-executive](.claude/skills/explain-this-for-executive)、[/explain-this-for-engineer](.claude/skills/explain-this-for-engineer)、[/explain-this-for-customer](.claude/skills/explain-this-for-customer) 把同一份[「什么是 AI Agent」](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) 解释给三种受众，**看出"同源不同貌"的可视化对比**。
 4. **亲身体验"base 改一行，特例全跟着变"**——你会做一次小实验：在 base 里加一条规则，然后跑三个特例，**看到它们都自动遵守了那条新规则**。这一刻你会真正理解 1+N 的杠杆在哪。
 5. **掌握"override 优先级"的设计准则**——base 给通用规则；N 在冲突时**显式声明覆盖**。没有这条声明，AI 会不知道听谁的。
 6. **建立"造小队"的思维反射**——以后看到一组兄弟姐妹任务（写不同语气的邮件、做不同视角的总结、写不同口吻的产品文案），不再每个都从头写，而是**先问"它们有共同 base 吗？"**。
@@ -65,7 +65,7 @@
 
 这一课的所有 skill 我们都为你**预先放好了**。你要做的事**比写代码更有价值**：
 
-1. **跑一遍三个特例 skill**——用同一份[「什么是 AI Agent」素材文档](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)，分别让 `/explain-this-for-executive`、`/explain-this-for-engineer`、`/explain-this-for-customer` 各自产出一份——**亲眼看三种受众如何看到完全不同的东西**。
+1. **跑一遍三个特例 skill**——用同一份[「什么是 AI Agent」素材文档](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)，分别让 `/explain-this-for-executive`、`/explain-this-for-engineer`、`/explain-this-for-customer` 各自产出一份——**亲眼看三种受众如何看到完全不同的东西**。
 2. **做一次"base 改一行"实验**——往 [/explain-this](.claude/skills/explain-this) 的指令里塞一条新规则，跑三个特例，**看它们是不是都遵守了**。这一刻是这一课"杠杆"最直观的瞬间。
 3. **读四份 SKILL.md**——感受 base 和 N 在结构上的对比：base 厚（沉淀通用功夫），N 薄（只写"我跟 base 哪里不一样"）。这是你**日后造同类家族的模板**。
 4. **自己造一个新的 N**——比如 `/explain-this-for-investor` 或 `/explain-this-for-kid`，**只写覆盖那一层**，剩下全靠 base。
@@ -295,12 +295,12 @@ Then apply the overrides below.
 
 #### What to do
 
-1. **先翻一下素材文档**——打开 [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)。**有意思的事是**——这份文档**没有受众**：它技术准确、用词中立、不偏向任何一群人。它就是"原材料"。
+1. **先翻一下素材文档**——打开 [examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)。**有意思的事是**——这份文档**没有受众**：它技术准确、用词中立、不偏向任何一群人。它就是"原材料"。
 
 2. **跑 N1（给老板）**：
 
    ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
    **观察产出**：
@@ -312,7 +312,7 @@ Then apply the overrides below.
 3. **跑 N2（给工程师）**：
 
    ```
-   /explain-this-for-engineer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-engineer Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
    **观察产出**：
@@ -323,7 +323,7 @@ Then apply the overrides below.
 4. **跑 N3（给客户）**：
 
    ```
-   /explain-this-for-customer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-customer Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
    **观察产出**：
@@ -367,7 +367,7 @@ Then apply the overrides below.
 3. **同样三个特例 skill 各跑一次**（用同一份素材）：
 
    ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-executive Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    /explain-this-for-engineer ...
    /explain-this-for-customer ...
    ```
@@ -424,7 +424,7 @@ Then apply the overrides below.
 3. **跑一遍**：
 
    ```
-   /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
 4. **检查产出**：它**长得跟另外三个不一样吗**？它有没有遵守 base 的功夫？它有没有为这个受众做出**真正有差异**的取舍？
@@ -532,9 +532,9 @@ Then apply the overrides below.
 **触发本课的三个特例 skill：**
 
 ```
-/explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-engineer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-customer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/explain-this-for-executive Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/explain-this-for-engineer  Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/explain-this-for-customer  Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
 ```
 
 **也可以拿任何素材跑**（base 上自己想讲清楚的概念）：
@@ -587,7 +587,7 @@ Then apply the overrides below.
 - [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md) —— **N1**：给老板/董事会的覆盖
 - [.claude/skills/explain-this-for-engineer/SKILL.md](.claude/skills/explain-this-for-engineer/SKILL.md) —— **N2**：给工程师的覆盖
 - [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) —— **N3**：给客户/终端用户的覆盖
-- [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) —— 中立无受众的素材文档（三个特例的"原料"）
+- [examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) —— 中立无受众的素材文档（三个特例的"原料"）
 - [CLAUDE.md](CLAUDE.md) —— 项目入口和开发环境
 
 ---

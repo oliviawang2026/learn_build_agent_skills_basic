@@ -41,7 +41,7 @@ The three outputs are **completely different:**
 - [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer) ← **N2**
 - [/explain-this-for-customer](.claude/skills/explain-this-for-customer) ← **N3**
 
-You'll take the **same source material** ([docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)) and run it through all three variation skills — **and watch three completely different outputs come back**. Then you'll change one rule in the base and **watch all three evolve at once**.
+You'll take the **same source material** ([examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md)) and run it through all three variation skills — **and watch three completely different outputs come back**. Then you'll change one rule in the base and **watch all three evolve at once**.
 
 **But the most valuable thing in this lesson isn't "I now know how to write 1+N."** It's that your brain starts wearing a new pair of glasses: **whenever you see a cluster of "sibling" tasks, your first instinct becomes "is the shared stuff something I should lift into a base?"** That single cut is what makes every skill you build from here on **naturally layered** — and that's the real beginning of going from "building soldiers" to "building an organization."
 
@@ -53,7 +53,7 @@ By the end of this lesson, you'll be able to:
 
 1. **Get the real essence of 1+N** — it isn't "code inheritance." It's **one skill instructing the AI to read another skill's instructions**. Claude Code has no `extends` keyword, but mutual references between `SKILL.md` files achieve the same thing.
 2. **Cleanly split "what belongs in 1, what belongs in N"** — universal craft, style, and constraints go in the 1; scenario-specific biases, overrides, and rule-outs go in the N. **The sharper that cut, the higher your reuse rate and the lower your maintenance burden.**
-3. **Run the full family end to end** — use [/explain-this-for-executive](.claude/skills/explain-this-for-executive), [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer), and [/explain-this-for-customer](.claude/skills/explain-this-for-customer) to explain the same ["what is an AI agent"](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) doc to three different audiences — **and see "same DNA, different faces" play out in front of you.**
+3. **Run the full family end to end** — use [/explain-this-for-executive](.claude/skills/explain-this-for-executive), [/explain-this-for-engineer](.claude/skills/explain-this-for-engineer), and [/explain-this-for-customer](.claude/skills/explain-this-for-customer) to explain the same ["what is an AI agent"](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) doc to three different audiences — **and see "same DNA, different faces" play out in front of you.**
 4. **Feel "change the base by one line, all variations follow"** — you'll do a small experiment: add one rule to the base, then run all three variations, and **watch every one of them automatically obey the new rule.** That's the moment you really understand where the leverage in 1+N lives.
 5. **Master the "overrides win" rule** — base sets the universal rules; N **explicitly declares overrides** when conflicts happen. Without that declaration, the AI won't know who to listen to.
 6. **Install the "build a team" reflex** — next time you see a cluster of sibling tasks (write the same news for three audiences, give the same update in three tones, draft the same announcement in three voices), you don't write each one from scratch — you **ask "do they share a base?" first.**
@@ -65,7 +65,7 @@ By the end of this lesson, you'll be able to:
 
 All the skills in this lesson are **already wired up for you.** What you'll do is **worth more than writing code:**
 
-1. **Run the three variation skills** — feed the same [source doc on AI agents](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) into `/explain-this-for-executive`, `/explain-this-for-engineer`, and `/explain-this-for-customer`, and **see three completely different outputs come out of one source.**
+1. **Run the three variation skills** — feed the same [source doc on AI agents](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) into `/explain-this-for-executive`, `/explain-this-for-engineer`, and `/explain-this-for-customer`, and **see three completely different outputs come out of one source.**
 2. **Do the "change one line in the base" experiment** — drop a new rule into [/explain-this](.claude/skills/explain-this), rerun all three variations, and **watch them all start obeying it.** That moment is the most visceral demonstration of the lesson's leverage.
 3. **Read all four `SKILL.md` files** — feel the structural contrast: base is thick (it holds the universal craft); N is thin (it only says "here's where I differ from the base"). **This is your template for building your own families later.**
 4. **Build a new N of your own** — say `/explain-this-for-investor` or `/explain-this-for-kid`. Write only the override layer; let the base do everything else.
@@ -313,12 +313,12 @@ Then apply the overrides below.
 
 #### What to do
 
-1. **Skim the source doc first** — open [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md). **Here's the interesting thing** — this doc **has no audience**: it's technically accurate, neutrally worded, and doesn't lean toward any group of readers. It's the raw material.
+1. **Skim the source doc first** — open [examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md). **Here's the interesting thing** — this doc **has no audience**: it's technically accurate, neutrally worded, and doesn't lean toward any group of readers. It's the raw material.
 
 2. **Run N1 (for the executive):**
 
    ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-executive Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
    **What to look for:**
@@ -330,7 +330,7 @@ Then apply the overrides below.
 3. **Run N2 (for the engineer):**
 
    ```
-   /explain-this-for-engineer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-engineer Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
    **What to look for:**
@@ -341,7 +341,7 @@ Then apply the overrides below.
 4. **Run N3 (for the customer):**
 
    ```
-   /explain-this-for-customer Topic: "What is an AI agent?" — base your explanation on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-customer Topic: "What is an AI agent?" — base your explanation on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
    **What to look for:**
@@ -385,9 +385,9 @@ Then apply the overrides below.
 3. **Run all three variations again on the same source:**
 
    ```
-   /explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-engineer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-   /explain-this-for-customer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-executive Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-engineer  Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-customer  Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
 4. **Compare:** is the number of rhetorical questions in each output **down to at most one**?
@@ -442,7 +442,7 @@ Then apply the overrides below.
 3. **Run it:**
 
    ```
-   /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+   /explain-this-for-<your-audience> Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
    ```
 
 4. **Inspect the output:** does it **look different** from the other three? Does it obey the base's craft? Does it make **real audience-appropriate trade-offs**?
@@ -550,9 +550,9 @@ After you finish all the exercises in this lesson, **go find a cluster of "sibli
 **Trigger the three variation skills:**
 
 ```
-/explain-this-for-executive Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-engineer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
-/explain-this-for-customer  Topic: "What is an AI agent?" — base on docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/explain-this-for-executive Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/explain-this-for-engineer  Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
+/explain-this-for-customer  Topic: "What is an AI agent?" — base on examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md
 ```
 
 **Run with your own source material:**
@@ -605,7 +605,7 @@ Then apply the overrides below.
 - [.claude/skills/explain-this-for-executive/SKILL.md](.claude/skills/explain-this-for-executive/SKILL.md) — **N1**: overrides for CEOs / boards
 - [.claude/skills/explain-this-for-engineer/SKILL.md](.claude/skills/explain-this-for-engineer/SKILL.md) — **N2**: overrides for engineers
 - [.claude/skills/explain-this-for-customer/SKILL.md](.claude/skills/explain-this-for-customer/SKILL.md) — **N3**: overrides for customers / end users
-- [docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](docs/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) — the neutral, audience-less source doc (the "raw material" for all three variations)
+- [examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md](examples/05-One-Base-Plus-N-Variations/what-is-an-ai-agent.md) — the neutral, audience-less source doc (the "raw material" for all three variations)
 - [CLAUDE.md](CLAUDE.md) — project entry point and dev setup
 
 ---
