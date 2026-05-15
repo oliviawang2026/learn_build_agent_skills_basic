@@ -1,4 +1,4 @@
-# Run a Real Workflow — and Train Your "Workflow Eye"
+# Run a Real Workflow — and Train Your Workflow Eye
 
 ## Objective
 
