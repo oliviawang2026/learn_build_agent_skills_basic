@@ -1,4 +1,4 @@
-# Install the Two New Eyes — From "Building Skills" to "Seeing Them Everywhere"
+# Install the Two New Eyes — From Building-Skills to Seeing-Them-Everywhere
 
 ## Objective
 
