@@ -1,4 +1,4 @@
-# Build a Skill Pipeline — and Install the "Split the Roles" Reflex
+# Build a Skill Pipeline — and Install the Split the Roles Reflex
 
 ## Objective
 

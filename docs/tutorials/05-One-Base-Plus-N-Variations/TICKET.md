@@ -1,4 +1,4 @@
-# Build a Skill Family — and Internalize the "Lift the Base" Reflex
+# Build a Skill Family — and Internalize the Lift the Base Reflex
 
 ## Objective
 
